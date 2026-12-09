@@ -1,0 +1,50 @@
+{
+  "schema": "mosaico-ideas/project-release/1",
+  "project": {
+    "title": "你好，Mosaico / Hello Mosaico",
+    "categories": [
+      "sensors",
+      "display",
+      "audio"
+    ],
+    "boards": [
+      "camera"
+    ],
+    "tags": [
+      "入门体验",
+      "Hello Mosaico",
+      "认识设备",
+      "Camera",
+      "Motion Detection",
+      "Color Detection",
+      "IMU",
+      "Audio"
+    ]
+  },
+  "firmware": "build/hello_mosaico-system-update.irisfw",
+  "website": {
+    "readme": "website/readme.md",
+    "covers": [
+      "website/images/home-zh.png",
+      "website/images/interaction-zh.png",
+      "website/images/help-zh.png"
+    ]
+  },
+  "device": {
+    "default_locale": "zh-CN",
+    "presentations": {
+      "zh-CN": {
+        "name": "你好，Mosaico",
+        "description": "认识 Mosaico。\n试试相机、触摸和灯光，\n再晃一晃，听听声音。",
+        "font": "components/app_factory/ui/fonts/FactoryUI-Regular.otf",
+        "icon": "assets/idea-icons/hello-mosaico-device.png"
+      },
+      "en": {
+        "name": "Hello Mosaico",
+        "description": "Meet Mosaico: camera, touch, lights, motion and sound.",
+        "font": "components/app_factory/ui/fonts/FactoryUI-Regular.otf",
+        "icon": "assets/idea-icons/hello-mosaico-device.png"
+      }
+    }
+  }
+}

@@ -1,0 +1,29 @@
+name: CI
+
+on: [push, pull_request, workflow_dispatch]
+
+permissions:
+  contents: read
+
+jobs:
+  host-tests:
+    name: IDEA host checks
+    runs-on: ubuntu-24.04
+    timeout-minutes: 10
+    env:
+      CC: clang
+      CXX: clang++
+    steps:
+      - uses: actions/checkout@de0fac2e4500dabe0009e67214ff5f5447ce83dd # v6.0.2
+        with:
+          persist-credentials: false
+      - uses: actions/setup-python@a309ff8b426b58ec0e2a45f0f869d46889d02405 # v6.2.0
+        with:
+          python-version: '3.12'
+      - name: Check source inventory and IDEA assets
+        run: |
+          python -B tools/package_manifest.py
+          python -B tools/generate_idea_presentation.py --check
+      # ESP32-S31 builds require the pinned Vibe Mode source checkout.
+      - name: Run host tests with negative controls
+        run: python -B tools/check.py ci

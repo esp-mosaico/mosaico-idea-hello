@@ -1,0 +1,26 @@
+include_guard(GLOBAL)
+# Compile a pinned project-private copy; keep the shared DMA driver unchanged.
+idf_component_get_property(factory_display_dir esp_driver_dma COMPONENT_DIR)
+idf_component_get_property(factory_display_lib esp_driver_dma COMPONENT_LIB)
+idf_component_get_property(factory_display_pm_lib esp_pm COMPONENT_LIB)
+idf_build_get_property(factory_display_python PYTHON)
+set(factory_display_original "${factory_display_dir}/src/async_color_convert_dma2d.c")
+set(factory_display_tool "${CMAKE_CURRENT_LIST_DIR}/../tools/patch_display_power.py")
+set(factory_display_generated "${CMAKE_BINARY_DIR}/factory_camera/async_color_convert_dma2d.c")
+set_property(DIRECTORY APPEND PROPERTY CMAKE_CONFIGURE_DEPENDS
+    "${factory_display_original}" "${factory_display_tool}")
+execute_process(COMMAND "${factory_display_python}" "${factory_display_tool}"
+    --source "${factory_display_original}" --output "${factory_display_generated}"
+    RESULT_VARIABLE factory_display_result)
+if(NOT factory_display_result EQUAL 0)
+    message(FATAL_ERROR "Cannot generate pinned DMA2D power-lock fix")
+endif()
+get_target_property(factory_display_sources ${factory_display_lib} SOURCES)
+list(FIND factory_display_sources "${factory_display_original}" factory_display_index)
+if(factory_display_index LESS 0)
+    message(FATAL_ERROR "Pinned DMA target no longer contains its color converter")
+endif()
+list(REMOVE_AT factory_display_sources ${factory_display_index})
+list(APPEND factory_display_sources "${factory_display_generated}")
+set_property(TARGET ${factory_display_lib} PROPERTY SOURCES "${factory_display_sources}")
+target_link_libraries(${factory_display_lib} PRIVATE ${factory_display_pm_lib})

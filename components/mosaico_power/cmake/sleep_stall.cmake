@@ -1,0 +1,25 @@
+include_guard(GLOBAL)
+# Backport b78696f1 into the project build; never modify the shared SDK.
+idf_component_get_property(factory_sleep_dir esp_hw_support COMPONENT_DIR)
+idf_component_get_property(factory_sleep_lib esp_hw_support COMPONENT_LIB)
+idf_build_get_property(factory_sleep_python PYTHON)
+set(factory_sleep_original "${factory_sleep_dir}/sleep_modes.c")
+set(factory_sleep_tool "${CMAKE_CURRENT_LIST_DIR}/../tools/patch_sleep_stall.py")
+set(factory_sleep_generated "${CMAKE_BINARY_DIR}/factory_power/sleep_modes.c")
+set_property(DIRECTORY APPEND PROPERTY CMAKE_CONFIGURE_DEPENDS
+    "${factory_sleep_original}" "${factory_sleep_tool}")
+execute_process(COMMAND "${factory_sleep_python}" "${factory_sleep_tool}"
+    --source "${factory_sleep_original}" --output "${factory_sleep_generated}"
+    RESULT_VARIABLE factory_sleep_result)
+if(NOT factory_sleep_result EQUAL 0)
+    message(FATAL_ERROR "Cannot generate pinned sleep CPU-stall fix")
+endif()
+get_target_property(factory_sleep_sources ${factory_sleep_lib} SOURCES)
+list(FIND factory_sleep_sources "${factory_sleep_original}" factory_sleep_index)
+if(factory_sleep_index LESS 0)
+    message(FATAL_ERROR "Pinned sleep target no longer contains sleep_modes.c")
+endif()
+list(REMOVE_AT factory_sleep_sources ${factory_sleep_index})
+list(APPEND factory_sleep_sources "${factory_sleep_generated}")
+set_property(TARGET ${factory_sleep_lib} PROPERTY SOURCES "${factory_sleep_sources}")
+target_include_directories(${factory_sleep_lib} PRIVATE "${factory_sleep_dir}")

@@ -1,0 +1,42 @@
+# Patch only a private build copy; leave the framework and managed component intact.
+idf_component_get_property(factory_cam_dir espressif__esp_cam_sensor COMPONENT_DIR)
+idf_component_get_property(factory_cam_lib espressif__esp_cam_sensor COMPONENT_LIB)
+idf_build_get_property(factory_cam_python PYTHON)
+set(factory_cam_original "${factory_cam_dir}/sensors/sc101iot/sc101iot.c")
+set(factory_cam_extension "${CMAKE_CURRENT_LIST_DIR}/../../components/app_factory/factory_camera_power.inc")
+set(factory_cam_tool "${CMAKE_CURRENT_LIST_DIR}/../patch_camera_power.py")
+set(factory_cam_generated "${CMAKE_BINARY_DIR}/factory_camera/sc101iot.c")
+set_property(DIRECTORY APPEND PROPERTY CMAKE_CONFIGURE_DEPENDS
+    "${factory_cam_original}" "${factory_cam_extension}" "${factory_cam_tool}")
+execute_process(COMMAND "${factory_cam_python}" "${factory_cam_tool}"
+    --source "${factory_cam_original}" --extension "${factory_cam_extension}"
+    --output "${factory_cam_generated}" RESULT_VARIABLE factory_cam_result)
+if(NOT factory_cam_result EQUAL 0)
+    message(FATAL_ERROR "Cannot generate pinned CameraBoard power sequence")
+endif()
+get_target_property(factory_cam_sources ${factory_cam_lib} SOURCES)
+list(FIND factory_cam_sources "${factory_cam_original}" factory_cam_index)
+if(factory_cam_index LESS 0)
+    message(FATAL_ERROR "Pinned camera target no longer contains sc101iot.c")
+endif()
+list(REMOVE_AT factory_cam_sources ${factory_cam_index})
+list(APPEND factory_cam_sources "${factory_cam_generated}")
+set_property(TARGET ${factory_cam_lib} PROPERTY SOURCES "${factory_cam_sources}")
+
+set(factory_ov_original "${factory_cam_dir}/sensors/ov3640/ov3640.c")
+set(factory_ov_generated "${CMAKE_BINARY_DIR}/factory_camera/ov3640.c")
+set_property(DIRECTORY APPEND PROPERTY CMAKE_CONFIGURE_DEPENDS "${factory_ov_original}")
+execute_process(COMMAND "${factory_cam_python}" "${factory_cam_tool}" --ov3640
+    --source "${factory_ov_original}" --output "${factory_ov_generated}"
+    RESULT_VARIABLE factory_ov_result)
+if(NOT factory_ov_result EQUAL 0)
+    message(FATAL_ERROR "Cannot generate pinned OV3640 stream-start fix")
+endif()
+get_target_property(factory_ov_sources ${factory_cam_lib} SOURCES)
+list(FIND factory_ov_sources "${factory_ov_original}" factory_ov_index)
+if(factory_ov_index LESS 0)
+    message(FATAL_ERROR "Pinned camera target no longer contains ov3640.c")
+endif()
+list(REMOVE_AT factory_ov_sources ${factory_ov_index})
+list(APPEND factory_ov_sources "${factory_ov_generated}")
+set_property(TARGET ${factory_cam_lib} PROPERTY SOURCES "${factory_ov_sources}")

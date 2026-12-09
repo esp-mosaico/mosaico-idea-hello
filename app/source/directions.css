@@ -1,0 +1,111 @@
+*{box-sizing:border-box}
+body{margin:0;background:#ECEBE7;color:#252520;font-family:MosaicoBody,"PingFang SC",sans-serif}
+button{cursor:pointer}button:focus-visible{outline:3px solid #D93630;outline-offset:3px}
+.design-shell{width:min(100% - 40px,660px);margin:32px auto 40px}
+.design-heading{padding:0 0 22px;text-align:center}
+.design-heading p{margin:0 0 10px;font:11px monospace;letter-spacing:2px;color:#76766F}
+.design-heading h1{font-size:29px;line-height:1.35;letter-spacing:-.7px;font-weight:600;margin:0 0 8px}
+.design-heading>span{font-size:14px;color:#77776E}
+#mosaico-home-directions{gap:14px}
+.design-tabs{display:flex;gap:6px;padding:5px;border:1px solid #D7D6CF;background:#E2E1DA;border-radius:16px}
+.design-tabs button{flex:1;min-height:46px;padding:6px 8px;border:0;border-radius:11px;background:transparent;font:inherit;font-size:15px;color:#717168}
+.design-tabs button[aria-pressed=true]{background:#FAFAF7;color:#1B1B18;box-shadow:0 1px 4px #26251C0D}
+.design-description{font-size:14px;color:#77776D;text-align:center;margin:2px 0 5px;line-height:1.6}
+#mosaico-home-directions .m-stage{padding:0}
+#mosaico-home-directions .m-card{top:108px;height:254px}
+#mosaico-home-directions .m-top{left:24px;right:24px;height:64px}
+#mosaico-home-directions .m-brand{font-size:23px}
+#mosaico-home-directions .m-instruction{top:65px;font-size:21px;gap:11px}
+#mosaico-home-directions .m-auto-dots{gap:4px}
+#mosaico-home-directions .m-camera-mark{top:45px}
+#mosaico-home-directions .m-card-title{font-size:27px;bottom:20px}
+#mosaico-home-directions .m-board{left:36px;top:42px;width:144px;height:144px;transform:rotate(-90deg) scale(.89);transform-origin:center;background:#FF986F}
+#mosaico-home-directions .m-rgb-led.led-0{left:15px;top:17px}
+#mosaico-home-directions .m-rgb-led.led-1{left:49px;top:17px}
+#mosaico-home-directions .m-rgb-led.led-2{left:83px;top:17px}
+#mosaico-home-directions .m-rgb-led.led-3{left:117px;top:17px}
+#mosaico-home-directions .m-rgb-led.led-4{left:31px;top:96px}
+#mosaico-home-directions .m-rgb-led.led-5{left:105px;top:96px}
+#mosaico-home-directions .m-touch-pad{top:38px;width:49px;height:47px}
+#mosaico-home-directions .m-touch-pad.left{left:11px}
+#mosaico-home-directions .m-touch-pad.right{right:11px}
+#mosaico-home-directions .m-board-ir{left:15px;top:119px}
+#mosaico-home-directions .m-board-pir{left:58px;top:110px}
+#mosaico-home-directions .m-board-ldr{right:13px;top:117px}
+#mosaico-home-directions .m-support-nav{position:absolute;left:16px;right:16px;top:378px;display:flex;gap:16px}
+#mosaico-home-directions .m-device .m-support-entry{position:relative;width:216px;height:86px;display:flex;align-items:center;gap:11px;padding:0 17px;border-radius:21px;background:#202020;color:#EDEDED;font-size:21px;box-shadow:inset 0 0 0 1px #333;overflow:hidden;transition:transform 150ms}
+#mosaico-home-directions .m-support-entry:active{transform:scale(.97)}
+#mosaico-home-directions .m-support-glyph{position:relative;display:block;width:27px;height:27px;flex:none}
+#mosaico-home-directions .m-support-glyph .m-lucide{width:27px;height:27px}
+#mosaico-home-directions .m-red-dot{position:absolute;width:4px;height:4px;border-radius:50%;background:#D93630;right:3px;bottom:3px}
+#mosaico-home-directions .m-entry-arrow{margin-left:auto;width:15px;height:15px;opacity:.5;flex:none}
+#mosaico-home-directions .m-device.is-intro .m-support-entry{animation:m-enter 430ms cubic-bezier(.18,.8,.22,1) both;animation-delay:150ms}
+#mosaico-home-directions .m-device.is-intro .m-support-entry:nth-child(2){animation-delay:200ms}
+/* The same readable Q&A and community flow serves all three home directions. */
+#mosaico-home-directions .m-detail-title{font-size:27px}
+#mosaico-home-directions .m-qa-item{border:1px solid #333;border-radius:23px;background:#202020;overflow:hidden;margin-bottom:12px}
+#mosaico-home-directions .m-device .m-question{display:flex;align-items:center;gap:12px;width:100%;min-height:74px;padding:17px 18px;background:transparent;color:#F3F3F3}
+#mosaico-home-directions .m-q{display:grid;place-items:center;width:25px;height:25px;flex:none;color:#FF7957;font-size:21px;font-weight:700}
+#mosaico-home-directions .m-question-text{flex:1;font-size:22px;line-height:31px;font-weight:500}
+#mosaico-home-directions .m-question>.m-lucide{width:19px;height:19px;flex:none;color:#A4A4A4;transition:transform 160ms}
+#mosaico-home-directions .m-question[aria-expanded=true]>.m-lucide{transform:rotate(180deg)}
+#mosaico-home-directions .m-answer{padding:0 16px 16px}
+#mosaico-home-directions .m-device .m-answer-action{width:100%;height:var(--m-hit,66px);border-radius:16px;padding:0 18px;display:flex;align-items:center;gap:11px;background:#F4F4F2;color:#151515;font-size:21px}
+#mosaico-home-directions .m-answer-action .m-lucide{width:24px;height:24px}
+#mosaico-home-directions .m-answer-action .m-lucide:last-child{margin-left:auto;width:20px;height:20px}
+#mosaico-home-directions .m-pending-copy{margin:0 4px 14px;font-size:17px;line-height:26px;color:#AAA}
+#mosaico-home-directions .m-diagnostic-actions{display:flex;gap:8px}
+#mosaico-home-directions .m-diagnostic-actions button{flex:1;min-height:var(--m-hit,66px);border:1px solid #555;border-radius:15px;display:flex;align-items:center;justify-content:center;gap:9px;background:#2D2D2D;color:#EEE;font-size:19px}
+#mosaico-home-directions .m-diagnostic-actions .m-lucide{width:22px;height:22px}
+#mosaico-home-directions .m-file-row .m-lucide{color:#E8E8E8}
+#mosaico-home-directions .m-support-label{font-size:20px}
+#mosaico-home-directions .viz-row{display:flex;align-items:center;justify-content:center;gap:14px;flex-wrap:wrap;margin-top:2px;font-size:13px;color:#77776F}
+#mosaico-home-directions .form-check{display:flex;align-items:center;gap:6px;min-height:38px;cursor:pointer}
+#mosaico-home-directions .form-check input{accent-color:#FF6439;width:16px;height:16px}
+#mosaico-home-directions [data-replay]{min-height:38px;background:transparent;border:0;font:inherit;color:#77776F}
+#mosaico-home-directions [data-simulation-state]{text-align:center;font-size:12px;color:#8B8B82}
+@media(max-width:430px){.design-shell{width:calc(100% - 24px);margin:20px auto}.design-heading{padding-bottom:16px}.design-heading h1{font-size:25px}.design-heading>span{font-size:12px}.design-tabs{gap:2px;padding:4px}.design-tabs button{font-size:12px;padding:4px}.design-description{font-size:12px}.viz-row>span{display:none}}
+@media(prefers-reduced-motion:reduce){#mosaico-home-directions *{animation:none!important;transition:none!important}}
+
+/* C refinements: retain the joined white/orange surface and physical mapping. */
+#mosaico-home-directions .m-top{height:64px}
+#mosaico-home-directions .m-instruction{left:auto;right:24px;top:18px;height:30px;font-size:18px;gap:8px;letter-spacing:0}
+#mosaico-home-directions .m-auto-dots span:first-child{background:#D93630;width:5px;height:5px}
+#mosaico-home-directions .m-auto-dots span:nth-child(n+2){display:none}
+#mosaico-home-directions .m-device .m-card{top:72px;width:224px;height:264px}
+#mosaico-home-directions .m-camera-card{left:16px;border-radius:24px 0 0 24px}
+#mosaico-home-directions .m-multi-card{left:240px;border-radius:0 24px 24px 0}
+#mosaico-home-directions .m-card-head{display:contents}
+#mosaico-home-directions .m-port{position:absolute;left:18px;top:17px;font-size:17px;line-height:24px;opacity:.76}
+#mosaico-home-directions .m-multi-card .m-port{left:auto;right:18px}
+#mosaico-home-directions .m-status{position:absolute;left:24px;right:24px;bottom:15px;justify-content:center;font-size:18px;line-height:24px;opacity:.68}
+#mosaico-home-directions .m-status:before{width:4px;height:4px}
+#mosaico-home-directions .m-status[data-phase=ready]{opacity:1}
+#mosaico-home-directions .m-camera-mark{left:24px;top:36px;transform:scale(1.07)}
+#mosaico-home-directions .m-board{left:40px;top:36px;transform:rotate(-90deg) scale(.89);background:#FF865F;color:#33231D}
+#mosaico-home-directions .m-card-title{top:auto;bottom:44px;left:12px;right:12px;font-size:27px;line-height:36px;letter-spacing:-.7px}
+#mosaico-home-directions .m-support-nav{top:350px;gap:0;flex-direction:column;border:1px solid #2D2D2D;border-radius:19px;overflow:hidden}
+#mosaico-home-directions .m-device .m-support-entry{width:100%;height:55px;min-height:55px;border-radius:0;padding:0 18px;gap:13px;font-size:21px;background:#1B1B1B;box-shadow:none}
+#mosaico-home-directions .m-support-entry:first-child{border-bottom:1px solid #303030}
+#mosaico-home-directions .m-support-glyph,#mosaico-home-directions .m-support-glyph .m-lucide{width:24px;height:24px}
+#mosaico-home-directions .m-red-dot{display:none}
+#mosaico-home-directions .m-device .m-entry-arrow{width:16px;height:16px;opacity:.58}
+#mosaico-home-directions .m-support-hint{display:none;font-size:17px;color:#9D9D9D;margin-left:auto;white-space:nowrap}
+
+/* C2's primary hierarchy with C3's full-width, descriptive support rows. */
+#mosaico-home-directions .m-device[data-layout=C23] .m-card{top:64px;height:272px}
+#mosaico-home-directions [data-layout=C23] .m-card-title{top:20px;bottom:auto;font-size:28px;line-height:38px}
+#mosaico-home-directions [data-layout=C23] .m-status{top:62px;bottom:auto;font-size:17px;line-height:24px}
+#mosaico-home-directions [data-layout=C23] .m-camera-mark{top:90px;transform:scale(1.08)}
+#mosaico-home-directions [data-layout=C23] .m-board{top:90px;transform:rotate(-90deg) scale(.88)}
+#mosaico-home-directions [data-layout=C23] .m-port{top:auto;bottom:16px}
+#mosaico-home-directions [data-layout=C23] .m-support-hint{display:block}
+#mosaico-home-directions [data-layout=C23] .m-entry-arrow{margin-left:2px}
+#mosaico-home-directions .m-device.is-compact[data-layout=C23] .m-card{height:240px}
+#mosaico-home-directions .m-device.is-compact[data-layout=C23] .m-card-title{top:18px;font-size:27px;line-height:36px}
+#mosaico-home-directions .m-device.is-compact[data-layout=C23] .m-status{top:55px;line-height:22px}
+#mosaico-home-directions .m-device.is-compact[data-layout=C23] .m-camera-mark{top:74px;transform:scale(.92)}
+#mosaico-home-directions .m-device.is-compact[data-layout=C23] .m-board{top:74px;transform:rotate(-90deg) scale(.72)}
+#mosaico-home-directions .m-device.is-compact[data-layout=C23] .m-port{bottom:14px}
+#mosaico-home-directions .m-device.is-compact[data-layout=C23] .m-support-nav{top:316px}
+#mosaico-home-directions .m-device.is-compact[data-layout=C23] .m-support-entry{height:var(--m-hit,66px);min-height:var(--m-hit,66px)}

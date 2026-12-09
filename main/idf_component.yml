@@ -1,0 +1,127 @@
+dependencies:
+  idf: ">=6.2"
+  esp-mosaico-bsp:
+    version: "*"
+    override_path: "${MOSAICO_BSP_ROOT}/components/esp-mosaico-bsp"
+  esp_iris:
+    version: "*"
+    override_path: "${MOSAICO_UTILS_ROOT}/ESP-Iris/components/esp_iris"
+  espressif/esp-gsp: "==1.5.1"
+  espressif/cjson: "==1.7.19"
+  joltwallet/littlefs: "==1.23.0"
+  espressif/spi_nand_flash:
+    version: "==1.4.4"
+    override_path: "${MOSAICO_BSP_ROOT}/components/espressif__spi_nand_flash"
+  espressif/dhara:
+    version: "==1.1.0"
+    override_path: "${MOSAICO_BSP_ROOT}/components/espressif__dhara"
+  espressif/tinyusb: "==0.21.0~4"
+  mosaico_module_mgr:
+    version: "*"
+    override_path: "${MOSAICO_BSP_ROOT}/components/mosaico_module_mgr"
+  mosaico_module_camera:
+    version: "*"
+    override_path: "${MOSAICO_BSP_ROOT}/components/mosaico_module_camera"
+  mosaico_module_interact:
+    version: "*"
+    override_path: "${MOSAICO_BSP_ROOT}/components/mosaico_module_interact"
+  # The BSP display adapter uses headers deprecated by LVGL 9.6.
+  lvgl/lvgl: "==9.5.0"
+
+  # Preserve the current transitive solve without adding link requirements.
+  espressif/bmi270_sensor:
+    version: "==0.4.1"
+    require: "no"
+  espressif/bmm150:
+    version: "==1.1.0"
+    require: "no"
+  espressif/bq27220:
+    version: "==0.2.0"
+    require: "no"
+  espressif/button:
+    version: "==4.2.3"
+    require: "no"
+  espressif/cmake_utilities:
+    version: "==0.5.3"
+    require: "no"
+  espressif/esp_cam_sensor:
+    version: "==2.6.0"
+    require: "no"
+  espressif/esp_codec_dev:
+    version: "==1.6.2"
+    require: "no"
+  espressif/esp_display_present:
+    version: "==1.2.0"
+    require: "no"
+  espressif/esp_lcd_co5300:
+    version: "==2.2.0"
+    require: "no"
+  espressif/esp_lcd_touch:
+    version: "==1.2.1"
+    require: "no"
+  espressif/esp_lcd_touch_cst9220:
+    version: "==0.1.1"
+    require: "no"
+  espressif/esp_lv_decoder:
+    version: "==0.5.0"
+    require: "no"
+  espressif/esp_lv_fs:
+    version: "==1.0.1"
+    require: "no"
+  espressif/esp_lvgl_adapter:
+    version: "==0.6.2"
+    require: "no"
+  espressif/esp_mmap_assets:
+    version: "==2.0.1"
+    require: "no"
+  espressif/esp_new_jpeg:
+    version: "==1.0.2"
+    require: "no"
+  espressif/esp_sccb_intf:
+    version: "==1.0.0"
+    require: "no"
+  espressif/esp_tinyusb:
+    version: "==2.4.0"
+    require: "no"
+  espressif/esp_video:
+    version: "==2.5.0"
+    require: "no"
+  espressif/freetype:
+    version: "==2.14.3~1"
+    require: "no"
+  espressif/i2c_bus:
+    version: "==1.5.2"
+    require: "no"
+  espressif/knob:
+    version: "==1.1.0"
+    require: "no"
+  espressif/led_strip:
+    version: "==3.1.1"
+    require: "no"
+  espressif/libpng:
+    version: "==1.6.59"
+    require: "no"
+  espressif/mdns:
+    version: "==1.12.0"
+    require: "no"
+  espressif/qoi:
+    version: "==0.20260529.0"
+    require: "no"
+  espressif/touch_button_sensor:
+    version: "==0.3.0"
+    require: "no"
+  espressif/touch_sensor_fsm:
+    version: "==0.9.1~1"
+    require: "no"
+  espressif/touch_sensor_lowlevel:
+    version: "==1.0.2"
+    require: "no"
+  espressif/usb:
+    version: "==1.6.0"
+    require: "no"
+  espressif/usb_host_uvc:
+    version: "==2.5.2"
+    require: "no"
+  espressif/zlib:
+    version: "==1.3.2~2"
+    require: "no"

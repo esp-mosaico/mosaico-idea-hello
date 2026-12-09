@@ -1,0 +1,9 @@
+<svg xmlns="http://www.w3.org/2000/svg" width="108" height="108" viewBox="0 0 108 108" role="img" aria-labelledby="title description">
+<title id="title">Hello Mosaico</title>
+<desc id="description">沿用已有四格图标，右下角为橙色，放入 C 版问候气泡。</desc>
+<rect id="tile" width="108" height="108" rx="18" fill="#202326"/>
+<g id="pictogram">
+<path d="M35 20H73C84 20 91 28 91 39V56C91 67 83 75 72 75H48L30 88V74C21 72 16 65 16 55V39C16 28 24 20 35 20Z" fill="none" stroke="#F0F2F1" stroke-width="5.6" stroke-linecap="round" stroke-linejoin="round"/>
+<g id="mosaico-grid" transform="translate(30 23.5) scale(2)" fill="none" stroke="#f0f2f1" stroke-width="1.8" stroke-linecap="round" stroke-linejoin="round"><rect x="3" y="3" width="7" height="7" rx="1.2" /><rect x="14" y="3" width="7" height="7" rx="1.2" /><rect x="3" y="14" width="7" height="7" rx="1.2" /><rect class="signal-part" x="14" y="14" width="7" height="7" rx="1.2" stroke="#ff6439" /></g>
+</g>
+</svg>

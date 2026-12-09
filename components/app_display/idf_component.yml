@@ -1,0 +1,6 @@
+dependencies:
+  idf: ">=6.2"
+  esp-mosaico-bsp:
+    version: "*"
+    override_path: "${MOSAICO_BSP_ROOT}/components/esp-mosaico-bsp"
+  espressif/esp-gsp: "==1.5.1"

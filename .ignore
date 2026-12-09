@@ -1,0 +1,21 @@
+# Local caches and device state
+/build*/
+/managed_components/
+/.codex-runs/
+/.gateway/
+/.local/
+**/__pycache__/
+
+# Generated data and binary/reference assets; open exact paths when needed.
+/app/source/
+/components/app_factory/ui/assets/
+/components/app_factory/ui/fonts/
+/components/app_factory/ui/main.json
+/components/app_factory/factory_locale_bindings.inc
+/components/app_factory/factory_locale_catalog.inc
+/components/app_factory/factory_theme.inc
+/components/app_factory/factory_idea_assets.inc
+/PACKAGE_MANIFEST.json
+/assets/idea-icons/*manifest.json
+/assets/idea-icons/*.png
+/website/images/

@@ -1,0 +1,3 @@
+# Component-owned integration, also usable from EXTRA_COMPONENT_DIRS.
+idf_component_get_property(_factory_component mosaico_power COMPONENT_DIR)
+include("${_factory_component}/cmake/sleep_stall.cmake")

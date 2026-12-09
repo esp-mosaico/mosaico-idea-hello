@@ -1,0 +1,9 @@
+dependencies:
+  idf: ">=6.2"
+  esp-mosaico-bsp:
+    version: "*"
+    override_path: "${MOSAICO_BSP_ROOT}/components/esp-mosaico-bsp"
+  joltwallet/littlefs: "==1.23.0"
+  espressif/spi_nand_flash:
+    version: "==1.4.4"
+    override_path: "${MOSAICO_BSP_ROOT}/components/espressif__spi_nand_flash"

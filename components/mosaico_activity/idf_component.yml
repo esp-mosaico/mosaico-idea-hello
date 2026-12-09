@@ -1,0 +1,4 @@
+version: "0.1.0"
+description: "Hardware-independent key and magnetic activity detection"
+dependencies:
+  idf: ">=6.0"

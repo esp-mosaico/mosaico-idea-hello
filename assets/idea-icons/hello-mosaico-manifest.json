@@ -1,0 +1,50 @@
+{
+  "style": "mosaico-idea-v1",
+  "id": "hello-mosaico",
+  "idea": {
+    "zh-CN": "你好，Mosaico",
+    "en": "Hello Mosaico"
+  },
+  "selected_direction": "C",
+  "concept": "The original four-square symbol inside the approved greeting bubble; bottom-right accent",
+  "editable_source": "hello-mosaico.svg",
+  "grid_source": "hello-mosaico.svg",
+  "grid_origin": "src/esp-mosaico-utils-ui/esp-mosaico-recovery/docs/vibe-mode-pulse-handoff-v2-20261014/assets/icons/system-grid.svg",
+  "palette": {
+    "tile": "#202326",
+    "paper": "#F0F2F1",
+    "accent": "#FF6439"
+  },
+  "sizes": [
+    56,
+    64,
+    96,
+    108,
+    512
+  ],
+  "native_corner_radius_px": {
+    "56": 10,
+    "64": 10.666666666666666,
+    "96": 18,
+    "108": 18.0,
+    "512": 85.33333333333333
+  },
+  "renderer": "librsvg, 4x supersampling, Lanczos downsample",
+  "device_export": {
+    "path": "hello-mosaico-device.png",
+    "size_px": 64,
+    "bytes": 1169,
+    "format": "RGBA PNG",
+    "compression": "16 colors, exact brand palette, deflate level 9"
+  },
+  "files_sha256": {
+    "hello-mosaico.svg": "d4becbc2fbab6956537a55adf667c3bdb2fba55c3b8b954d9d9894c5bbacfe14",
+    "hello-mosaico-56.png": "351ffd7a643ce8c0f4f285407e3ba14c79e118ff06c0158e2b0e559661c7eb25",
+    "hello-mosaico-64.png": "7ea2313fa98dc45e7403e400598d13ec92e1075df0df7fe5423053518b0bf2a3",
+    "hello-mosaico-96.png": "b839946b22ca8c660b4a9312b8ef2af800179bcd62ce3808e9ff0627026d0605",
+    "hello-mosaico-108.png": "987235e2aaa9bb4cdb0403b9f7b5e06f26e6e7833aaebd5273e8c8b557120edc",
+    "hello-mosaico-512.png": "d9a9f363e6cbea22df63db9d2997e89e7b609e4fc270eeecda79e57c5aa81b81",
+    "hello-mosaico-device.png": "94baadd5e45c6f7e88ea3f2694b18ab3e1d43956c38d9af6e9e18736656da24a"
+  },
+  "grid_element": "mosaico-grid"
+}

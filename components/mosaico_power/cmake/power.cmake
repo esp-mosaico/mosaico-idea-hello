@@ -1,0 +1,5 @@
+include_guard(GLOBAL)
+include("${CMAKE_CURRENT_LIST_DIR}/i2c_lifecycle.cmake")
+include("${CMAKE_CURRENT_LIST_DIR}/sleep_stall.cmake")
+include("${CMAKE_CURRENT_LIST_DIR}/restart_dma.cmake")
+include("${CMAKE_CURRENT_LIST_DIR}/dfs_cache.cmake")

@@ -1,0 +1,8 @@
+{
+  "forbidden_apis": [],
+  "generated_checks": [
+    ["python", "-B", "tools/generate_factory_scene.py", "--check"],
+    ["python", "-B", "tools/generate_idea_presentation.py", "--check"]
+  ],
+  "compile_commands": "build/compile_commands.json"
+}

@@ -1,0 +1,830 @@
+{
+  "reference": "app/source/preview.html",
+  "reference_sha256": "42a438043e89eef4a525157eb263b2096c00e49a7b349a55949b22062aba8121",
+  "render": {
+    "device": [
+      480,
+      480
+    ],
+    "supersample": 4,
+    "output": "RGB PNG plus compile-time RGBA corner masks",
+    "browser": "156.0.8078.4"
+  },
+  "fonts_manifest": "../../fonts/FactoryUI-manifest.json",
+  "geometry": {
+    "device": {
+      "w": 480,
+      "h": 480
+    },
+    "cameraMark": {
+      "x": 32.959999084472656,
+      "y": 148.239990234375,
+      "w": 190.08001708984375,
+      "h": 155.52001953125
+    },
+    "lens": {
+      "x": 108.56000518798828,
+      "y": 213.04000854492188,
+      "w": 38.87999725341797,
+      "h": 38.8800048828125
+    },
+    "board": {
+      "x": 288.6400146484375,
+      "y": 162.63999938964844,
+      "w": 126.719970703125,
+      "h": 126.71998596191406
+    },
+    "leds": [
+      {
+        "x": 304.4800109863281,
+        "y": 268.239990234375,
+        "w": 7.03997802734375,
+        "h": 7.040008544921875
+      },
+      {
+        "x": 304.4800109863281,
+        "y": 238.32000732421875,
+        "w": 7.03997802734375,
+        "h": 7.0399932861328125
+      },
+      {
+        "x": 304.4800109863281,
+        "y": 208.39999389648438,
+        "w": 7.03997802734375,
+        "h": 7.040008544921875
+      },
+      {
+        "x": 304.4800109863281,
+        "y": 178.48001098632812,
+        "w": 7.03997802734375,
+        "h": 7.03997802734375
+      },
+      {
+        "x": 374,
+        "y": 254.16000366210938,
+        "w": 7.03997802734375,
+        "h": 7.040008544921875
+      },
+      {
+        "x": 374,
+        "y": 189.04000854492188,
+        "w": 7.03997802734375,
+        "h": 7.0399932861328125
+      }
+    ],
+    "touchPads": [
+      {
+        "x": 322.9599914550781,
+        "y": 235.67999267578125,
+        "w": 41.360015869140625,
+        "h": 43.1199951171875
+      },
+      {
+        "x": 322.9599914550781,
+        "y": 173.1999969482422,
+        "w": 41.360015869140625,
+        "h": 43.12001037597656
+      }
+    ],
+    "infrared": {
+      "x": 394.239990234375,
+      "y": 263.8399963378906,
+      "w": 13.20001220703125,
+      "h": 11.44000244140625
+    },
+    "pir": {
+      "x": 386.32000732421875,
+      "y": 212.8000030517578,
+      "w": 24.6400146484375,
+      "h": 24.639999389648438
+    },
+    "light": {
+      "x": 392.47998046875,
+      "y": 174.95999145507812,
+      "w": 15.84002685546875,
+      "h": 15.840011596679688
+    },
+    "supportIcons": [
+      {
+        "x": 35,
+        "y": 366,
+        "w": 24,
+        "h": 24
+      },
+      {
+        "x": 35,
+        "y": 421.5,
+        "w": 24,
+        "h": 24
+      }
+    ],
+    "supportChevrons": [
+      {
+        "x": 429,
+        "y": 370,
+        "w": 16,
+        "h": 16
+      },
+      {
+        "x": 429,
+        "y": 425.5,
+        "w": 16,
+        "h": 16
+      }
+    ],
+    "titles": [
+      {
+        "x": 28,
+        "y": 84,
+        "w": 200,
+        "h": 38
+      },
+      {
+        "x": 252,
+        "y": 84,
+        "w": 200,
+        "h": 38
+      }
+    ],
+    "statuses": [
+      {
+        "x": 40,
+        "y": 126,
+        "w": 176,
+        "h": 24
+      },
+      {
+        "x": 264,
+        "y": 126,
+        "w": 176,
+        "h": 24
+      }
+    ],
+    "guides": [
+      {
+        "x": 34,
+        "y": 296,
+        "w": 93,
+        "h": 24
+      },
+      {
+        "x": 353,
+        "y": 296,
+        "w": 93,
+        "h": 24
+      }
+    ],
+    "portArrows": [
+      {
+        "x": 34,
+        "y": 298,
+        "w": 20,
+        "h": 20
+      },
+      {
+        "x": 426,
+        "y": 298,
+        "w": 20,
+        "h": 20
+      }
+    ]
+  },
+  "lens": {
+    "center": [
+      128,
+      232.48
+    ],
+    "canvas": [
+      95,
+      199,
+      66,
+      66
+    ],
+    "black_radius": 19.44,
+    "black_stroke": 4.536,
+    "focus_radius": 25.92,
+    "focus_stroke": 1.08,
+    "red_radius": 3.24,
+    "period_ms": 5800,
+    "key_times": [
+      0,
+      0.24,
+      0.41,
+      0.53,
+      0.77,
+      1
+    ],
+    "focus_angles": [
+      -22,
+      -22,
+      34,
+      34,
+      -22,
+      -22
+    ],
+    "focus_scales": [
+      1,
+      1,
+      0.94,
+      0.94,
+      1,
+      1
+    ],
+    "glass_scales": [
+      1,
+      1,
+      0.91,
+      0.91,
+      1,
+      1
+    ],
+    "easing": [
+      0.45,
+      0,
+      0.25,
+      1
+    ]
+  },
+  "assets": {
+    "module_board": {
+      "file": "module_board.png",
+      "bounds": {
+        "x": 288,
+        "y": 162,
+        "w": 128,
+        "h": 128
+      },
+      "mode": "RGB",
+      "sha256": "0f15273930d252bbe9eb1e338e92365f327652d344c18b556499f035bdd89ab6"
+    },
+    "module_led_0": {
+      "file": "module_led_0.png",
+      "bounds": {
+        "x": 303,
+        "y": 266,
+        "w": 10,
+        "h": 11
+      },
+      "mode": "RGB",
+      "sha256": "e7f4f35a97e4e5a746a764cae2a1a3b23bd241845ccd8b1ab3c2c60c3480ede5"
+    },
+    "module_led_1": {
+      "file": "module_led_1.png",
+      "bounds": {
+        "x": 303,
+        "y": 236,
+        "w": 10,
+        "h": 11
+      },
+      "mode": "RGB",
+      "sha256": "4593000a71f412aebcdc2478aae01471432c5f3b83e42f8e6947da6cfbd619d4"
+    },
+    "module_led_2": {
+      "file": "module_led_2.png",
+      "bounds": {
+        "x": 303,
+        "y": 206,
+        "w": 10,
+        "h": 11
+      },
+      "mode": "RGB",
+      "sha256": "ce7b812449b8cf314c9c297ea277649afaff1b35d08d5c55ddc4d1dfeafb1025"
+    },
+    "module_led_3": {
+      "file": "module_led_3.png",
+      "bounds": {
+        "x": 303,
+        "y": 177,
+        "w": 10,
+        "h": 10
+      },
+      "mode": "RGB",
+      "sha256": "9e64d58d0179738fce8fab2f72d6690713bd43ac0cc455a9b5c515b9a72dec61"
+    },
+    "module_led_4": {
+      "file": "module_led_4.png",
+      "bounds": {
+        "x": 372,
+        "y": 252,
+        "w": 11,
+        "h": 11
+      },
+      "mode": "RGB",
+      "sha256": "a94f574737a9c6f6d64b376a8b3f4c09a38826138f845de1357b834c7ee98eee"
+    },
+    "module_led_5": {
+      "file": "module_led_5.png",
+      "bounds": {
+        "x": 372,
+        "y": 187,
+        "w": 11,
+        "h": 11
+      },
+      "mode": "RGB",
+      "sha256": "5ba559387a4c821201090600e180acff535b943d9327c4e1de0951ac505c3c50"
+    },
+    "module_touch_pulse": {
+      "file": "module_touch_pulse.png",
+      "bounds": {
+        "x": 321,
+        "y": 234,
+        "w": 45,
+        "h": 46
+      },
+      "mode": "RGB",
+      "sha256": "2c359c0c4073d8f29dc33b7b75c61f06fcae5638bb16516c91ae6f45c51b4ea0"
+    },
+    "module_ir_pulse": {
+      "file": "module_ir_pulse.png",
+      "bounds": {
+        "x": 393,
+        "y": 262,
+        "w": 16,
+        "h": 15
+      },
+      "mode": "RGB",
+      "sha256": "bd277c453d438d0b859ad4a88c9247df66cbb508fd969cab39f7c0132f94c6e0"
+    },
+    "camera_body": {
+      "file": "camera_body.png",
+      "bounds": {
+        "x": 32,
+        "y": 148,
+        "w": 192,
+        "h": 156
+      },
+      "mode": "RGB",
+      "sha256": "c19d6707197fe96ac9387f604f3d3df535cd9f0593e5c1b0fc9fd97124921222"
+    },
+    "community_qr": {
+      "file": "community_qr.png",
+      "bounds": {
+        "x": 82,
+        "y": 98,
+        "w": 316,
+        "h": 316
+      },
+      "mode": "RGB",
+      "sha256": "39e9c37aac8d19ecb115fa07d2ed8751a81f3b58e9f3e7ec0cbae1a46ca73c75"
+    },
+    "arrow_left_camera": {
+      "file": "arrow_left_camera.png",
+      "bounds": {
+        "x": 0,
+        "y": 0,
+        "w": 20,
+        "h": 20
+      },
+      "background": "#F4F4F2",
+      "mode": "RGB",
+      "sha256": "b158c3977449db344ab48449a8ed1cf71ef6da21420febab79e9f982ec6a6959"
+    },
+    "arrow_right_module": {
+      "file": "arrow_right_module.png",
+      "bounds": {
+        "x": 0,
+        "y": 0,
+        "w": 20,
+        "h": 20
+      },
+      "background": "#FF6439",
+      "mode": "RGB",
+      "sha256": "ee7dc2c6d44a4df87b2a06ac67ef7f9bf6268fcbb578bce0b8b06210885cdd21"
+    },
+    "help": {
+      "file": "help.png",
+      "bounds": {
+        "x": 0,
+        "y": 0,
+        "w": 24,
+        "h": 24
+      },
+      "background": "#1B1B1B",
+      "mode": "RGB",
+      "sha256": "63999ebb5b7718ba4e70b70b6bdf001d2c6b5f2a8ebeb3e5d431072f1765e007"
+    },
+    "community": {
+      "file": "community.png",
+      "bounds": {
+        "x": 0,
+        "y": 0,
+        "w": 24,
+        "h": 24
+      },
+      "background": "#1B1B1B",
+      "mode": "RGB",
+      "sha256": "61f617c6772657d774a87832a1d5770b02d5790ff4c177e929a3f5b889ff273b"
+    },
+    "chevron": {
+      "file": "chevron.png",
+      "bounds": {
+        "x": 0,
+        "y": 0,
+        "w": 16,
+        "h": 16
+      },
+      "background": "#1B1B1B",
+      "mode": "RGB",
+      "sha256": "b7ba54a79408c9ff2585b2820192ec103e3b3373ef665a83a683c752b67884ba"
+    },
+    "folder": {
+      "file": "folder.png",
+      "bounds": {
+        "x": 0,
+        "y": 0,
+        "w": 24,
+        "h": 24
+      },
+      "background": "#242424",
+      "mode": "RGB",
+      "sha256": "28e97a8455c8e6fba2daa6b716057a269db6cff56678db133e69e04e4a21686e"
+    },
+    "folder_dark": {
+      "file": "folder_dark.png",
+      "bounds": {
+        "x": 0,
+        "y": 0,
+        "w": 24,
+        "h": 24
+      },
+      "background": "#F4F4F2",
+      "mode": "RGB",
+      "sha256": "291d9ae57b21cd8ee44c65e12d8f3fe60c35253e9dcde24b9f8d3f3493466618"
+    },
+    "file": {
+      "file": "file.png",
+      "bounds": {
+        "x": 0,
+        "y": 0,
+        "w": 24,
+        "h": 24
+      },
+      "background": "#242424",
+      "mode": "RGB",
+      "sha256": "47cf5b60edf542ee8e9b4524c4c99fbdcc1e563c16d57fed7b2f00b9fd53c2a9"
+    },
+    "keys": {
+      "file": "keys.png",
+      "bounds": {
+        "x": 0,
+        "y": 0,
+        "w": 24,
+        "h": 24
+      },
+      "background": "#242424",
+      "mode": "RGB",
+      "sha256": "5ebc200e49b17fcfa4cb267b8c1a86176e39b9c290e653c04db5e764da4adb6e"
+    },
+    "cpu": {
+      "file": "cpu.png",
+      "bounds": {
+        "x": 0,
+        "y": 0,
+        "w": 24,
+        "h": 24
+      },
+      "background": "#242424",
+      "mode": "RGB",
+      "sha256": "be15b7209fead2930dac19d8c07415ec049f2e9f7bff13c7ddc7d9865db07fc3"
+    },
+    "sun": {
+      "file": "sun.png",
+      "bounds": {
+        "x": 0,
+        "y": 0,
+        "w": 24,
+        "h": 24
+      },
+      "background": "#242424",
+      "mode": "RGB",
+      "sha256": "a7f30eadd81f5d9095388910289256f80c7b5edbd023ae6a5d04a1de66dec194"
+    },
+    "flip": {
+      "file": "flip.png",
+      "bounds": {
+        "x": 0,
+        "y": 0,
+        "w": 24,
+        "h": 24
+      },
+      "background": "#242424",
+      "mode": "RGB",
+      "sha256": "c02ce24d191989c9804190c2d33f748ac0e22795b48231df10298add35ed68c1"
+    },
+    "infrared": {
+      "file": "infrared.png",
+      "bounds": {
+        "x": 0,
+        "y": 0,
+        "w": 24,
+        "h": 24
+      },
+      "background": "#FF6439",
+      "mode": "RGB",
+      "sha256": "1f705cf0e4414f3d1bc14dc64dca8ff7d2f301cf91c8f0e518081574ca813f07"
+    },
+    "back": {
+      "file": "back.png",
+      "bounds": {
+        "x": 0,
+        "y": 0,
+        "w": 24,
+        "h": 24
+      },
+      "background": "#242424",
+      "mode": "RGB",
+      "sha256": "3d1109c9af911aef012954ee2f4775d7563e6e6aa9fb1710a48bb24fc6fb5187"
+    },
+    "arrow_next": {
+      "file": "arrow_next.png",
+      "bounds": {
+        "x": 0,
+        "y": 0,
+        "w": 20,
+        "h": 20
+      },
+      "background": "#F4F4F2",
+      "mode": "RGB",
+      "sha256": "79023f1e657b93d887a2e0120434f05e94f1278174a598ffce60b354ae3a9188"
+    },
+    "question_detail": {
+      "file": "question_detail.png",
+      "bounds": {
+        "x": 0,
+        "y": 0,
+        "w": 25,
+        "h": 25
+      },
+      "background": "#0B0B0B",
+      "mode": "RGB",
+      "sha256": "f33fb460a4bf0fc40d9dbc8c860e66295bb4f4fc17ed3dfcac53638cfc56bb32"
+    },
+    "expand": {
+      "file": "expand.png",
+      "bounds": {
+        "x": 0,
+        "y": 0,
+        "w": 19,
+        "h": 19
+      },
+      "background": "#242424",
+      "mode": "RGB",
+      "sha256": "b4a03358a71b7138af03e22a48221e5831aef5194b4d957334d9b2d87f8602c7"
+    },
+    "collapse": {
+      "file": "collapse.png",
+      "bounds": {
+        "x": 0,
+        "y": 0,
+        "w": 19,
+        "h": 19
+      },
+      "background": "#242424",
+      "mode": "RGB",
+      "sha256": "6c2f8963150f15243f06a441f093bdefd60b975c1d96dc64258337b0e974feca"
+    },
+    "camera_small": {
+      "file": "camera_small.png",
+      "bounds": {
+        "x": 0,
+        "y": 0,
+        "w": 24,
+        "h": 24
+      },
+      "background": "#242424",
+      "mode": "RGB",
+      "sha256": "27a133d869e2f0f0ef36a85bce70963f564011bc55fb9c591c0015bb30fa3340"
+    },
+    "module_small": {
+      "file": "module_small.png",
+      "bounds": {
+        "x": 0,
+        "y": 0,
+        "w": 24,
+        "h": 24
+      },
+      "background": "#242424",
+      "mode": "RGB",
+      "sha256": "be15b7209fead2930dac19d8c07415ec049f2e9f7bff13c7ddc7d9865db07fc3"
+    },
+    "camera_wait": {
+      "file": "camera_wait.png",
+      "bounds": {
+        "x": 0,
+        "y": 0,
+        "w": 24,
+        "h": 24
+      },
+      "background": "#0B0B0B",
+      "mode": "RGB",
+      "sha256": "5110b5dc2a1d6c727a91682a809e666dacf4450976618bb1efb165372f91c5f4"
+    },
+    "module_wait": {
+      "file": "module_wait.png",
+      "bounds": {
+        "x": 0,
+        "y": 0,
+        "w": 24,
+        "h": 24
+      },
+      "background": "#0B0B0B",
+      "mode": "RGB",
+      "sha256": "5e11ba37c358b65fc657d00ffae8eef61550dafe64c53c859822ab8bc1447f71"
+    },
+    "chevron_surface": {
+      "file": "chevron_surface.png",
+      "bounds": {
+        "x": 0,
+        "y": 0,
+        "w": 16,
+        "h": 16
+      },
+      "background": "#242424",
+      "mode": "RGB",
+      "sha256": "3972e0d637bc1efd4fed0e61a6153bd021fa6d5ec400ca48e2842f3e0c90ce59"
+    },
+    "folder_orange": {
+      "file": "folder_orange.png",
+      "bounds": {
+        "x": 0,
+        "y": 0,
+        "w": 24,
+        "h": 24
+      },
+      "background": "#FF6439",
+      "mode": "RGB",
+      "sha256": "2ba3016b59f95de09bb6ccd683d34b8b5a6065d00979c182b4e62daf71c6f12c"
+    },
+    "arrow_orange": {
+      "file": "arrow_orange.png",
+      "bounds": {
+        "x": 0,
+        "y": 0,
+        "w": 20,
+        "h": 20
+      },
+      "background": "#FF6439",
+      "mode": "RGB",
+      "sha256": "a11677d021a0cc8dccd181b04df3f692ab84600b640f378da7633dd3278706a1"
+    },
+    "refresh_paper": {
+      "file": "refresh_paper.png",
+      "bounds": {
+        "x": 0,
+        "y": 0,
+        "w": 20,
+        "h": 20
+      },
+      "background": "#F4F4F2",
+      "mode": "RGB",
+      "sha256": "631d4145ad2f112c8569b7fd03850d74d3b8f48e3deab44e08073c602c544024"
+    },
+    "motion_gray": {
+      "file": "motion_gray.png",
+      "bounds": {
+        "x": 0,
+        "y": 0,
+        "w": 24,
+        "h": 24
+      },
+      "background": "#242424",
+      "mode": "RGB",
+      "sha256": "d8533572fa3b7e6b9123ace93a5b0f06068cc5d1d68a35ca52a4117248c4fb0f"
+    },
+    "motion_active": {
+      "file": "motion_active.png",
+      "bounds": {
+        "x": 0,
+        "y": 0,
+        "w": 24,
+        "h": 24
+      },
+      "background": "#242424",
+      "mode": "RGB",
+      "sha256": "82cbb338e99bd933d395266471335e572851b8edc7e2efdaee6efc5130d8ccb7"
+    },
+    "sun_small": {
+      "file": "sun_small.png",
+      "bounds": {
+        "x": 0,
+        "y": 0,
+        "w": 16,
+        "h": 16
+      },
+      "background": "#242424",
+      "mode": "RGB",
+      "sha256": "dbde8b0221d8314c9ff386df4580f03c645c35f832bc682be00613f95a1cdfdf"
+    },
+    "touch_pad_idle": {
+      "file": "touch_pad_idle.png",
+      "bounds": {
+        "x": 0,
+        "y": 0,
+        "w": 182,
+        "h": 84
+      },
+      "background": "#F4F4F2",
+      "mode": "RGB",
+      "sha256": "8143967205f2c9420acd2de27f03b27506480cd76a9293db947250504771882d"
+    },
+    "touch_pad_active": {
+      "file": "touch_pad_active.png",
+      "bounds": {
+        "x": 0,
+        "y": 0,
+        "w": 182,
+        "h": 84
+      },
+      "background": "#F4F4F2",
+      "mode": "RGB",
+      "sha256": "d8c5b79afbe01a69148ec5ea3fc07f1905fa9a86c0118899f7ad07987d9e1108"
+    },
+    "focus_canvas": {
+      "file": "focus_canvas.png",
+      "bounds": {
+        "x": 0,
+        "y": 0,
+        "w": 66,
+        "h": 66
+      },
+      "background": "#F4F4F2",
+      "mode": "RGB",
+      "sha256": "c4ac0b2efcdb6087f38069580312f179642239969bc66782a209e6eb0aff5901"
+    },
+    "preview_canvas": {
+      "file": "preview_canvas.png",
+      "bounds": {
+        "x": 0,
+        "y": 0,
+        "w": 432,
+        "h": 248
+      },
+      "background": "#E8E8E8",
+      "mode": "RGB",
+      "sha256": "7bd2f6d7866854f806596b0b17a1c3e5697a59f526d0a6c1feac13878e4efd3d"
+    },
+    "camera_corner_tl": {
+      "file": "camera_corner_tl.png",
+      "bounds": {
+        "x": 24,
+        "y": 88,
+        "w": 24,
+        "h": 24
+      },
+      "mode": "RGBA",
+      "samples_per_axis": 4,
+      "alpha_policy": "black outside rounded preview, transparent inside",
+      "sha256": "629e59ac0256eec1f8035993634b3b564acd244a625d66e64a27b948a5884a7a"
+    },
+    "camera_corner_tr": {
+      "file": "camera_corner_tr.png",
+      "bounds": {
+        "x": 432,
+        "y": 88,
+        "w": 24,
+        "h": 24
+      },
+      "mode": "RGBA",
+      "samples_per_axis": 4,
+      "alpha_policy": "black outside rounded preview, transparent inside",
+      "sha256": "9ca94da2704ed4d1be4b060ec4d0da23cce442c041d0b93ea87061c9eb81125d"
+    },
+    "camera_corner_bl": {
+      "file": "camera_corner_bl.png",
+      "bounds": {
+        "x": 24,
+        "y": 312,
+        "w": 24,
+        "h": 24
+      },
+      "mode": "RGBA",
+      "samples_per_axis": 4,
+      "alpha_policy": "black outside rounded preview, transparent inside",
+      "sha256": "27fd90b177f26ef68cad1256df673f913645262756d8c16fde8f9ae8fdc519df"
+    },
+    "camera_corner_br": {
+      "file": "camera_corner_br.png",
+      "bounds": {
+        "x": 432,
+        "y": 312,
+        "w": 24,
+        "h": 24
+      },
+      "mode": "RGBA",
+      "samples_per_axis": 4,
+      "alpha_policy": "black outside rounded preview, transparent inside",
+      "sha256": "72a435592de6f21161dda6b98ed7efa85bfc101f91c080f960cafb5c288f627d"
+    }
+  },
+  "sources": {
+    "original_qr_sha256": "2f16628f033025d47ddac90f3d4bc42343b7f5b3d9ce9157d3b3a5b25f6d0e54",
+    "english_qr_sha256": "29d88d4c0a6cedfd3a58dd237e1a447f2b54c479d94085ea5be8104ade9634f5",
+    "icons": "app/source/icons.js"
+  },
+  "qr_verification": {
+    "same_payload": true,
+    "payload_sha256": "f837ae0a015851c34f36e42a49510a50c8c3b99e4a48418fb98bb286c25166f6",
+    "english_original_decodes": true,
+    "english_payload_sha256": "54b201d849b8d58c0873f49493959c345a184ad0f3cef4720d266e4608916d99"
+  }
+}

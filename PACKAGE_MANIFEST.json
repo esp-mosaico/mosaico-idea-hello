@@ -1,0 +1,1342 @@
+{
+  "schema": 1,
+  "project": "hello-mosaico",
+  "files": {
+    ".editorconfig": {
+      "bytes": 230,
+      "sha256": "9644900f5365e779235e4fab19e16690f8f89d334f78b76d9719ea535b4617aa"
+    },
+    ".gitattributes": {
+      "bytes": 332,
+      "sha256": "4ea2003bd1028ed1da103c74587aa7f16a664479bfc06e353f651e04215677af"
+    },
+    ".github/workflows/ci.yml": {
+      "bytes": 844,
+      "sha256": "091996f2dd47e2a265486434a0dacf0ceb94d4fb0eb686c6126e2b23d901e7d4"
+    },
+    ".gitignore": {
+      "bytes": 706,
+      "sha256": "1bce4a84773009f01741548a24981c3abac6dd5bead2241f47e0721d72ed5485"
+    },
+    ".ignore": {
+      "bytes": 600,
+      "sha256": "2afae6625fc8f702c7f2efe64d75b1741e7a9ac1917bfa809eec43e1a63aeb4d"
+    },
+    ".pre-commit-config.yaml": {
+      "bytes": 2743,
+      "sha256": "0f62fe51dea923fcf70cba658b0a48c2598fed94ed4e86124f6151016b7a2192"
+    },
+    "AGENTS.md": {
+      "bytes": 2688,
+      "sha256": "34ded8afde50beac21d4c910155f864c658d16d868e2719241f0c4e598c6fe49"
+    },
+    "CHANGELOG.md": {
+      "bytes": 3313,
+      "sha256": "18bb62cfa23294dd54710a72b1a55160cae6a221cfa9f58270bda8bd690c9b7a"
+    },
+    "CMakeLists.txt": {
+      "bytes": 4444,
+      "sha256": "755f0a655ca1b7af956ddc268ce0de73e47cfb5b2b310ac40bf4d38577b1d299"
+    },
+    "CONTRIBUTING.md": {
+      "bytes": 4050,
+      "sha256": "38477dd437f860ad4bd7325dfe01ee692cf76e0cbd65a56ef99f46eda7db6d01"
+    },
+    "LICENSE": {
+      "bytes": 11358,
+      "sha256": "cfc7749b96f63bd31c3c42b5c471bf756814053e847c10f3eb003417bc523d30"
+    },
+    "NOTICE.md": {
+      "bytes": 1613,
+      "sha256": "7fa428303f64bb44772988a36a5cbb0e8c717c4906ec6566f5ff42941944bf3c"
+    },
+    "README.md": {
+      "bytes": 2661,
+      "sha256": "ec6a1a64a4fe653577a0fef92ebf4ae7fcb6ed4784e45459d703baf465587b2c"
+    },
+    "README_CN.md": {
+      "bytes": 2599,
+      "sha256": "003d42e0ca05642653fd37b304e8942d36ff0416af15d8e57976f738c0b35c07"
+    },
+    "app/README.md": {
+      "bytes": 571,
+      "sha256": "d6b91350792202a07abe1793cb2d55fe2dbee9c6a560d43e6021d5ec12bca820"
+    },
+    "app/app.css": {
+      "bytes": 12423,
+      "sha256": "6ae07c7304a7213335ef5d3294abea9731dfdc8b8a290784bf6ec5834e076f3e"
+    },
+    "app/app.js": {
+      "bytes": 39144,
+      "sha256": "29e51ff48959d75a74b193ebd5ede61c68b34e31c48f4f2f2c4145519c79568a"
+    },
+    "app/index.html": {
+      "bytes": 4693,
+      "sha256": "444ecb2e9224344321c3005b986c82c3c071564b7738a263fc1b3cea76fc2c8f"
+    },
+    "app/source/directions.css": {
+      "bytes": 10451,
+      "sha256": "8a749fe032dba93f660215dcdc3406a7f5e57b4c40e5c0296985dc45165da661"
+    },
+    "app/source/icons.js": {
+      "bytes": 2435,
+      "sha256": "57ac7702361227c39618caaa9ed17101b3f27aaaa3a3b081cfa497f490e12767"
+    },
+    "app/source/preview.html": {
+      "bytes": 154673,
+      "sha256": "42a438043e89eef4a525157eb263b2096c00e49a7b349a55949b22062aba8121"
+    },
+    "assets/idea-icons/cloud-identity.json": {
+      "bytes": 48,
+      "sha256": "637b81094a124ebf15892396e3ecb9d45de7e1f13ecd16039cf87c0eaf9817c7"
+    },
+    "assets/idea-icons/hello-mosaico-108.png": {
+      "bytes": 6608,
+      "sha256": "987235e2aaa9bb4cdb0403b9f7b5e06f26e6e7833aaebd5273e8c8b557120edc"
+    },
+    "assets/idea-icons/hello-mosaico-512.png": {
+      "bytes": 34878,
+      "sha256": "d9a9f363e6cbea22df63db9d2997e89e7b609e4fc270eeecda79e57c5aa81b81"
+    },
+    "assets/idea-icons/hello-mosaico-56.png": {
+      "bytes": 3757,
+      "sha256": "351ffd7a643ce8c0f4f285407e3ba14c79e118ff06c0158e2b0e559661c7eb25"
+    },
+    "assets/idea-icons/hello-mosaico-64.png": {
+      "bytes": 4214,
+      "sha256": "7ea2313fa98dc45e7403e400598d13ec92e1075df0df7fe5423053518b0bf2a3"
+    },
+    "assets/idea-icons/hello-mosaico-96.png": {
+      "bytes": 6740,
+      "sha256": "b839946b22ca8c660b4a9312b8ef2af800179bcd62ce3808e9ff0627026d0605"
+    },
+    "assets/idea-icons/hello-mosaico-device.png": {
+      "bytes": 1169,
+      "sha256": "94baadd5e45c6f7e88ea3f2694b18ab3e1d43956c38d9af6e9e18736656da24a"
+    },
+    "assets/idea-icons/hello-mosaico-manifest.json": {
+      "bytes": 1769,
+      "sha256": "c014ec922f4b59b06ee662cf7394ec2ac9bdaecc55b1bf7bd81ed22b95dd339d"
+    },
+    "assets/idea-icons/hello-mosaico.svg": {
+      "bytes": 988,
+      "sha256": "d4becbc2fbab6956537a55adf667c3bdb2fba55c3b8b954d9d9894c5bbacfe14"
+    },
+    "components/app_display/CMakeLists.txt": {
+      "bytes": 159,
+      "sha256": "fe4dd7f656e1d5c7eb5e2a71272d2b31f75e2806249671134c265d5037a53c0a"
+    },
+    "components/app_display/README.md": {
+      "bytes": 1469,
+      "sha256": "9086d9121886af9e9f1d7331146254f27fa545f39e9a4233b62b3e4461ea2e3f"
+    },
+    "components/app_display/app_display.c": {
+      "bytes": 3009,
+      "sha256": "3c6dbada0cb5a7c5355dc1b660ab49e641ac25d03e7d38a4e41140775008a6bb"
+    },
+    "components/app_display/cmake/display_power.cmake": {
+      "bytes": 1688,
+      "sha256": "31a077ed49376a1df721a442519e91e6f9abf3ce497b8fecd152b794e927fcc0"
+    },
+    "components/app_display/idf_component.yml": {
+      "bytes": 164,
+      "sha256": "c4e5a1181cbffac253ec0f1bdd65c9240895bdadfc07c5a404a109f73afbf5b6"
+    },
+    "components/app_display/include/app_display.h": {
+      "bytes": 609,
+      "sha256": "62f70abd30ef84962bea6ce6ba2d1eaca161fc3429f9f7b2d562a60202b5a822"
+    },
+    "components/app_display/tools/patch_display_power.py": {
+      "bytes": 3453,
+      "sha256": "528af4c85fa54f438df36f92c5851d70fb61a14661394e98e164aa0e89b2d4c3"
+    },
+    "components/app_factory/CMakeLists.txt": {
+      "bytes": 2089,
+      "sha256": "55d8604474a2c2786151094bbdeff042dc9521c5c6b04f41a95ef4724171c5a5"
+    },
+    "components/app_factory/README.md": {
+      "bytes": 20573,
+      "sha256": "2cd1c3af0bd7d69731ba2733e0168f20d630f56abf583dbfd34f835119b8fe8c"
+    },
+    "components/app_factory/app_factory.c": {
+      "bytes": 111081,
+      "sha256": "2abc1756dbcc4537231a022f60147f629f40295b8e0a4490db5e77cf508a5fc8"
+    },
+    "components/app_factory/backend/factory_backend_activity.c": {
+      "bytes": 9786,
+      "sha256": "4e44b200f6a231bc2e28e2f28a959346aec6dacf58800ab5703d74d3ca98b7a0"
+    },
+    "components/app_factory/backend/factory_backend_camera.c": {
+      "bytes": 28374,
+      "sha256": "90b7d8951fec9755402d0e021cf0051e28af6e1f294c130802942cacdc422a96"
+    },
+    "components/app_factory/backend/factory_backend_eeprom.c": {
+      "bytes": 6505,
+      "sha256": "e6b72510f0b872283773f68237663ff36daa850c0fe2c3bc07ce76de9e7dbfc2"
+    },
+    "components/app_factory/backend/factory_backend_files.c": {
+      "bytes": 8425,
+      "sha256": "086d5332635c5dd131633c61f3b9b9d46d6335d836a0b4e4a6a46abb60d4d4ae"
+    },
+    "components/app_factory/backend/factory_backend_idea.c": {
+      "bytes": 5566,
+      "sha256": "d16eef4c8df693052412023c4f179ebec03544344e4e93569e984cc56c04e78e"
+    },
+    "components/app_factory/backend/factory_backend_internal.h": {
+      "bytes": 5799,
+      "sha256": "fa6e53400f2a5c3314395394d4a89a367a892c0d59cf4775e143f7894ad3fd21"
+    },
+    "components/app_factory/backend/factory_backend_modules.c": {
+      "bytes": 16757,
+      "sha256": "b6a34eadbfe010fbb7670e32d2ca930ccd81bea97110f750c3c62e5b9c117778"
+    },
+    "components/app_factory/factory_backend.c": {
+      "bytes": 35653,
+      "sha256": "15eacea3056edcfc6bc4561770fe80ce530501b182bf8fffcf8ed5d1ca302ea6"
+    },
+    "components/app_factory/factory_backend.h": {
+      "bytes": 6009,
+      "sha256": "d504f1b27fcc9e8fb91996eae4a96fcc988ae9abe270ed1a1d4f71c9249a55f3"
+    },
+    "components/app_factory/factory_camera_facing.h": {
+      "bytes": 1105,
+      "sha256": "2b6e06a465d3fef94ef11b2405d363561c975e4e7586b9a0a9a29df58ecdca45"
+    },
+    "components/app_factory/factory_camera_power.inc": {
+      "bytes": 1855,
+      "sha256": "98ee69f0646917ed59ff3276ff82528ee727a6d20f873a3a779d103386ebda35"
+    },
+    "components/app_factory/factory_camera_probe.c": {
+      "bytes": 4897,
+      "sha256": "89e8ab7d9c2c2240430c95e84f0e9bb7df6ad9f303ee9d78a7829e2fd378de2e"
+    },
+    "components/app_factory/factory_camera_probe.h": {
+      "bytes": 949,
+      "sha256": "ec682d485c4d85c3ae9abc1cad90bc602980dba406c9960fb88a5f7f76e03148"
+    },
+    "components/app_factory/factory_camera_sensor_trace.inc": {
+      "bytes": 4930,
+      "sha256": "74fda8698f3958e7995d245ba929785ceb8d09f9db15a47979b7f80039c95c39"
+    },
+    "components/app_factory/factory_diagnostics.c": {
+      "bytes": 13960,
+      "sha256": "e37e0954d86709e59a9490b34d97e1528fa6cbfd18b440ab5d4b0e27ec931bc2"
+    },
+    "components/app_factory/factory_diagnostics.h": {
+      "bytes": 506,
+      "sha256": "63c0013bf134e00c1428bef2a3a8f93bdcfa82e26bbe1fecfc48e8942ba61286"
+    },
+    "components/app_factory/factory_eeprom_profiles.c": {
+      "bytes": 2533,
+      "sha256": "43b8aef08e855389cba6265fbff597c9fbfc4bbf928c0bee8d5ac17560fa32ec"
+    },
+    "components/app_factory/factory_eeprom_profiles.h": {
+      "bytes": 1432,
+      "sha256": "e65a047f0de94480a1531fd7ba9478ae30a3c625808695dcd49477398f818e17"
+    },
+    "components/app_factory/factory_idea_assets.inc": {
+      "bytes": 38749,
+      "sha256": "fc2c96c913d42dab3afdf6da5d0a582d918b4da44c003f7b2a84644c434fa870"
+    },
+    "components/app_factory/factory_idea_device.c": {
+      "bytes": 12990,
+      "sha256": "d82408c22fab25ae0acf7839a679c51b8ce09265d5097b18d06592c085207db9"
+    },
+    "components/app_factory/factory_idea_save.c": {
+      "bytes": 25542,
+      "sha256": "b0ae32a6555ba93d78c195b2f6559609ae047c335a5b9edcd143fd6338ce8be7"
+    },
+    "components/app_factory/factory_idea_save.h": {
+      "bytes": 2815,
+      "sha256": "85cc3f7689d548b97bf07216ea13382c4998ee962740106a45c656cd0d1b2b14"
+    },
+    "components/app_factory/factory_idea_stream.h": {
+      "bytes": 2041,
+      "sha256": "c2c54fd6984c029c4825adb5d56bbd7ee2e73368bc483899e4fa3e53c04e4e70"
+    },
+    "components/app_factory/factory_identity.h": {
+      "bytes": 146,
+      "sha256": "174d364edacc084449fcc066c0cc3cde47847a1fb7b118f3ca0f87410cde7ff8"
+    },
+    "components/app_factory/factory_locale.c": {
+      "bytes": 5451,
+      "sha256": "9bdd5cc609f449e0811a799c5482082cfc03a613cad6ba9d71e4968b005965e0"
+    },
+    "components/app_factory/factory_locale.h": {
+      "bytes": 1293,
+      "sha256": "ea1e777fb0e6194b4cb6c5a781d898aec6349d2d46e20ce66f8ad282901e39ad"
+    },
+    "components/app_factory/factory_locale_bindings.inc": {
+      "bytes": 8293,
+      "sha256": "c7e81311265f19cadce87626aa25537c7d867d0bdd026270209f2a60b8d2761b"
+    },
+    "components/app_factory/factory_locale_catalog.inc": {
+      "bytes": 15881,
+      "sha256": "a51a49c5e274f54140892397bee323a53128e468fd329d1210bf41c7f3ecaea7"
+    },
+    "components/app_factory/factory_motion.c": {
+      "bytes": 5076,
+      "sha256": "fbe02f1f816a0ea6a64f45b51dd571e34892f293448a7b9437edb85995bb5444"
+    },
+    "components/app_factory/factory_motion.h": {
+      "bytes": 434,
+      "sha256": "fef31921b316f5df1dbb5d3620efe683a7aa618e41b6f767b3b3f54112d610b6"
+    },
+    "components/app_factory/factory_theme.inc": {
+      "bytes": 6005,
+      "sha256": "78ea772182f65a79a0fc49b2077a5b23f49bd42cc49f8093f1092ca504a9c7be"
+    },
+    "components/app_factory/host/CMakeLists.txt": {
+      "bytes": 1911,
+      "sha256": "cd7dbb3a1aafdba0c9800c0795f4e888861c6a9e1727160975df33d0affb586f"
+    },
+    "components/app_factory/host/factory_backend_host.c": {
+      "bytes": 40774,
+      "sha256": "567f218b76ffe478879b6b7afcb433b4916071b3a161c442a65b8523a5c26cd0"
+    },
+    "components/app_factory/host/platform_pc.c": {
+      "bytes": 476,
+      "sha256": "57fe764a511591b47f0a5a6f476b699de44cfb7352934c39910843ecafb5a257"
+    },
+    "components/app_factory/host/tests/_support.py": {
+      "bytes": 1926,
+      "sha256": "35561ab9db0bd085fdd366a646bf1206be4b3faa499ab1334f0adc2de34aff1f"
+    },
+    "components/app_factory/host/tests/test_activity.py": {
+      "bytes": 4898,
+      "sha256": "a104413d4def7c9868895c34c4f13ac2b073e6c0a04fa1aa10b38afee67193cf"
+    },
+    "components/app_factory/host/tests/test_activity_input.py": {
+      "bytes": 4342,
+      "sha256": "6bb0abeaf525f9fd226e5f5f99b836935d680ea0bf1c50fd2f52819e5664af6d"
+    },
+    "components/app_factory/host/tests/test_activity_navigation.py": {
+      "bytes": 4233,
+      "sha256": "fe2a70d342f078034f8ea242af8f6c3d347a646580f94bb7cdd92f33bdfc95e9"
+    },
+    "components/app_factory/host/tests/test_activity_watch.py": {
+      "bytes": 7579,
+      "sha256": "692453f3f2f0d05106e68ad41018129989b1e8356dc84901e1d361d746801ee8"
+    },
+    "components/app_factory/host/tests/test_audio.py": {
+      "bytes": 10540,
+      "sha256": "fa033dc798181e498b9820a438558cce78a5a331689a75ba2f1ce9afde3bf7b6"
+    },
+    "components/app_factory/host/tests/test_build_metadata.py": {
+      "bytes": 14012,
+      "sha256": "5db5f230cd5f2053c45dc4d3aefa011aaee8770d50002900f3496032841b3600"
+    },
+    "components/app_factory/host/tests/test_camera_clock.py": {
+      "bytes": 3006,
+      "sha256": "5049b0f09464ab7e1149f4733ba03d362941839c229a3afeee5229bf65ee8f0b"
+    },
+    "components/app_factory/host/tests/test_camera_dma.py": {
+      "bytes": 50406,
+      "sha256": "988cb6782db3acf9e6a46203149ab9ce7d7bdeec31ae4ffb67fab025caffd583"
+    },
+    "components/app_factory/host/tests/test_camera_orientation.py": {
+      "bytes": 6788,
+      "sha256": "8f7aa227d70fa4fbba4a4b9987468e09f307d7d251a6d00291264f4d265293eb"
+    },
+    "components/app_factory/host/tests/test_camera_ownership.py": {
+      "bytes": 5644,
+      "sha256": "3d43038e3e6f5853b19c0cd0eac46ee03a2b8f943f3e7c0655abdb39b86e008a"
+    },
+    "components/app_factory/host/tests/test_camera_port.py": {
+      "bytes": 6585,
+      "sha256": "3d3b00d0e2d5b272b3ce4be4ee631cbefbe909f71ac465ccab78f82a33b266fe"
+    },
+    "components/app_factory/host/tests/test_camera_power.py": {
+      "bytes": 17366,
+      "sha256": "f4492d005e3dd424c25927abc42c18c789af99e9e9c09796c2a908e62015e429"
+    },
+    "components/app_factory/host/tests/test_camera_preview.py": {
+      "bytes": 6760,
+      "sha256": "47d9d47b0db57acfd4c9fd39cd63e26adae5b0bf09cb6881725e94b60b9a6bba"
+    },
+    "components/app_factory/host/tests/test_camera_probe.py": {
+      "bytes": 11935,
+      "sha256": "3cbeff86bd0bcf575d23c9748cd650ec99e56c989f28a366c8696a3ddf3ba173"
+    },
+    "components/app_factory/host/tests/test_camera_sensor_trace.py": {
+      "bytes": 7191,
+      "sha256": "f21d1e968bed9bfdd7b04241bd8d38b76121fdd410c408e80247f3553cac5f23"
+    },
+    "components/app_factory/host/tests/test_camera_view.py": {
+      "bytes": 7056,
+      "sha256": "0c850dd9c4773e7d2cd544a210b7e5f2f19e15ab036b608f30f3ca60c858df5c"
+    },
+    "components/app_factory/host/tests/test_component_reuse.py": {
+      "bytes": 4110,
+      "sha256": "4956e9e8fad35a08b385473ef976fd330ad3e8d04d9d9c24c57a92a4292d601e"
+    },
+    "components/app_factory/host/tests/test_dfs_cache.py": {
+      "bytes": 7361,
+      "sha256": "c223872831acb815808e1d3645d2e0bcf918bffd9f1048ec1e1c795eb30ad892"
+    },
+    "components/app_factory/host/tests/test_diagnostics.py": {
+      "bytes": 9583,
+      "sha256": "9c462f682f6d59a1bb48974b6cc8de553780bb35139532ba9a3198594e340455"
+    },
+    "components/app_factory/host/tests/test_display_power.py": {
+      "bytes": 4353,
+      "sha256": "cadda22e7128948b872c2b406973bae50c38c9191f4e69106cc2e09185c905d4"
+    },
+    "components/app_factory/host/tests/test_eeprom_wire.py": {
+      "bytes": 4894,
+      "sha256": "60f215b8100761be910a0afe303a101bc1d8303f3d14858e0d551755e20b8c7c"
+    },
+    "components/app_factory/host/tests/test_files_catalog.py": {
+      "bytes": 6029,
+      "sha256": "5ad8b56ec3a1ab32c9d249feefe68113e5808b60236f0b1b2555b6a2ec6fec9d"
+    },
+    "components/app_factory/host/tests/test_i2c_lifecycle.py": {
+      "bytes": 6734,
+      "sha256": "b970b292fe551f0a59ffb3ff8b1ea9c9a848068b5f8addbbaa1fca67194eed81"
+    },
+    "components/app_factory/host/tests/test_i2c_probe.py": {
+      "bytes": 7333,
+      "sha256": "8bd274d38e994c25b8e8c20731e6a49bc260c85ca61d5732157b7c9d905ba322"
+    },
+    "components/app_factory/host/tests/test_idea_device.py": {
+      "bytes": 16361,
+      "sha256": "e3d066bb8ff2eda00c5982c5cad950805f0d84e7115556806961322f23405c28"
+    },
+    "components/app_factory/host/tests/test_idea_integrity.py": {
+      "bytes": 4935,
+      "sha256": "83cdef8b29c8a4d135bae976c6912757af8fc5723be92db1a0a2a22d8ab76264"
+    },
+    "components/app_factory/host/tests/test_idea_rpc.py": {
+      "bytes": 4084,
+      "sha256": "6c3288469cbcdc835702daec1a521a920334eb4a7ad3482618dff6912231f743"
+    },
+    "components/app_factory/host/tests/test_idea_save.py": {
+      "bytes": 30803,
+      "sha256": "c895145ea96487763d2e0d0b070fbfc8e986cdb7c73f4351730eff54deeaefec"
+    },
+    "components/app_factory/host/tests/test_idea_worker.py": {
+      "bytes": 12196,
+      "sha256": "828fa50bb45d5502d086cea29796618f25b3f2696eba81736b80e5167774f0fc"
+    },
+    "components/app_factory/host/tests/test_imu.py": {
+      "bytes": 3850,
+      "sha256": "c3fb8cb8feb1ffaa55238e8c25b84687398dfe426b33fb3c95688b41196ab71a"
+    },
+    "components/app_factory/host/tests/test_interact_input.py": {
+      "bytes": 26449,
+      "sha256": "175422a1dbcc90b1fa87c62332c965d52cd54fb9ac2f0e7b95792b0a8f110d75"
+    },
+    "components/app_factory/host/tests/test_interact_view.py": {
+      "bytes": 8798,
+      "sha256": "018cccb51c92f9d9786b6c8fa32fb48583da85e3416a71932cf9809d6c822d0c"
+    },
+    "components/app_factory/host/tests/test_locale.py": {
+      "bytes": 15499,
+      "sha256": "7b64084229e1401e4341013af25811d883627fe0a860350317866ed648ecdd7f"
+    },
+    "components/app_factory/host/tests/test_magnetic_lifecycle.py": {
+      "bytes": 7109,
+      "sha256": "736f25367f6a5231b0c41aaf2cc0b15a0e309daa47031c941024ed2a9a7cad27"
+    },
+    "components/app_factory/host/tests/test_module_descriptor.py": {
+      "bytes": 9052,
+      "sha256": "af49394c60950bec2bb76cc14fb76d1981e5202909cbdfb243180d453ce4dd6d"
+    },
+    "components/app_factory/host/tests/test_module_discovery.py": {
+      "bytes": 15332,
+      "sha256": "a2727f64c753f1ea55989060fa8c7391c5b7913b2e4bdd6e768015b8ed8f347e"
+    },
+    "components/app_factory/host/tests/test_module_lifecycle.py": {
+      "bytes": 24344,
+      "sha256": "e2eb1cca2792c18fdb46f45825f24e68b16e236615a5660e1b3f34181b6d3400"
+    },
+    "components/app_factory/host/tests/test_nand_quad.py": {
+      "bytes": 5587,
+      "sha256": "816a8dbd963ebd04f441957682640fed489b2cd7aa072e6b16a6a35b3bba59f4"
+    },
+    "components/app_factory/host/tests/test_navigation.py": {
+      "bytes": 5001,
+      "sha256": "114b63da4d431b0df77279d7f1f9f80c03a9dd178f2186205b86f5e8b6094d3b"
+    },
+    "components/app_factory/host/tests/test_page_ownership.py": {
+      "bytes": 9453,
+      "sha256": "a79d09d07e11ac370c82cd95093e26a07cc7cc9761125975547514656b8e57f7"
+    },
+    "components/app_factory/host/tests/test_restart_dma.py": {
+      "bytes": 4618,
+      "sha256": "891cee7a57305f6babf90b61726d6eceac76511cb66b3f9374cab5ba6a00c590"
+    },
+    "components/app_factory/host/tests/test_restart_lifecycle.py": {
+      "bytes": 6320,
+      "sha256": "896a410f00604a9a4ae1bccf0b15d9a1647680222ba144b4aacb0b99bbd5693c"
+    },
+    "components/app_factory/host/tests/test_shutdown.py": {
+      "bytes": 6544,
+      "sha256": "20e6de4bf09dbf2e92a5b24280d6728237fc42846b3836cae6821d7f3c37825a"
+    },
+    "components/app_factory/host/tests/test_sleep_lifecycle.py": {
+      "bytes": 18336,
+      "sha256": "145d6dc4c189498c4dbfd89a3acace0b681817252e1705faf729db89eb86e0e9"
+    },
+    "components/app_factory/host/tests/test_sleep_stall.py": {
+      "bytes": 2491,
+      "sha256": "389ec3666c486e4c0fa8ab03571ca51f2b3cd4357ee202a712be55c2d7109a7b"
+    },
+    "components/app_factory/host/tests/test_startup_gate.py": {
+      "bytes": 4774,
+      "sha256": "fd7b054e23e9109df7abd9b15929080a679dc476ca7265bc1669ac9154b87283"
+    },
+    "components/app_factory/host/tests/test_storage_cache.py": {
+      "bytes": 7828,
+      "sha256": "bf2789ca562c2c6022ed3c2f30608cb2cea479452d36e379f414e8eda221e61d"
+    },
+    "components/app_factory/host/tests/test_storage_interop.py": {
+      "bytes": 9846,
+      "sha256": "d86a364da927af678448cbb7bda230e1838e6862319698cdc312fc926d76d39e"
+    },
+    "components/app_factory/host/tests/test_storage_mount.py": {
+      "bytes": 10522,
+      "sha256": "2131be38bf3228aa8efe77efef85608f78d7de66b1ea35a27c94b5e63c5e62f1"
+    },
+    "components/app_factory/host/tests/test_storage_usage.py": {
+      "bytes": 9631,
+      "sha256": "9c3567e26a75a3eb66e4965c8d539d8aa3163bc1058833ad57f4f56563059cc6"
+    },
+    "components/app_factory/host/tests/test_system.py": {
+      "bytes": 15026,
+      "sha256": "7dd8c0b25e7cd287b28ce09369a42c0f543973b28d0861bf2b963d3eac9538ad"
+    },
+    "components/app_factory/host/tests/test_ui_lifecycle.py": {
+      "bytes": 12698,
+      "sha256": "94f6fea83c91b48216360eceeab5d06d56d51b5cfd2f6306e1c22ad282b3183a"
+    },
+    "components/app_factory/host/tests/test_vision.py": {
+      "bytes": 13751,
+      "sha256": "a56bf41f31ef8d2c48b4be109a65f1cc86f2a04598a348f87fb21816025f4fcc"
+    },
+    "components/app_factory/idea_save_support/factory_system_update.h": {
+      "bytes": 241,
+      "sha256": "6ea1224b7daa934d01c12f11230d85f45cbdd140a58a7e096801eb58f468e47b"
+    },
+    "components/app_factory/include/app_factory.h": {
+      "bytes": 1334,
+      "sha256": "e8506bc181c77a54e87273f03670bdb3e3590691cfff6cb2baa4033cc62bbcb1"
+    },
+    "components/app_factory/ui/assets/community-qr-en-original.png": {
+      "bytes": 20703,
+      "sha256": "29d88d4c0a6cedfd3a58dd237e1a447f2b54c479d94085ea5be8104ade9634f5"
+    },
+    "components/app_factory/ui/assets/first_use/OFL-Doto.txt": {
+      "bytes": 4381,
+      "sha256": "ec9603b3152b50f407bb2b07af9fbe0f367cf1d1e30fbadb858db049245c91e2"
+    },
+    "components/app_factory/ui/assets/first_use/README.md": {
+      "bytes": 523,
+      "sha256": "b55b77815c1c5161ad2431060ce0464c375e33f169fb91a0bfbac38b421ea907"
+    },
+    "components/app_factory/ui/assets/first_use/arrow_left_camera.png": {
+      "bytes": 444,
+      "sha256": "b158c3977449db344ab48449a8ed1cf71ef6da21420febab79e9f982ec6a6959"
+    },
+    "components/app_factory/ui/assets/first_use/arrow_next.png": {
+      "bytes": 442,
+      "sha256": "79023f1e657b93d887a2e0120434f05e94f1278174a598ffce60b354ae3a9188"
+    },
+    "components/app_factory/ui/assets/first_use/arrow_orange.png": {
+      "bytes": 464,
+      "sha256": "a11677d021a0cc8dccd181b04df3f692ab84600b640f378da7633dd3278706a1"
+    },
+    "components/app_factory/ui/assets/first_use/arrow_right_module.png": {
+      "bytes": 487,
+      "sha256": "ee7dc2c6d44a4df87b2a06ac67ef7f9bf6268fcbb578bce0b8b06210885cdd21"
+    },
+    "components/app_factory/ui/assets/first_use/back.png": {
+      "bytes": 486,
+      "sha256": "3d1109c9af911aef012954ee2f4775d7563e6e6aa9fb1710a48bb24fc6fb5187"
+    },
+    "components/app_factory/ui/assets/first_use/camera_body.png": {
+      "bytes": 4224,
+      "sha256": "c19d6707197fe96ac9387f604f3d3df535cd9f0593e5c1b0fc9fd97124921222"
+    },
+    "components/app_factory/ui/assets/first_use/camera_body_inactive.png": {
+      "bytes": 2730,
+      "sha256": "45bf44aec5c2da0f6f15e25a06c97bba00de2f84171fc4ae3607e6f442870a7c"
+    },
+    "components/app_factory/ui/assets/first_use/camera_corner_bl.png": {
+      "bytes": 240,
+      "sha256": "27fd90b177f26ef68cad1256df673f913645262756d8c16fde8f9ae8fdc519df"
+    },
+    "components/app_factory/ui/assets/first_use/camera_corner_br.png": {
+      "bytes": 226,
+      "sha256": "72a435592de6f21161dda6b98ed7efa85bfc101f91c080f960cafb5c288f627d"
+    },
+    "components/app_factory/ui/assets/first_use/camera_corner_tl.png": {
+      "bytes": 237,
+      "sha256": "629e59ac0256eec1f8035993634b3b564acd244a625d66e64a27b948a5884a7a"
+    },
+    "components/app_factory/ui/assets/first_use/camera_corner_tr.png": {
+      "bytes": 267,
+      "sha256": "9ca94da2704ed4d1be4b060ec4d0da23cce442c041d0b93ea87061c9eb81125d"
+    },
+    "components/app_factory/ui/assets/first_use/camera_small.png": {
+      "bytes": 971,
+      "sha256": "27a133d869e2f0f0ef36a85bce70963f564011bc55fb9c591c0015bb30fa3340"
+    },
+    "components/app_factory/ui/assets/first_use/camera_wait.png": {
+      "bytes": 996,
+      "sha256": "5110b5dc2a1d6c727a91682a809e666dacf4450976618bb1efb165372f91c5f4"
+    },
+    "components/app_factory/ui/assets/first_use/chevron.png": {
+      "bytes": 333,
+      "sha256": "b7ba54a79408c9ff2585b2820192ec103e3b3373ef665a83a683c752b67884ba"
+    },
+    "components/app_factory/ui/assets/first_use/chevron_surface.png": {
+      "bytes": 362,
+      "sha256": "3972e0d637bc1efd4fed0e61a6153bd021fa6d5ec400ca48e2842f3e0c90ce59"
+    },
+    "components/app_factory/ui/assets/first_use/collapse.png": {
+      "bytes": 390,
+      "sha256": "6c2f8963150f15243f06a441f093bdefd60b975c1d96dc64258337b0e974feca"
+    },
+    "components/app_factory/ui/assets/first_use/community.png": {
+      "bytes": 704,
+      "sha256": "61f617c6772657d774a87832a1d5770b02d5790ff4c177e929a3f5b889ff273b"
+    },
+    "components/app_factory/ui/assets/first_use/community_qr.png": {
+      "bytes": 19843,
+      "sha256": "39e9c37aac8d19ecb115fa07d2ed8751a81f3b58e9f3e7ec0cbae1a46ca73c75"
+    },
+    "components/app_factory/ui/assets/first_use/cpu.png": {
+      "bytes": 967,
+      "sha256": "be15b7209fead2930dac19d8c07415ec049f2e9f7bff13c7ddc7d9865db07fc3"
+    },
+    "components/app_factory/ui/assets/first_use/expand.png": {
+      "bytes": 393,
+      "sha256": "b4a03358a71b7138af03e22a48221e5831aef5194b4d957334d9b2d87f8602c7"
+    },
+    "components/app_factory/ui/assets/first_use/file.png": {
+      "bytes": 751,
+      "sha256": "47cf5b60edf542ee8e9b4524c4c99fbdcc1e563c16d57fed7b2f00b9fd53c2a9"
+    },
+    "components/app_factory/ui/assets/first_use/flip.png": {
+      "bytes": 581,
+      "sha256": "c02ce24d191989c9804190c2d33f748ac0e22795b48231df10298add35ed68c1"
+    },
+    "components/app_factory/ui/assets/first_use/focus_canvas.png": {
+      "bytes": 140,
+      "sha256": "c4ac0b2efcdb6087f38069580312f179642239969bc66782a209e6eb0aff5901"
+    },
+    "components/app_factory/ui/assets/first_use/folder.png": {
+      "bytes": 658,
+      "sha256": "28e97a8455c8e6fba2daa6b716057a269db6cff56678db133e69e04e4a21686e"
+    },
+    "components/app_factory/ui/assets/first_use/folder_dark.png": {
+      "bytes": 714,
+      "sha256": "291d9ae57b21cd8ee44c65e12d8f3fe60c35253e9dcde24b9f8d3f3493466618"
+    },
+    "components/app_factory/ui/assets/first_use/folder_orange.png": {
+      "bytes": 623,
+      "sha256": "2ba3016b59f95de09bb6ccd683d34b8b5a6065d00979c182b4e62daf71c6f12c"
+    },
+    "components/app_factory/ui/assets/first_use/help.png": {
+      "bytes": 1348,
+      "sha256": "63999ebb5b7718ba4e70b70b6bdf001d2c6b5f2a8ebeb3e5d431072f1765e007"
+    },
+    "components/app_factory/ui/assets/first_use/infrared.png": {
+      "bytes": 660,
+      "sha256": "1f705cf0e4414f3d1bc14dc64dca8ff7d2f301cf91c8f0e518081574ca813f07"
+    },
+    "components/app_factory/ui/assets/first_use/keys.png": {
+      "bytes": 975,
+      "sha256": "5ebc200e49b17fcfa4cb267b8c1a86176e39b9c290e653c04db5e764da4adb6e"
+    },
+    "components/app_factory/ui/assets/first_use/manifest.json": {
+      "bytes": 18745,
+      "sha256": "62d654886f9aed50f5c3a32cc4a77b6cb2ba00e02048143a30e648cc5ad7c979"
+    },
+    "components/app_factory/ui/assets/first_use/module_board.png": {
+      "bytes": 7577,
+      "sha256": "0f15273930d252bbe9eb1e338e92365f327652d344c18b556499f035bdd89ab6"
+    },
+    "components/app_factory/ui/assets/first_use/module_board_inactive.png": {
+      "bytes": 5727,
+      "sha256": "cc55727bd6173dcfd8e6e25610cdf27fa4a7e43f1062761e0b5d403d309562f8"
+    },
+    "components/app_factory/ui/assets/first_use/module_ir_pulse.png": {
+      "bytes": 530,
+      "sha256": "bd277c453d438d0b859ad4a88c9247df66cbb508fd969cab39f7c0132f94c6e0"
+    },
+    "components/app_factory/ui/assets/first_use/module_led_0.png": {
+      "bytes": 333,
+      "sha256": "e7f4f35a97e4e5a746a764cae2a1a3b23bd241845ccd8b1ab3c2c60c3480ede5"
+    },
+    "components/app_factory/ui/assets/first_use/module_led_1.png": {
+      "bytes": 368,
+      "sha256": "4593000a71f412aebcdc2478aae01471432c5f3b83e42f8e6947da6cfbd619d4"
+    },
+    "components/app_factory/ui/assets/first_use/module_led_2.png": {
+      "bytes": 366,
+      "sha256": "ce7b812449b8cf314c9c297ea277649afaff1b35d08d5c55ddc4d1dfeafb1025"
+    },
+    "components/app_factory/ui/assets/first_use/module_led_3.png": {
+      "bytes": 333,
+      "sha256": "9e64d58d0179738fce8fab2f72d6690713bd43ac0cc455a9b5c515b9a72dec61"
+    },
+    "components/app_factory/ui/assets/first_use/module_led_4.png": {
+      "bytes": 383,
+      "sha256": "a94f574737a9c6f6d64b376a8b3f4c09a38826138f845de1357b834c7ee98eee"
+    },
+    "components/app_factory/ui/assets/first_use/module_led_5.png": {
+      "bytes": 382,
+      "sha256": "5ba559387a4c821201090600e180acff535b943d9327c4e1de0951ac505c3c50"
+    },
+    "components/app_factory/ui/assets/first_use/module_small.png": {
+      "bytes": 967,
+      "sha256": "be15b7209fead2930dac19d8c07415ec049f2e9f7bff13c7ddc7d9865db07fc3"
+    },
+    "components/app_factory/ui/assets/first_use/module_touch_pulse.png": {
+      "bytes": 1143,
+      "sha256": "2c359c0c4073d8f29dc33b7b75c61f06fcae5638bb16516c91ae6f45c51b4ea0"
+    },
+    "components/app_factory/ui/assets/first_use/module_wait.png": {
+      "bytes": 970,
+      "sha256": "5e11ba37c358b65fc657d00ffae8eef61550dafe64c53c859822ab8bc1447f71"
+    },
+    "components/app_factory/ui/assets/first_use/motion_active.png": {
+      "bytes": 981,
+      "sha256": "82cbb338e99bd933d395266471335e572851b8edc7e2efdaee6efc5130d8ccb7"
+    },
+    "components/app_factory/ui/assets/first_use/motion_gray.png": {
+      "bytes": 1004,
+      "sha256": "d8533572fa3b7e6b9123ace93a5b0f06068cc5d1d68a35ca52a4117248c4fb0f"
+    },
+    "components/app_factory/ui/assets/first_use/preview_canvas.png": {
+      "bytes": 903,
+      "sha256": "3d03d8b3de4396197d7ba3ee7a237d9ec53df71daa0ad8eadbdf5ff9ed2ba705"
+    },
+    "components/app_factory/ui/assets/first_use/question_detail.png": {
+      "bytes": 1406,
+      "sha256": "f33fb460a4bf0fc40d9dbc8c860e66295bb4f4fc17ed3dfcac53638cfc56bb32"
+    },
+    "components/app_factory/ui/assets/first_use/refresh_paper.png": {
+      "bytes": 887,
+      "sha256": "631d4145ad2f112c8569b7fd03850d74d3b8f48e3deab44e08073c602c544024"
+    },
+    "components/app_factory/ui/assets/first_use/sun.png": {
+      "bytes": 1004,
+      "sha256": "a7f30eadd81f5d9095388910289256f80c7b5edbd023ae6a5d04a1de66dec194"
+    },
+    "components/app_factory/ui/assets/first_use/sun_small.png": {
+      "bytes": 619,
+      "sha256": "dbde8b0221d8314c9ff386df4580f03c645c35f832bc682be00613f95a1cdfdf"
+    },
+    "components/app_factory/ui/assets/first_use/support-qr-original.png": {
+      "bytes": 4754,
+      "sha256": "2f16628f033025d47ddac90f3d4bc42343b7f5b3d9ce9157d3b3a5b25f6d0e54"
+    },
+    "components/app_factory/ui/assets/first_use/touch_pad_active.png": {
+      "bytes": 4403,
+      "sha256": "d8c5b79afbe01a69148ec5ea3fc07f1905fa9a86c0118899f7ad07987d9e1108"
+    },
+    "components/app_factory/ui/assets/first_use/touch_pad_idle.png": {
+      "bytes": 3156,
+      "sha256": "8143967205f2c9420acd2de27f03b27506480cd76a9293db947250504771882d"
+    },
+    "components/app_factory/ui/assets/hero_vibe-120.png": {
+      "bytes": 619,
+      "sha256": "160f4aada78513e971bf7c67146a397aee2ebb327627bd2d517f5841b3c4a4f1"
+    },
+    "components/app_factory/ui/assets/icons/camera-back.png": {
+      "bytes": 392,
+      "sha256": "a2a6ef9f20e7c8fd39bccf323b5428f1849b9b95d1bc920c59a8d59959b6f97c"
+    },
+    "components/app_factory/ui/assets/icons/camera-back.svg": {
+      "bytes": 217,
+      "sha256": "a2b024e5031ae0d62125ef86b45a5f94af232e8e169ca83413b83a8322d12866"
+    },
+    "components/app_factory/ui/assets/icons/camera-light.png": {
+      "bytes": 883,
+      "sha256": "b01b685e8fa1b8297108d424f01dee6248aba5110186c4330ec0ad93ed81cde2"
+    },
+    "components/app_factory/ui/assets/icons/camera-light.svg": {
+      "bytes": 307,
+      "sha256": "931432a8cbe165b6e4bf863a8129bfb0de7b128e21b14ceaf813037aaa84dda4"
+    },
+    "components/app_factory/ui/assets/icons/home-settings-40.png": {
+      "bytes": 2507,
+      "sha256": "f888bbf742105fe394be9e2e6241707205d577a8a2f6ada2b11eb0a32577e023"
+    },
+    "components/app_factory/ui/assets/icons/idea-switch.png": {
+      "bytes": 950,
+      "sha256": "f9b2968572878c174dfce9f678a425f46fb9477e878620d78485348c14eb2227"
+    },
+    "components/app_factory/ui/assets/icons/idea-switch.svg": {
+      "bytes": 280,
+      "sha256": "07899c12439675a29a0d75a24ecc55003dcc76cea5065b0d6f85330307fb1e32"
+    },
+    "components/app_factory/ui/assets/icons/languages.png": {
+      "bytes": 955,
+      "sha256": "bf93065d23a418c83cea9d6a74e8b5dde7ec01452d4911cc1a76e36f810d4c91"
+    },
+    "components/app_factory/ui/assets/icons/languages.svg": {
+      "bytes": 409,
+      "sha256": "81cde1f27c345915ef30db11e9648cdad29788d0c3b3ed5d0adb2677a45a603b"
+    },
+    "components/app_factory/ui/assets/icons/settings-language-38-cream.png": {
+      "bytes": 1227,
+      "sha256": "1fb5eeacf7b93f716c823cec44e61f97cb568b73afe83bc4c7304f3269ebb452"
+    },
+    "components/app_factory/ui/assets/icons/usb-22-white.png": {
+      "bytes": 472,
+      "sha256": "b83cf11a706127ab62cbebc5bac64f2dab3e1a1bd98bf874643b3d88b1a6b821"
+    },
+    "components/app_factory/ui/assets/icons/usb_off-22-grey.png": {
+      "bytes": 589,
+      "sha256": "b3ec3af8f118fa8d5c90bc1ef15e08ae4d4d7edd3f3f2ddacd9bd667d6443568"
+    },
+    "components/app_factory/ui/fonts/FactoryUI-Bold.otf": {
+      "bytes": 166856,
+      "sha256": "5b435aa70c1c2abf74f9b9a76e4eb27bffeda2e32b93e92e86121fb931e69822"
+    },
+    "components/app_factory/ui/fonts/FactoryUI-Regular.otf": {
+      "bytes": 165924,
+      "sha256": "c6a74397bea79d4c8836bb3c8a3432569118af8ee3a05307e2f4325b45a56730"
+    },
+    "components/app_factory/ui/fonts/FactoryUI-manifest.json": {
+      "bytes": 5635,
+      "sha256": "f4404a04540e9311db69ccbc66c26220334482bcd88ef56fe476a218a2707312"
+    },
+    "components/app_factory/ui/fonts/LICENSE": {
+      "bytes": 3857,
+      "sha256": "e81d9dced49fea2a7d576cbea283873de58563c5d488f954deb282843c3ea79c"
+    },
+    "components/app_factory/ui/fonts/MosaicoModules.ttf": {
+      "bytes": 12012,
+      "sha256": "ffcb2556789a0e692189eda51278a9c938a111b2a7f762c9cb4fbf3f5539e70b"
+    },
+    "components/app_factory/ui/fonts/OFL-FactoryUI-Bold.txt": {
+      "bytes": 4393,
+      "sha256": "5eec92a0dd70a0531abbc90e2807a78da1ffefcd1f6909344d69e704a3509652"
+    },
+    "components/app_factory/ui/fonts/OFL-FactoryUI-Regular.txt": {
+      "bytes": 4405,
+      "sha256": "3e0b4c8e4c23a22fd6ea31b1d2ef8debfbf2517d047b20f3931b2fa9c322e1b2"
+    },
+    "components/app_factory/ui/fonts/OFL-NotoSansSC.txt": {
+      "bytes": 562,
+      "sha256": "40b577156e01b4686a17f1c5ad15e294754ec5368128525962d8413273f0f1ff"
+    },
+    "components/app_factory/ui/locales/data-charsets.json": {
+      "bytes": 1395,
+      "sha256": "2bcfe15b0ac742c6771808668d79ac8c2aa693c9036cc58ee79e7bf1a90934a0"
+    },
+    "components/app_factory/ui/locales/strings.json": {
+      "bytes": 14565,
+      "sha256": "4e9b693290e310a35e4626cfc8a7c889e4cd85a0ffdbd55dc40888d291bda78e"
+    },
+    "components/app_factory/ui/main.json": {
+      "bytes": 234770,
+      "sha256": "71e8eaa06d7521307694ec68c94b0533bae0585264694852d0acb976a872d52b"
+    },
+    "components/mosaico_activity/CMakeLists.txt": {
+      "bytes": 379,
+      "sha256": "40502a1ffb2ee38a478107e994df42ba48fc5331e5c33624ee98aedea6a714fb"
+    },
+    "components/mosaico_activity/README.md": {
+      "bytes": 3939,
+      "sha256": "44f1251bff363af644d6899520b2b51124c374e6577f6a71fa350b58e164ef1d"
+    },
+    "components/mosaico_activity/factory_activity.c": {
+      "bytes": 5676,
+      "sha256": "99df34327b399824ebc30aaa1d22907b2efb2e2f1edcc2b5f5419e367df63594"
+    },
+    "components/mosaico_activity/idf_component.yml": {
+      "bytes": 118,
+      "sha256": "b3f6127b364bd930fb29ac53d3b9aef9b53b0fa3e253eebc90cac21613f6eae8"
+    },
+    "components/mosaico_activity/include/factory_activity.h": {
+      "bytes": 3604,
+      "sha256": "aea417007ba64d6ca1b9679f33c1980a5d96fe23bfdbf0307c23f88a8f559ef1"
+    },
+    "components/mosaico_audio/CMakeLists.txt": {
+      "bytes": 480,
+      "sha256": "49dca0995f3b3a706df7df80a6ed4ec45eddd81ab18c63db341869f1bcab85d0"
+    },
+    "components/mosaico_audio/README.md": {
+      "bytes": 1369,
+      "sha256": "d84424b26605846bdfb1ea672fd99c83ff561bee221a2ac7a9156145b89c9466"
+    },
+    "components/mosaico_audio/factory_audio.c": {
+      "bytes": 9507,
+      "sha256": "b7091fcbbbf2790d32910110e02399909570b65abaee44e1444dff0073a3e25c"
+    },
+    "components/mosaico_audio/idf_component.yml": {
+      "bytes": 170,
+      "sha256": "656d27277dafc19461356fa4b9925dc1dbefb31600c1efb67ccc46ad5205df65"
+    },
+    "components/mosaico_audio/include/factory_audio.h": {
+      "bytes": 2889,
+      "sha256": "cbfe188ded1267107ac945d145166daf006b1b81919890993299c0d1b40d0962"
+    },
+    "components/mosaico_interact_input/CMakeLists.txt": {
+      "bytes": 761,
+      "sha256": "03b93f4b016f967fcf44a3d3713ec7fea867d11bfde907dd2dbc1702b27e5585"
+    },
+    "components/mosaico_interact_input/README.md": {
+      "bytes": 2524,
+      "sha256": "d6523e8265f93496c2fcb0f7168fe91f03a1eb73d31df30b2055fd3c317c1977"
+    },
+    "components/mosaico_interact_input/cmake/interact_input.cmake": {
+      "bytes": 3578,
+      "sha256": "c7a0d935ef7f707c7a4c7c00668224494a6116ed9874cf3d2cdafb0207cdb504"
+    },
+    "components/mosaico_interact_input/factory_interact_input.c": {
+      "bytes": 6614,
+      "sha256": "a3e9425bc3edd3491b5584abee552690392cb7345ebaa6796bdfd66ed830ac39"
+    },
+    "components/mosaico_interact_input/factory_interact_input_hw.c": {
+      "bytes": 8460,
+      "sha256": "c253b3a03b0c0936223544b17025285d11609e6cbb1e0add3d2fa162013caa36"
+    },
+    "components/mosaico_interact_input/factory_touch_cleanup.inc": {
+      "bytes": 1413,
+      "sha256": "a1371723527c276f5af40d6ed8aaf479a6ef561819ba0c88d19a2e599ef30e40"
+    },
+    "components/mosaico_interact_input/factory_touch_driver.inc": {
+      "bytes": 1019,
+      "sha256": "d624d1d23342c09e9826bc6b41da814487bc95675d6063ee98e99e57ae09ba1d"
+    },
+    "components/mosaico_interact_input/factory_touch_probe.inc": {
+      "bytes": 4677,
+      "sha256": "93dad3c7a9f0bf08e88e7d6e11fc4e1b8bf71157a03544207041eb5b64d40606"
+    },
+    "components/mosaico_interact_input/idf_component.yml": {
+      "bytes": 178,
+      "sha256": "8b14a0e70445f3b22f2cc0fbb9aadd528a19e645780526edc0eea63e9ed486d7"
+    },
+    "components/mosaico_interact_input/include/factory_interact_input.h": {
+      "bytes": 4138,
+      "sha256": "2d2f01157915ff9fe5b68b8eba6c1fd76f40f5f65a4146f8e41d34addbdd0aed"
+    },
+    "components/mosaico_interact_input/tools/patch_interact_input.py": {
+      "bytes": 5463,
+      "sha256": "ee3f56290d08899455ea0f4a6e0ce3d9605be61a21da4e561415830fb3f4bdaf"
+    },
+    "components/mosaico_nand/CMakeLists.txt": {
+      "bytes": 657,
+      "sha256": "0c3bf7b02f5486ac1422f55a0bbcf62d187f2d3916dd76aaceb78fa5559544a5"
+    },
+    "components/mosaico_nand/README.md": {
+      "bytes": 2367,
+      "sha256": "db69b6dbae285bce54e655428d768503f7a14bb8fb1d2f1be494da66a69e47eb"
+    },
+    "components/mosaico_nand/cmake/littlefs_metadata.cmake": {
+      "bytes": 1831,
+      "sha256": "334b65dc9585bfdc9d0d4113b23fe932f555d4a830f0180d479cbb2e493cea3c"
+    },
+    "components/mosaico_nand/factory_lfs_usage.inc": {
+      "bytes": 2702,
+      "sha256": "f6c44d3abdee26a432726dd2fb1f80e8700714c976e7239a86c41c5dfda852f2"
+    },
+    "components/mosaico_nand/factory_storage.c": {
+      "bytes": 11570,
+      "sha256": "fbe8ee198ee1f33dff656428e68ec339910cc9c7833ac0f4b260905a193479cd"
+    },
+    "components/mosaico_nand/factory_storage_cache.c": {
+      "bytes": 5770,
+      "sha256": "206933fe5b4d123a5b4bb6bb1c5d0871374c9c99a42a61473b9b9d982dc9a26d"
+    },
+    "components/mosaico_nand/factory_storage_volume.c": {
+      "bytes": 4011,
+      "sha256": "a59b997963d5e7fdeca22fb6f6977e7decf6f957fa996bda938fece5e2f8972a"
+    },
+    "components/mosaico_nand/idf_component.yml": {
+      "bytes": 296,
+      "sha256": "446a2953a7e83e7be38bbf9cdf32f3a38e78aa0a14be99124d15faa58204b991"
+    },
+    "components/mosaico_nand/include/factory_nand_options.h": {
+      "bytes": 224,
+      "sha256": "b9a58397f50d5e730d47ff1db43d659c6e3cb60c4d378567e136f9d1dc784a51"
+    },
+    "components/mosaico_nand/include/factory_storage.h": {
+      "bytes": 2037,
+      "sha256": "825ed57093963b20b3547a34f9db27c3eeb453e68ce607b3eefa376e6d7cf4c8"
+    },
+    "components/mosaico_nand/include/factory_storage_cache.h": {
+      "bytes": 1747,
+      "sha256": "0353fbbe4f7c2e918845af5eb6feb280d86df1f4667b98e56a5211e018e26d14"
+    },
+    "components/mosaico_nand/include/factory_storage_volume.h": {
+      "bytes": 1145,
+      "sha256": "3da8a19b0fbbca0b859c6f7d1de09acef8bb4e482cc9fc189fd1386e67701806"
+    },
+    "components/mosaico_nand/tools/extend_littlefs.py": {
+      "bytes": 1083,
+      "sha256": "c827ef4e0642235a3ec0a2e5cd662ae68d20648257992da902e80488843d881d"
+    },
+    "components/mosaico_nand/tools/licenses/littlefs-BSD-3-Clause.txt": {
+      "bytes": 1523,
+      "sha256": "0cb4ff1daf5fdc1359c6a6ee3116092f08fc100c9d58b1b77ab17bfd801f856d"
+    },
+    "components/mosaico_power/CMakeLists.txt": {
+      "bytes": 895,
+      "sha256": "7e2a9aefb076abc8b9484d786a28a02aef8a9f872e5f42d47483cabe5767c900"
+    },
+    "components/mosaico_power/README.md": {
+      "bytes": 2674,
+      "sha256": "7cf48ea388948f6f3e4ade0a26a3a8c42638526ebaa54985ae3232bc27e5f70a"
+    },
+    "components/mosaico_power/cmake/dfs_cache.cmake": {
+      "bytes": 2661,
+      "sha256": "a2f5e4af1a64d842a7c857aaa55f8607d121958186e08b08941bac2630195f0c"
+    },
+    "components/mosaico_power/cmake/i2c_lifecycle.cmake": {
+      "bytes": 1544,
+      "sha256": "a02b39d61f6eee6d68666f7925b30682591b4ce3336bb7af3d64f65879a1e216"
+    },
+    "components/mosaico_power/cmake/power.cmake": {
+      "bytes": 242,
+      "sha256": "9d5540bc5fa7bda0ec5ccb0696f64fa4795835ee448a1c7e4801368130dd612b"
+    },
+    "components/mosaico_power/cmake/restart_dma.cmake": {
+      "bytes": 1682,
+      "sha256": "957dbbc3e8133c24b408e4692ab4c819ee6a3097e37b10c31703f0e83c0c3ff1"
+    },
+    "components/mosaico_power/cmake/sleep_stall.cmake": {
+      "bytes": 1516,
+      "sha256": "ee745998b0eda4a708f43540e146d476498078c9a7d615eb94cd8eb2be969682"
+    },
+    "components/mosaico_power/factory_feedback.c": {
+      "bytes": 3184,
+      "sha256": "664e3d8844c368e9896e9fbab6c547406bf581d059af49d6cb64f91d3e02a954"
+    },
+    "components/mosaico_power/factory_power.c": {
+      "bytes": 47161,
+      "sha256": "30a244c45b76baa3776884bc893908a1cb208c2891c282fc5918a74633fe392c"
+    },
+    "components/mosaico_power/factory_system.c": {
+      "bytes": 5835,
+      "sha256": "a628bc7fff42d9a37b4cd5b5f473eef55ce52dcd48de9df1bda7c8ca53df1166"
+    },
+    "components/mosaico_power/idf_component.yml": {
+      "bytes": 199,
+      "sha256": "1412897c1458918fd8029f7b2241e78d449bf47ee260fa76237c8cac72621ca1"
+    },
+    "components/mosaico_power/include/factory_feedback.h": {
+      "bytes": 690,
+      "sha256": "75a835c68052a8335ade6c7096396586cb7b68c0caa7b2ee06a0d17806c0edca"
+    },
+    "components/mosaico_power/include/factory_power.h": {
+      "bytes": 2502,
+      "sha256": "7b17cca6cea24aa3e99a431096304da2504ab345ee88446f7b09d9d21bbb0dee"
+    },
+    "components/mosaico_power/include/factory_system.h": {
+      "bytes": 7138,
+      "sha256": "564ac1f6677f410481cfcfa7f761d2811a5bc8dbbd1b409ffd569db0e6e7867d"
+    },
+    "components/mosaico_power/tools/patch_dfs_cache.py": {
+      "bytes": 3032,
+      "sha256": "9af7d7b466a8b784fa1116953feb1ea9eb378978a8e13356f99abdba01fe4b08"
+    },
+    "components/mosaico_power/tools/patch_i2c_lifecycle.py": {
+      "bytes": 5138,
+      "sha256": "959bf2237b79d6dc5e38ebd4f10a83f25f86d9b103d305173aaeafa36b101865"
+    },
+    "components/mosaico_power/tools/patch_restart_dma.py": {
+      "bytes": 3145,
+      "sha256": "b94725afcfadec62214efa46d9482208dfcbdf4ca5c1d64d742685758e10dfa9"
+    },
+    "components/mosaico_power/tools/patch_sleep_stall.py": {
+      "bytes": 1807,
+      "sha256": "c487176febf5f35486bfbb4a527be41b0a0f0b772997545fc4aefcf16174150d"
+    },
+    "components/mosaico_vision/CMakeLists.txt": {
+      "bytes": 735,
+      "sha256": "b001ff00d7c6fc559a1aa44d95b0b5fc50dae9f0a4b93f8a0829ac8bb498e517"
+    },
+    "components/mosaico_vision/README.md": {
+      "bytes": 2232,
+      "sha256": "cb68bafc8a60cc8d75e288df0184d2954968d6bd304272c3f045001ebb5da3d2"
+    },
+    "components/mosaico_vision/factory_camera_preview.c": {
+      "bytes": 3592,
+      "sha256": "1b6b778a35655dfd2a4e9e28a64a58bdbc4ec32fd33ec180bacacab5c038208f"
+    },
+    "components/mosaico_vision/factory_imu.c": {
+      "bytes": 3196,
+      "sha256": "6392b0ced2bb39b136aa5c950a3807e832fe12f750ad4d44855101a5eb2e571d"
+    },
+    "components/mosaico_vision/factory_motion_bg.c": {
+      "bytes": 16762,
+      "sha256": "75c3e7e4bc6dc48f0cd573c4679f9ccb91b4d98825af9e2b2764502133b313dc"
+    },
+    "components/mosaico_vision/factory_motion_bg.h": {
+      "bytes": 1157,
+      "sha256": "a3c755670b87838a0d8f77e88212280f5d5d2706c73eb3755f1fe8542d0a025c"
+    },
+    "components/mosaico_vision/factory_vision.c": {
+      "bytes": 13886,
+      "sha256": "abf0d091dbcdb665812c4cd75ba8e2ba0d9310264a5b658af2e47b492b4a63e7"
+    },
+    "components/mosaico_vision/include/factory_camera_preview.h": {
+      "bytes": 1597,
+      "sha256": "f84ef5cf9fa37a894248ee7e757318ff68bff2f7be0d8c17cdf0ebc57a204fb2"
+    },
+    "components/mosaico_vision/include/factory_imu.h": {
+      "bytes": 2091,
+      "sha256": "280e493b052f645aefa23fc9dc9367afd19b42f4a3af10b4e9d7be8724741c06"
+    },
+    "components/mosaico_vision/include/factory_vision.h": {
+      "bytes": 4163,
+      "sha256": "7a80af876775df1c1181b56b3691d2fad71df5daf6122a359b2c63515914f13b"
+    },
+    "docs/build.md": {
+      "bytes": 8436,
+      "sha256": "6d6ab27d817ad4fefdd8968b1d4d480e1b7908d6567082898256dc37e820ab9f"
+    },
+    "docs/components.md": {
+      "bytes": 16637,
+      "sha256": "a2ec3e3fc089cfcf9817fa538e56efc1de8c4e215cba6772cfd2aa696ecc1974"
+    },
+    "docs/releases/0.1.4.md": {
+      "bytes": 1058,
+      "sha256": "4dd8286fd6301c18506a1ac41a923ae46abbe088a45d53c69a4886fe61603864"
+    },
+    "docs/verification.md": {
+      "bytes": 5971,
+      "sha256": "e4d4d0b4dbd1dcf754eba3db522c66ae11c8a7e9af9675b139117e171d7a774c"
+    },
+    "main/CMakeLists.txt": {
+      "bytes": 1488,
+      "sha256": "4037b78d2da6ccc665be9d1cd8b4f70196f22728395368530622b7cdefeedcc0"
+    },
+    "main/factory_input.c": {
+      "bytes": 1203,
+      "sha256": "55671ebdbec236e0d160d3ca3175986e78100cc672e2cd98cb562a9d5e76cfa9"
+    },
+    "main/factory_input.h": {
+      "bytes": 149,
+      "sha256": "e90b298a4220d3ac7c6bbed6b19e72bd6e999d4a33e1c400af18e24a0430e752"
+    },
+    "main/factory_psa_config.h": {
+      "bytes": 334,
+      "sha256": "7ff9f0073286609ec6201c725bb5a9e5d609624f316c5fa2fec43d3c33df4da2"
+    },
+    "main/idf_component.yml": {
+      "bytes": 3246,
+      "sha256": "e2767e3cd694557fcf8334dbf385bbc071b8b0f05c92d21ef552b0ded02236da"
+    },
+    "main/main.c": {
+      "bytes": 5215,
+      "sha256": "4e4ba2b44701180e1f269ec54ef512963b7efc73f9e7b7e4a2ed556e6842f831"
+    },
+    "mosaico-ideas.json": {
+      "bytes": 1318,
+      "sha256": "822d5bf8b300b36db5509248f10693d82a255b33eab1c813b02c44995b6752ea"
+    },
+    "partitions.csv": {
+      "bytes": 411,
+      "sha256": "dc953c10520066b84fdb344f2e3774ce005b4b513d2ce957f7419197a50d3516"
+    },
+    "sdkconfig.application.defaults": {
+      "bytes": 2927,
+      "sha256": "98b19809e33d228d6c79db67b59e251bfd1985376084dc1e7a88e13f0f1a7782"
+    },
+    "sdkconfig.defaults": {
+      "bytes": 4943,
+      "sha256": "f1da019ff17e82d51cd8dabd9359c39f63acff2a751317339cd1e1501d2641c2"
+    },
+    "tools/check.py": {
+      "bytes": 13486,
+      "sha256": "dd3f45ff96b305ece02bf26cdbb66fdf005f6ec5dca1abf0e280eb1c222423f9"
+    },
+    "tools/check_dependencies.py": {
+      "bytes": 4186,
+      "sha256": "9179d194e6e299000fa5d9bad9ce5709c7562f7fb0724e5b4664ec93295af39f"
+    },
+    "tools/check_firmware_size.py": {
+      "bytes": 2513,
+      "sha256": "83aa93e2e3a73bebea9c0b1611c5a97d7483458a956924198694e00cb788d32d"
+    },
+    "tools/cmake/camera_dma.cmake": {
+      "bytes": 5557,
+      "sha256": "ab1f7693fba83de0abb5a29efb0e96a3b8134fecfd3b8e22020c9cf9fe3d7e35"
+    },
+    "tools/cmake/camera_power.cmake": {
+      "bytes": 2565,
+      "sha256": "fbb947fce5c2e7aa19ab69a452e82d16c68c9ce2da76ecbc315235a03007eb80"
+    },
+    "tools/cmake/dependencies.cmake": {
+      "bytes": 2441,
+      "sha256": "89189b07a9df6eafae7f5dcce511f79d5e92ebd9ff6dfae95fe41ca5f7276586"
+    },
+    "tools/cmake/display_power.cmake": {
+      "bytes": 202,
+      "sha256": "4202c000d5583859b0636863739f4113ad0df7f35aaa9af8aaa1ff3e977085bc"
+    },
+    "tools/cmake/i2c_lifecycle.cmake": {
+      "bytes": 204,
+      "sha256": "3a6f0618b1ac135c18992a34946528a9a90c102f2c698c699f288bd0cbd98575"
+    },
+    "tools/cmake/interact_input.cmake": {
+      "bytes": 214,
+      "sha256": "c26474bfe7caa52c4b7567013f95b94ab4161a57d3ce38192a1b32980f2d006f"
+    },
+    "tools/cmake/littlefs_metadata.cmake": {
+      "bytes": 207,
+      "sha256": "8efd548af39cf20124a6212f27706e8e4a497825a06632feef2c4487866242e5"
+    },
+    "tools/cmake/module_descriptor.cmake": {
+      "bytes": 1593,
+      "sha256": "cff3435ee39668f48ad5b077d742e87a29bf3ee987c188cb4ab3357a388dcb11"
+    },
+    "tools/cmake/restart_dma.cmake": {
+      "bytes": 202,
+      "sha256": "61a7c883791765c4d5af74b14a2e16e04cc6915f506bce71870f1e3ac6409bcd"
+    },
+    "tools/cmake/sleep_stall.cmake": {
+      "bytes": 202,
+      "sha256": "99ad5eb8fe15ab2b86aba7b112e25ed3922f94440e0c6a051470780751ac3cb6"
+    },
+    "tools/cmake/version.cmake": {
+      "bytes": 1999,
+      "sha256": "dcf953eb60b9c7430837d53f4f7d615b1e2dcc9d917f8d1a627c184078b16d5f"
+    },
+    "tools/dependency-versions.json": {
+      "bytes": 8415,
+      "sha256": "e85d2a7df07ec075374f42646148d94cf484fb57ff7ec68951125000de04242c"
+    },
+    "tools/extend_littlefs.py": {
+      "bytes": 345,
+      "sha256": "a40a5622e0bf9bbb2579e5fa0dcaa882d1d0dcf23d50dd611817a6e6cefdfd48"
+    },
+    "tools/factory_paths.py": {
+      "bytes": 1936,
+      "sha256": "08e495d7457317c526c49fb7e5678f49fa24af97840d394f73545b16e370db07"
+    },
+    "tools/firmware-size-budget.json": {
+      "bytes": 118,
+      "sha256": "db85d263abf4c464fe695b795c69a8eab5d05afe7f20c32500ab3d21d8604ff1"
+    },
+    "tools/generate_factory_assets.py": {
+      "bytes": 23427,
+      "sha256": "ef4a4209632a4de369d434b7ef12caaed24ea7ec654c76de62601f4d547cd8e2"
+    },
+    "tools/generate_factory_scene.py": {
+      "bytes": 61132,
+      "sha256": "b73cd31afe6d15902300331dfb47981b232251f374bb8082e6b78a33ab4f85e9"
+    },
+    "tools/generate_hello_mosaico_icons.py": {
+      "bytes": 3676,
+      "sha256": "42c42a5a75bac09cd2f5e74f52de338ae57e6929aed44a43700a4cec646d1792"
+    },
+    "tools/generate_idea_presentation.py": {
+      "bytes": 3813,
+      "sha256": "538359532c51764cd13f3eb11ce559e25497cb41cc4cac91661d4a49900a8685"
+    },
+    "tools/generate_module_icons.py": {
+      "bytes": 8607,
+      "sha256": "b6a550e5f878e1c5953aaa6e1aa31ac58b300f7643dbc487532302c8a108b4a6"
+    },
+    "tools/package_manifest.py": {
+      "bytes": 3710,
+      "sha256": "4d642bfd99c900f82f56c9728f0c6ab26cb126fbd89699f26a4e086f4b228e50"
+    },
+    "tools/patch_camera_dma.py": {
+      "bytes": 36339,
+      "sha256": "a84c485cafe97605b18131747183b8bb0eba13cd8f4debebf4b43abf99389988"
+    },
+    "tools/patch_camera_power.py": {
+      "bytes": 5288,
+      "sha256": "54ec9d25b9d2f1590e966e717088de3c176d156b4ef7df176cfc2c661f25f7d9"
+    },
+    "tools/patch_display_power.py": {
+      "bytes": 348,
+      "sha256": "f95290ddcac61b7799e342cfffb2eb3906498ec137ba42595d397145bb2466f8"
+    },
+    "tools/patch_i2c_lifecycle.py": {
+      "bytes": 350,
+      "sha256": "140fd026906060de2f9f7f24a2f18567be53c890d1ccd1a284399daa8507df55"
+    },
+    "tools/patch_interact_input.py": {
+      "bytes": 360,
+      "sha256": "43da91252950c7839d74d6018036746ab67afc6ffeb899817c0e3978f5f85a40"
+    },
+    "tools/patch_module_descriptor.py": {
+      "bytes": 5652,
+      "sha256": "71c683975becc184e94dcce64de3f5342ed89a96d9e12faeb3d78c1f9f194ea8"
+    },
+    "tools/patch_restart_dma.py": {
+      "bytes": 348,
+      "sha256": "5888ff41c8a6b02ebe05869bb93606088fb29a6feebf6a619c162930f79af5dc"
+    },
+    "tools/patch_sleep_stall.py": {
+      "bytes": 348,
+      "sha256": "acaa0adc0e3dfe517b46fc7bd9a77dfca74a914e3e48a7582618c52ae70ffe52"
+    },
+    "tools/patches/esp-idf-7b9-camera-tail.patch": {
+      "bytes": 7925,
+      "sha256": "1f8fcd1021c3a29905e0d9bddec29332abf15b44ec4498cbfc2759af9fb49270"
+    },
+    "tools/quality/README.md": {
+      "bytes": 1593,
+      "sha256": "b8d9c4b7976cda6b3568c236dc15c81cc890417c5c9f046650129b09ad07114e"
+    },
+    "tools/quality/astyle.yml": {
+      "bytes": 356,
+      "sha256": "963b2485e5806fd187bcb480d5b0dd7ceb786c297fa4adf24cbf14c99f7a7014"
+    },
+    "tools/quality/policy.json": {
+      "bytes": 248,
+      "sha256": "c914df60d234038faa90830d3977db827c4329cb5849e5ef847298a45f75b2d0"
+    },
+    "tools/quality/requirements.txt": {
+      "bytes": 96,
+      "sha256": "0787a91f83c49546ecac69a5c28b95604bc66e6dfbeac9b1e855e08403b01191"
+    },
+    "tools/quality/ruff.toml": {
+      "bytes": 84,
+      "sha256": "2da2fcc0d5c9bc5aac45af9ed268cbf8cad733223b26d7b5731b746c80421217"
+    },
+    "tools/quality/run_framework_check.py": {
+      "bytes": 471,
+      "sha256": "4f2640bb28d24ad80821e495764d39dce4f611daab540926c16e0ae0ba011437"
+    },
+    "tools/sync_factory_workcopy.py": {
+      "bytes": 4984,
+      "sha256": "c5dce2b767e56ed8090ea7df98a250bb9570d9981029bd1aede4187c8c751823"
+    },
+    "tools/verify_factory_ui.py": {
+      "bytes": 87424,
+      "sha256": "7c51fbde865b2eb6b2429d400ad8c51e24c9f34432af5475ae79e46a3006470d"
+    },
+    "website/images/01-home-en.png": {
+      "bytes": 33986,
+      "sha256": "5db1433994b80009c80a848fd64d53b4f781d6d8ed1f5304cdcd3bd466eaa4d3"
+    },
+    "website/images/02-interaction-en.png": {
+      "bytes": 28977,
+      "sha256": "db55b12e37e3aa19bc0b93eb89c74760a417483676d97b201d22907f9175f13c"
+    },
+    "website/images/03-help-en.png": {
+      "bytes": 39641,
+      "sha256": "facfcca954fbdceea0f6956a445afd351b707ca3f61eacf352e50b8a4eb4825e"
+    },
+    "website/images/help-zh.png": {
+      "bytes": 46089,
+      "sha256": "e0ba4aba1b7f4bc06d5778c09e2a8534f4c167097c78764fe62d43c44dc8d5e0"
+    },
+    "website/images/home-zh.png": {
+      "bytes": 39022,
+      "sha256": "f422a7c4d925bca86ed8529dedda84eac56a56a15ff0d8ebebc87c4bec8c945b"
+    },
+    "website/images/interaction-zh.png": {
+      "bytes": 35043,
+      "sha256": "980cdf0b7b63ebe6f6044e92b82a7f0bd2625b941b991c5df0220ca7201a046d"
+    },
+    "website/readme.md": {
+      "bytes": 2598,
+      "sha256": "57c86db6568432485b8786ad345e2d99faaad4a9ae897263f03e04833f53b51d"
+    }
+  }
+}

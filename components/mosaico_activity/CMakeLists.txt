@@ -1,0 +1,8 @@
+if(ESP_PLATFORM)
+    idf_component_register(SRCS "factory_activity.c" INCLUDE_DIRS "include")
+else()
+    add_library(mosaico_activity STATIC factory_activity.c)
+    set_target_properties(mosaico_activity PROPERTIES POSITION_INDEPENDENT_CODE ON)
+    target_include_directories(mosaico_activity PUBLIC include)
+    target_compile_features(mosaico_activity PUBLIC c_std_11)
+endif()
