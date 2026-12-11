@@ -14,9 +14,9 @@ idf_component_register(SRCS "app_factory.c" "factory_motion.c" "factory_backend.
     INCLUDE_DIRS "include"
     PRIV_INCLUDE_DIRS "." "idea_save_support" "${_ideas}/private" "${_ideas}/include"
     REQUIRES esp-gsp
-    PRIV_REQUIRES mosaico_vision mosaico_audio mosaico_interact_input mosaico_activity mosaico_nand mosaico_power
+    PRIV_REQUIRES app_display mosaico_vision mosaico_audio mosaico_interact_input mosaico_activity mosaico_nand mosaico_power
         esp_mosaico_app_recovery esp-mosaico-bsp mosaico_module_camera mosaico_module_interact mosaico_module_mgr
-        nvs_flash esp_timer esp_iris esp_pm esp_driver_gpio esp_driver_i2c esp_mm
+        nvs_flash esp_timer esp_iris esp_pm esp_driver_gpio esp_driver_i2c esp_mm log
         espressif__cjson espressif__esp_video espressif__esp_cam_sensor
         mbedtls spi_flash app_update bootloader_support esp_app_format esp_rom)
 target_compile_definitions(${COMPONENT_LIB} PRIVATE FACTORY_NAND_PERF_BASELINE=$<BOOL:${FACTORY_NAND_PERF_BASELINE}>)

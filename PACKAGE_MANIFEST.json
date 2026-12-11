@@ -127,12 +127,12 @@
       "sha256": "fe4dd7f656e1d5c7eb5e2a71272d2b31f75e2806249671134c265d5037a53c0a"
     },
     "components/app_display/README.md": {
-      "bytes": 1469,
-      "sha256": "9086d9121886af9e9f1d7331146254f27fa545f39e9a4233b62b3e4461ea2e3f"
+      "bytes": 1963,
+      "sha256": "bcbc5c6a92cd874aef1f64afcd7a68b219be3632ea75e1898e64a1cb4bd51234"
     },
     "components/app_display/app_display.c": {
-      "bytes": 3009,
-      "sha256": "3c6dbada0cb5a7c5355dc1b660ab49e641ac25d03e7d38a4e41140775008a6bb"
+      "bytes": 5312,
+      "sha256": "27f90b4db517e0c167441625a3ccb52ebebfed7ce64042e70cfb7b9530009150"
     },
     "components/app_display/cmake/display_power.cmake": {
       "bytes": 1688,
@@ -143,24 +143,24 @@
       "sha256": "c4e5a1181cbffac253ec0f1bdd65c9240895bdadfc07c5a404a109f73afbf5b6"
     },
     "components/app_display/include/app_display.h": {
-      "bytes": 609,
-      "sha256": "62f70abd30ef84962bea6ce6ba2d1eaca161fc3429f9f7b2d562a60202b5a822"
+      "bytes": 1284,
+      "sha256": "3272b85511c67416002667780e66a657d4e6029f04afc01c71cb1ec4039f97fc"
     },
     "components/app_display/tools/patch_display_power.py": {
       "bytes": 3453,
       "sha256": "528af4c85fa54f438df36f92c5851d70fb61a14661394e98e164aa0e89b2d4c3"
     },
     "components/app_factory/CMakeLists.txt": {
-      "bytes": 2089,
-      "sha256": "55d8604474a2c2786151094bbdeff042dc9521c5c6b04f41a95ef4724171c5a5"
+      "bytes": 2105,
+      "sha256": "b26a1495e5c0beaa488dd9f9b02eb6a54489c6ed1d3f2db5334757a3086de8a0"
     },
     "components/app_factory/README.md": {
       "bytes": 20573,
       "sha256": "2cd1c3af0bd7d69731ba2733e0168f20d630f56abf583dbfd34f835119b8fe8c"
     },
     "components/app_factory/app_factory.c": {
-      "bytes": 111081,
-      "sha256": "2abc1756dbcc4537231a022f60147f629f40295b8e0a4490db5e77cf508a5fc8"
+      "bytes": 113424,
+      "sha256": "6945d4bcf84a62ba0158939b0d76f10c9d5a9480eecfddf386f9eaab44d64263"
     },
     "components/app_factory/backend/factory_backend_activity.c": {
       "bytes": 9786,
@@ -389,6 +389,10 @@
     "components/app_factory/host/tests/test_files_catalog.py": {
       "bytes": 6029,
       "sha256": "5ad8b56ec3a1ab32c9d249feefe68113e5808b60236f0b1b2555b6a2ec6fec9d"
+    },
+    "components/app_factory/host/tests/test_home_idle.py": {
+      "bytes": 6746,
+      "sha256": "12536f216a6305fcf427eaf21a8bb116668989e66eec1341629dc7ddff4a011b"
     },
     "components/app_factory/host/tests/test_i2c_lifecycle.py": {
       "bytes": 6734,
@@ -1147,8 +1151,8 @@
       "sha256": "f1da019ff17e82d51cd8dabd9359c39f63acff2a751317339cd1e1501d2641c2"
     },
     "tools/check.py": {
-      "bytes": 13486,
-      "sha256": "dd3f45ff96b305ece02bf26cdbb66fdf005f6ec5dca1abf0e280eb1c222423f9"
+      "bytes": 13551,
+      "sha256": "cc2c6acf9b5804a28ad9fa4302ee7d105cb5e6e1c214c9cbe4fec1c79bb97b41"
     },
     "tools/check_dependencies.py": {
       "bytes": 4186,
@@ -1307,8 +1311,8 @@
       "sha256": "c5dce2b767e56ed8090ea7df98a250bb9570d9981029bd1aede4187c8c751823"
     },
     "tools/verify_factory_ui.py": {
-      "bytes": 87424,
-      "sha256": "7c51fbde865b2eb6b2429d400ad8c51e24c9f34432af5475ae79e46a3006470d"
+      "bytes": 88102,
+      "sha256": "a1f5edcf761f9eb94cd9500b5ade2fe87a0ab61ef14e56385aec4061bc4c5431"
     },
     "website/images/01-home-en.png": {
       "bytes": 33986,

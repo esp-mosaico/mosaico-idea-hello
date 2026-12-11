@@ -1465,18 +1465,20 @@ def launch(args, manifest, component, output, report, environment):
         else:
             raise RuntimeError(f"Native host readiness timed out; inspect {output / 'native-simulator.log'}")
         backend_command = [manifest["executable"], "--endpoint", info["backend"], "--duration-ms", str(round(args.backend_duration * 1000))]
-        backend_started = time.monotonic()
         backend = subprocess.Popen(backend_command, env=environment, stdout=backend_log, stderr=subprocess.STDOUT, start_new_session=True)
         report["launch"].update({"backend": backend_command, "backend_pid": backend.pid, "ready": info, "backend_duration_seconds": args.backend_duration})
         endpoint = urlparse(info["api"])
         client = load_client(component)
+        reader = TraceReader(trace)
         with client.connect(host=endpoint.hostname, port=endpoint.port) as api:
-            yield api, TraceReader(trace)
+            reader.wait(lambda state: state.get("route"), "native controller startup", timeout=args.startup_timeout)
+            backend_ready = time.monotonic()
+            yield api, reader
         # The published 1.5.1 bridge can classify SIGTERM-interrupted select()
         # as a transport failure. A successful walkthrough uses its supported
         # duration limit, keeping the simulator alive through native deinit.
         # Signals remain emergency cleanup for failed/interrupted tests only.
-        deadline = backend_started + args.backend_duration + 10
+        deadline = backend_ready + args.backend_duration + 10
         while backend.poll() is None:
             if time.monotonic() >= deadline:
                 raise RuntimeError("Native backend exceeded its configured duration and deinit allowance")
@@ -1500,7 +1502,7 @@ def main():
     parser.add_argument("--manifest", type=Path)
     parser.add_argument("--scene", type=Path)
     parser.add_argument("--env", action="append", default=[], metavar="KEY=VALUE", help="Repeatable FACTORY_SIM_* host-only mock configuration")
-    parser.add_argument("--scenario", choices=("auto", "full", "missing", "storage", "storage-error", "first-use", "audio", "imu", "system", "settings", "feedback", "keys", "idea", "home-colors", "camera-port", "camera-vision", "small-fixes", "vibe", "language", "welcome", "usb-power", "interact-input", "smoke"), default="smoke")
+    parser.add_argument("--scenario", choices=("auto", "full", "missing", "storage", "storage-error", "first-use", "audio", "imu", "system", "settings", "feedback", "keys", "idea", "home-colors", "home-idle", "camera-port", "camera-vision", "small-fixes", "vibe", "language", "welcome", "usb-power", "interact-input", "smoke"), default="smoke")
     parser.add_argument("--welcome-choice", choices=("zh", "en"), default="zh", help="Card tapped on the first-run language step")
     parser.add_argument("--focus-bind", default="home_focus")
     parser.add_argument("--reference-qr", type=Path)
@@ -1530,12 +1532,14 @@ def main():
     if modules not in {"none", "camera", "interact", "both", "error"}:
         parser.error("FACTORY_SIM_MODULES must be none, camera, interact, both or error")
     scenario = args.scenario if args.scenario != "auto" else ("full" if modules == "both" else "missing")
+    if scenario == "home-idle":
+        environment["FACTORY_SIM_INPUT_SEQUENCE"] = "0"
     if scenario == 'full':
         # Keep the simulated write busy until all real pointer guard probes
         # have reached the backend, including on a loaded development host.
         environment.setdefault('FACTORY_SIM_EEPROM_DELAY_MS', '3000')
     if args.backend_duration is None:
-        args.backend_duration = {"full": 120, "missing": 30, "storage": 20, "storage-error": 30, "first-use": 30, "audio": 55, "imu": 20, "system": 40, "camera-port": 35, "camera-vision": 45, "settings": 30, "feedback": 15, "keys": 55, "idea": 35, "home-colors": 15, "small-fixes": 60, "vibe": 15, "language": 20, "welcome": 20, "usb-power": 20, "interact-input": 60, "smoke": 5}[scenario]
+        args.backend_duration = {"full": 120, "missing": 30, "storage": 20, "storage-error": 30, "first-use": 30, "audio": 55, "imu": 20, "system": 40, "camera-port": 35, "camera-vision": 45, "settings": 30, "feedback": 15, "keys": 55, "idea": 35, "home-colors": 15, "home-idle": 25, "small-fixes": 60, "vibe": 15, "language": 20, "welcome": 20, "usb-power": 20, "interact-input": 60, "smoke": 5}[scenario]
     if args.backend_duration <= 0:
         parser.error("--backend-duration must be positive")
     if scenario in {"full", "storage", "system", "feedback", "keys", "home-colors", "small-fixes", "camera-port"}:
@@ -1607,6 +1611,12 @@ def main():
             walk.expect("welcome" if scenario == "welcome" else "home", language=language)
             if scenario == "smoke":
                 walk.screenshot("smoke-home")
+            elif scenario == "home-idle":
+                walk.expect("home", home_idle=False, sleeping=False)
+                trace.wait(lambda state: state.get("home_idle"), "home idle after 15 seconds", timeout=20)
+                walk.expect("home", home_idle=True, sleeping=False, settle_frames=0)
+                walk.tap_callback("home_help")
+                walk.expect("help", home_idle=False, sleeping=False)
             elif scenario == "missing":
                 walk.missing(modules)
             elif scenario == "storage":
