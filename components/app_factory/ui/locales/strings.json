@@ -170,6 +170,7 @@
   "正在读取识别信息…": "Reading module ID…",
   "正在连接交互模块…": "Connecting to the board…",
   "正在连接摄像头…": "Connecting to the camera…",
+  "电池自动休眠": "Battery auto sleep",
   "测试息屏": "Test sleep",
   "深色卡片 · 亮度上限 30%": "Dark cards · 30% brightness cap",
   "灯%u %s": "L%u %s",

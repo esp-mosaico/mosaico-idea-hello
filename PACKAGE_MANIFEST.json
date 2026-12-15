@@ -155,12 +155,12 @@
       "sha256": "b26a1495e5c0beaa488dd9f9b02eb6a54489c6ed1d3f2db5334757a3086de8a0"
     },
     "components/app_factory/README.md": {
-      "bytes": 20573,
-      "sha256": "2cd1c3af0bd7d69731ba2733e0168f20d630f56abf583dbfd34f835119b8fe8c"
+      "bytes": 20779,
+      "sha256": "c79c2b0dd2bccc1cd5d1e7e870a099e12f02826190769fa93432bf49a6d28278"
     },
     "components/app_factory/app_factory.c": {
-      "bytes": 113424,
-      "sha256": "6945d4bcf84a62ba0158939b0d76f10c9d5a9480eecfddf386f9eaab44d64263"
+      "bytes": 114639,
+      "sha256": "7435b72e835fff945ab218548b76b20d94533c058a821a69909353c5136e49e2"
     },
     "components/app_factory/backend/factory_backend_activity.c": {
       "bytes": 9786,
@@ -191,12 +191,12 @@
       "sha256": "b6a34eadbfe010fbb7670e32d2ca930ccd81bea97110f750c3c62e5b9c117778"
     },
     "components/app_factory/factory_backend.c": {
-      "bytes": 35653,
-      "sha256": "15eacea3056edcfc6bc4561770fe80ce530501b182bf8fffcf8ed5d1ca302ea6"
+      "bytes": 35787,
+      "sha256": "434c14a31fa447fe9c3164cece8b3838dbd43cf6adc3c98a969eab46517db176"
     },
     "components/app_factory/factory_backend.h": {
-      "bytes": 6009,
-      "sha256": "d504f1b27fcc9e8fb91996eae4a96fcc988ae9abe270ed1a1d4f71c9249a55f3"
+      "bytes": 6037,
+      "sha256": "0fea8e66de0f51aa13d016bce1fca88739cf7da18b2f6fd55d6dbada6367d7b5"
     },
     "components/app_factory/factory_camera_facing.h": {
       "bytes": 1105,
@@ -267,12 +267,12 @@
       "sha256": "ea1e777fb0e6194b4cb6c5a781d898aec6349d2d46e20ce66f8ad282901e39ad"
     },
     "components/app_factory/factory_locale_bindings.inc": {
-      "bytes": 8293,
-      "sha256": "c7e81311265f19cadce87626aa25537c7d867d0bdd026270209f2a60b8d2761b"
+      "bytes": 8348,
+      "sha256": "6ff2d50845b3d80479bf5fc1c85017474502da0df3621187ad6e0cf5de7edef4"
     },
     "components/app_factory/factory_locale_catalog.inc": {
-      "bytes": 15881,
-      "sha256": "a51a49c5e274f54140892397bee323a53128e468fd329d1210bf41c7f3ecaea7"
+      "bytes": 15931,
+      "sha256": "1c6015a7a992b968f1b3a64bdec40d68363e0f845b303b90a59471ffca76d28c"
     },
     "components/app_factory/factory_motion.c": {
       "bytes": 5076,
@@ -284,15 +284,15 @@
     },
     "components/app_factory/factory_theme.inc": {
       "bytes": 6005,
-      "sha256": "78ea772182f65a79a0fc49b2077a5b23f49bd42cc49f8093f1092ca504a9c7be"
+      "sha256": "362f13f05effe0fbc188d812496b40cc3ebeea80bb7744858f4bbc18ae2aca4f"
     },
     "components/app_factory/host/CMakeLists.txt": {
       "bytes": 1911,
       "sha256": "cd7dbb3a1aafdba0c9800c0795f4e888861c6a9e1727160975df33d0affb586f"
     },
     "components/app_factory/host/factory_backend_host.c": {
-      "bytes": 40774,
-      "sha256": "567f218b76ffe478879b6b7afcb433b4916071b3a161c442a65b8523a5c26cd0"
+      "bytes": 40884,
+      "sha256": "4cbdd36dd0d6d477f04701ec8b86986a9420072e8b7fb9e84a20af8a896d6da1"
     },
     "components/app_factory/host/platform_pc.c": {
       "bytes": 476,
@@ -391,8 +391,8 @@
       "sha256": "5ad8b56ec3a1ab32c9d249feefe68113e5808b60236f0b1b2555b6a2ec6fec9d"
     },
     "components/app_factory/host/tests/test_home_idle.py": {
-      "bytes": 6746,
-      "sha256": "12536f216a6305fcf427eaf21a8bb116668989e66eec1341629dc7ddff4a011b"
+      "bytes": 8083,
+      "sha256": "f3ffd735553253c947891817a7372564c95eae7e2429e4daf33ffa05fc6a15e7"
     },
     "components/app_factory/host/tests/test_i2c_lifecycle.py": {
       "bytes": 6734,
@@ -835,12 +835,12 @@
       "sha256": "2bcfe15b0ac742c6771808668d79ac8c2aa693c9036cc58ee79e7bf1a90934a0"
     },
     "components/app_factory/ui/locales/strings.json": {
-      "bytes": 14565,
-      "sha256": "4e9b693290e310a35e4626cfc8a7c889e4cd85a0ffdbd55dc40888d291bda78e"
+      "bytes": 14611,
+      "sha256": "0a3ffa3cf079e268fb0b777a58ab92856cdc9b2f3fb7c067bb55a5e7f2901d91"
     },
     "components/app_factory/ui/main.json": {
-      "bytes": 234770,
-      "sha256": "71e8eaa06d7521307694ec68c94b0533bae0585264694852d0acb976a872d52b"
+      "bytes": 235944,
+      "sha256": "66841bc57c38e04e75d65a113d6d8b8dd68956090cc7abdfabdf14e3f5077a6f"
     },
     "components/mosaico_activity/CMakeLists.txt": {
       "bytes": 379,
@@ -1015,12 +1015,12 @@
       "sha256": "664e3d8844c368e9896e9fbab6c547406bf581d059af49d6cb64f91d3e02a954"
     },
     "components/mosaico_power/factory_power.c": {
-      "bytes": 47161,
-      "sha256": "30a244c45b76baa3776884bc893908a1cb208c2891c282fc5918a74633fe392c"
+      "bytes": 47612,
+      "sha256": "a0496cdc4388d67a0fc00440e48e3edb6c88944b4f2d55edc6f44fda1250c304"
     },
     "components/mosaico_power/factory_system.c": {
-      "bytes": 5835,
-      "sha256": "a628bc7fff42d9a37b4cd5b5f473eef55ce52dcd48de9df1bda7c8ca53df1166"
+      "bytes": 6074,
+      "sha256": "87d8093cc7fda9a2ad836ab1d4d6d5536f72ae501ea8a3eff3143014f4b714c1"
     },
     "components/mosaico_power/idf_component.yml": {
       "bytes": 199,
@@ -1035,8 +1035,8 @@
       "sha256": "7b17cca6cea24aa3e99a431096304da2504ab345ee88446f7b09d9d21bbb0dee"
     },
     "components/mosaico_power/include/factory_system.h": {
-      "bytes": 7138,
-      "sha256": "564ac1f6677f410481cfcfa7f761d2811a5bc8dbbd1b409ffd569db0e6e7867d"
+      "bytes": 7255,
+      "sha256": "27f7a333f3fbdae1af096c4525af45cab7bf33f42eb98d6eb9629efd6947d1cb"
     },
     "components/mosaico_power/tools/patch_dfs_cache.py": {
       "bytes": 3032,
@@ -1227,8 +1227,8 @@
       "sha256": "ef4a4209632a4de369d434b7ef12caaed24ea7ec654c76de62601f4d547cd8e2"
     },
     "tools/generate_factory_scene.py": {
-      "bytes": 61132,
-      "sha256": "b73cd31afe6d15902300331dfb47981b232251f374bb8082e6b78a33ab4f85e9"
+      "bytes": 61515,
+      "sha256": "baeabe0d917644cfad6bb8bab2b24d19c8be4a7bed843ba358d566a695f93983"
     },
     "tools/generate_hello_mosaico_icons.py": {
       "bytes": 3676,
@@ -1311,8 +1311,8 @@
       "sha256": "c5dce2b767e56ed8090ea7df98a250bb9570d9981029bd1aede4187c8c751823"
     },
     "tools/verify_factory_ui.py": {
-      "bytes": 88102,
-      "sha256": "a1f5edcf761f9eb94cd9500b5ade2fe87a0ab61ef14e56385aec4061bc4c5431"
+      "bytes": 88330,
+      "sha256": "4d7abd78053ed705f1fbf3e42b9d91c334d5c3a938d1e2085ea8e7263ea92aba"
     },
     "website/images/01-home-en.png": {
       "bytes": 33986,

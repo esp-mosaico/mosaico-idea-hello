@@ -41,7 +41,7 @@ struct app_factory {
     uint64_t home_activity_ms, home_aod_retry_ms, nav_until_ms, toast_until_ms;
     bool home_idle, intro_done, pointer_down, vibe_pending, usb_power_notice;
     int route, confirm;
-    unsigned pressed;
+    unsigned pressed, history_count;
 };
 
 static unsigned fences, panel_commands, brightness, card_updates, sleep_wakes;
@@ -83,6 +83,13 @@ static esp_err_t bsp_display_brightness_set(int level)
 }
 static uint64_t factory_motion_now_ms(void) { return clock_ms; }
 static void trace_state(struct app_factory *app) { (void)app; }
+static void home_activity(struct app_factory *app, uint64_t now);
+static void show(struct app_factory *app, int route, bool push)
+{
+    assert(!push && !app->history_count);
+    home_activity(app, clock_ms);
+    app->route = route;
+}
 static void visible(struct app_factory *app, int bind, bool setting) { (void)app; (void)bind; (void)setting; }
 static void opacity(struct app_factory *app, int bind, int level) { (void)app; (void)bind; (void)level; }
 static void tween_opacity(struct app_factory *app, int bind, int level, unsigned ms)
@@ -141,6 +148,28 @@ int main(void)
     pointer(NULL, 330, 110, true, &app);
     assert(sleep_wakes == 1);
 
+    const unsigned timeouts[] = {15, 20, 30};
+    for (unsigned i = 0; i < 3; ++i) {
+        app = (struct app_factory){.intro_done = true, .home_activity_ms = 100, .history_count = 1};
+        app.snapshot.system.source = FACTORY_POWER_BATTERY;
+        app.snapshot.system.preferences = factory_preferences_default();
+        assert(factory_preferences_set(&app.snapshot.system.preferences, FACTORY_SETTING_AUTO_SLEEP, timeouts[i]));
+        update_home_idle(&app, 99 + timeouts[i] * 1000U);
+        assert(app.route == ROUTE_HOME);
+        clock_ms = 100 + timeouts[i] * 1000U;
+        update_home_idle(&app, clock_ms);
+        assert(app.route == ROUTE_SLEEP && !app.home_idle);
+    }
+    app = (struct app_factory){.intro_done = true};
+    app.snapshot.system.source = FACTORY_POWER_BATTERY;
+    update_home_idle(&app, 31000);
+    assert(app.route == ROUTE_HOME);
+    app.snapshot.system.preferences = factory_preferences_default();
+    app.snapshot.system.usb_connected = true;
+    update_home_idle(&app, 32000);
+    assert(app.route == ROUTE_HOME);
+
+    home_activity(&app, 33000);
     timeout = true;
     const unsigned before = panel_commands;
     assert(app_display_set_aod(true, 10) == ESP_ERR_TIMEOUT && panel_commands == before);

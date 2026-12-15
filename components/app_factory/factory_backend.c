@@ -219,6 +219,7 @@ static void handle_command(command_item_t item)
     case FACTORY_CMD_BRIGHTNESS: factory_power_setting(FACTORY_SETTING_BRIGHTNESS, item.arg); break;
     case FACTORY_CMD_VOLUME: factory_power_setting(FACTORY_SETTING_VOLUME, item.arg); break;
     case FACTORY_CMD_ECO: factory_power_setting(FACTORY_SETTING_ECO, item.arg); break;
+    case FACTORY_CMD_AUTO_SLEEP: factory_power_setting(FACTORY_SETTING_AUTO_SLEEP, item.arg); break;
     case FACTORY_CMD_LANGUAGE: save_language(item.arg); break;
     case FACTORY_CMD_WAKE: factory_power_wake((factory_wake_t)item.arg); break;
     case FACTORY_CMD_POWER_PROBE:
@@ -240,6 +241,7 @@ static bool command_page(factory_command_t command, factory_page_t *out_page)
     case FACTORY_CMD_BRIGHTNESS:
     case FACTORY_CMD_VOLUME:
     case FACTORY_CMD_ECO:
+    case FACTORY_CMD_AUTO_SLEEP:
     case FACTORY_CMD_LANGUAGE:
         *out_page = FACTORY_PAGE_SETTINGS;
         return true;

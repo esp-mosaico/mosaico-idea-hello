@@ -316,6 +316,10 @@ class Walkthrough:
         self.tap_callback('help_settings')
         self.expect('settings')
         self.screenshot('touch-settings')
+        self.expect('settings', auto_sleep_seconds=20)
+        for seconds in (30, 0, 15, 20):
+            self.tap_callback('setting_auto_sleep', settle_frames=4)
+            self.expect('settings', auto_sleep_seconds=seconds)
         self.tap_callback('setting_brightness_down', settle_frames=4)
         self.expect('settings', brightness=70, saved_brightness=70, eco=False)
         self.tap_callback('setting_eco', settle_frames=4)

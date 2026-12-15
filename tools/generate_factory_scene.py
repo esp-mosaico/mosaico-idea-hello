@@ -50,6 +50,7 @@ TEXT_DOMAINS = {
     "setting_brightness": "0123456789%", "setting_volume": "0123456789%",
     "setting_brightness_hint": "10–100%关闭低功耗后可调", "setting_volume_hint": "0–100%",
     "setting_eco_label": "开关", "setting_dfs": "DFS · 40–320 MHz未启用",
+    "setting_auto_sleep_value": "关0123456789 s",
     "setting_saved": "已保存正在保存…保存失败，请重试",
     "sleep_time": "0123456789:",
     "sleep_mode": "准备休眠…USB 供电 · 暗屏电池供电 · Light sleep电源状态未确认休眠暂不可用",
@@ -748,7 +749,7 @@ def overlays():
 
 def system_pages():
     root = page("settings_page", "设置")
-    label(root, 84, 56, 160, 20, "仅此应用", 12, DIM)
+    label(root, 20, 56, 160, 20, "仅此应用", 12, DIM)
     for name, y, title in (("brightness", 84, "屏幕亮度"), ("volume", 168, "音量")):
         card = box(root, 16, y, 448, 76, "#1B1B1B", 20)
         if name == "brightness":
@@ -771,8 +772,11 @@ def system_pages():
     label(card, 56, 8, 300, 32, "语言", 22, bold=True, callback="setting_language")
     label(card, 56, 44, 340, 24, "简体中文 · 与 Vibe Mode 同步", 16, DIM, callback="setting_language")
     image(card, 412, 30, 16, 16, "chevron", "setting_language")
-    label(root, 24, 420, 250, 22, "DFS · 40–320 MHz", 15, DIM, bind="setting_dfs")
-    label(root, 24, 444, 250, 20, "已保存", 14, DIM, bind="setting_saved")
+    label(root, 136, 56, 155, 20, "DFS · 40–320 MHz", 12, DIM, bind="setting_dfs")
+    label(root, 294, 56, 170, 20, "已保存", 12, DIM, bind="setting_saved", align="right")
+    sleep = button(root, 16, 420, 268, 48, "", "setting_auto_sleep", "#1B1B1B", radius=15)
+    label(sleep, 14, 0, 180, 48, "电池自动休眠", 18, TEXT, callback="setting_auto_sleep")
+    label(sleep, 188, 0, 65, 48, "20 s", 18, TEXT, align="right", bind="setting_auto_sleep_value", callback="setting_auto_sleep")
     button(root, 294, 420, 170, 48, "测试息屏", "setting_sleep", WHITE, INK, 19, radius=15)
 
     # Same choices, geometry and selected cards as Vibe Mode 0.3.0.

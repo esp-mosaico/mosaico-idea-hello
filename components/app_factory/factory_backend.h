@@ -73,6 +73,7 @@ typedef enum {
     FACTORY_CMD_CAMERA_MODE,
     FACTORY_CMD_CAMERA_COLOR,
     FACTORY_CMD_LANGUAGE,
+    FACTORY_CMD_AUTO_SLEEP,
 } factory_command_t;
 
 int factory_backend_camera_probe_diagnostics(char *out, size_t capacity);

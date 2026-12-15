@@ -281,6 +281,7 @@ static void trace_state(struct app_factory *app)
             (unsigned)s->idea.phase, s->idea.error, s->idea.generation);
     fprintf(app->trace, "\"language_generation\":%" PRIu32 ",\"language_error\":%d,\"language_required\":%s,",
             s->language_generation, s->language_error, s->language_required ? "true" : "false");
+    fprintf(app->trace, "\"auto_sleep_seconds\":%u,", (unsigned)s->system.preferences.auto_sleep_seconds);
     fprintf(app->trace, "\"home_idle\":%s,\"boot_click\":%u,\"boot_double\":%u,\"boot_pending\":%s,\"input_ms\":%" PRIu64 ",",
             app->home_idle ? "true" : "false",
             (unsigned)s->system.keys[FACTORY_KEY_BOOT].click_generation,
@@ -329,15 +330,23 @@ static void home_activity(struct app_factory *app, uint64_t now)
     }
 }
 
+static void show(struct app_factory *app, route_t route, bool push);
+
 static void update_home_idle(struct app_factory *app, uint64_t now)
 {
     const factory_system_state_t *system = &app->snapshot.system;
+    const uint32_t sleep_seconds = system->preferences.auto_sleep_seconds;
     if (app->route != ROUTE_HOME || !app->intro_done || app->pointer_down ||
             app->confirm != CONFIRM_NONE || app->boot_shortcut.pending || app->vibe_pending ||
             app->snapshot.idea.busy || app->snapshot.eeprom_busy || system->sleeping ||
             system->keys[FACTORY_KEY_AI].raw || system->keys[FACTORY_KEY_BOOT].raw ||
             now < app->nav_until_ms || app->toast_until_ms) {
         home_activity(app, now);
+    } else if (sleep_seconds && system->source == FACTORY_POWER_BATTERY && !system->usb_connected &&
+               now - app->home_activity_ms >= sleep_seconds * 1000U) {
+        app->history_count = 0;
+        show(app, ROUTE_SLEEP, false);
+        return;
     } else if (!app->home_idle && now - app->home_activity_ms >= HOME_IDLE_MS) {
         /* Stop animation for a render iteration before switching the panel. */
         app->home_idle = true;
@@ -865,6 +874,8 @@ static void render_settings(struct app_factory *app)
     text(app, GSP_FACTORY_BIND_SETTING_VOLUME, app->text);
     text(app, GSP_FACTORY_BIND_SETTING_BRIGHTNESS_HINT, s->preferences.eco ? "关闭低功耗后可调" : "10–100%");
     text(app, GSP_FACTORY_BIND_SETTING_ECO_LABEL, s->preferences.eco ? "开" : "关");
+    snprintf(app->text, sizeof(app->text), "%u s", s->preferences.auto_sleep_seconds);
+    text(app, GSP_FACTORY_BIND_SETTING_AUTO_SLEEP_VALUE, s->preferences.auto_sleep_seconds ? app->text : "关");
     text(app, GSP_FACTORY_BIND_SETTING_DFS, s->dfs_enabled ? "DFS · 40–320 MHz" : "DFS 未启用");
     text(app, GSP_FACTORY_BIND_SETTING_SAVED, s->settings_error ? "保存失败，请重试" : s->settings_saved ? "已保存" : "正在保存…");
 }
@@ -1618,6 +1629,9 @@ static void tick(esp_gsp_handle_t ui, void *ctx)
     }
     app->last_snapshot_ms = now;
     factory_backend_snapshot(&app->next);
+    if (app->route == ROUTE_HOME && app->next.system.source != app->snapshot.system.source) {
+        home_activity(app, now);
+    }
     const bool navigated = activity_route(app, &app->next, now);
     camera_fold_notice(app, &app->next, now);
     if (navigated) return;
@@ -1833,6 +1847,13 @@ static void on_event(esp_gsp_handle_t ui, const esp_gsp_event_t *event, void *ct
     case GSP_FACTORY_ACT_ID_SLEEP_WAKE:
         if (app->route == ROUTE_SLEEP) {
             factory_backend_command(FACTORY_CMD_WAKE, FACTORY_WAKE_TOUCH);
+        }
+        break;
+    case GSP_FACTORY_ACT_ID_SETTING_AUTO_SLEEP:
+        if (app->route == ROUTE_SETTINGS) {
+            const uint8_t seconds = app->snapshot.system.preferences.auto_sleep_seconds;
+            const uint8_t next = seconds == 0 ? 15 : seconds == 15 ? 20 : seconds == 20 ? 30 : 0;
+            factory_backend_command(FACTORY_CMD_AUTO_SLEEP, next);
         }
         break;
     case GSP_FACTORY_ACT_ID_SETTING_SLEEP:
