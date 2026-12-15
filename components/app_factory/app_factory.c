@@ -91,7 +91,7 @@ struct app_factory {
     bool initializing;
     unsigned init_commands;
 #ifdef ESP_PLATFORM
-    uint64_t home_aod_retry_ms;
+    uint64_t aod_retry_ms;
     TaskHandle_t initializing_task;
     SemaphoreHandle_t initialized;
 #endif
@@ -300,15 +300,18 @@ static void trace_state(struct app_factory *app)
 #endif
 }
 
-static void sync_home_aod(struct app_factory *app, uint64_t now)
+static void sync_panel_aod(struct app_factory *app, uint64_t now)
 {
 #ifdef ESP_PLATFORM
-    if (now >= app->home_aod_retry_ms) {
-        const uint8_t brightness = factory_effective_brightness(&app->snapshot.system.preferences, app->route == ROUTE_SLEEP);
-        const esp_err_t err = app_display_set_aod(app->home_idle, brightness);
+    const bool sleep_page = app->route == ROUTE_SLEEP;
+    /* The first sleep frame is submitted during the navigation interval. */
+    if (now >= app->aod_retry_ms && (!sleep_page || now >= app->nav_until_ms)) {
+        const bool enabled = app->home_idle || sleep_page;
+        const uint8_t brightness = factory_effective_brightness(&app->snapshot.system.preferences, sleep_page);
+        const esp_err_t err = app_display_set_aod(enabled, brightness);
         if (err != ESP_OK) {
-            app->home_aod_retry_ms = now + 1000U;
-            ESP_LOGW("factory", "Home AOD %s: %s", app->home_idle ? "enter" : "exit", esp_err_to_name(err));
+            app->aod_retry_ms = now + 1000U;
+            ESP_LOGW("factory", "Display AOD %s: %s", enabled ? "enter" : "exit", esp_err_to_name(err));
         }
     }
 #else
@@ -323,10 +326,25 @@ static void home_activity(struct app_factory *app, uint64_t now)
     if (app->home_idle) {
         app->home_idle = false;
 #ifdef ESP_PLATFORM
-        app->home_aod_retry_ms = 0;
+        app->aod_retry_ms = 0;
 #endif
-        sync_home_aod(app, now);
+        sync_panel_aod(app, now);
         trace_state(app);
+    }
+}
+
+static void set_panel_route(struct app_factory *app, route_t route, uint64_t now)
+{
+    const bool leaving_sleep = app->route == ROUTE_SLEEP;
+    app->route = route;
+    app->nav_until_ms = now + 100U;
+    home_activity(app, now);
+    if (leaving_sleep) {
+#ifdef ESP_PLATFORM
+        app->aod_retry_ms = 0;
+#endif
+        /* Return to normal color and brightness before drawing the wake page. */
+        sync_panel_aod(app, now);
     }
 }
 
@@ -353,7 +371,7 @@ static void update_home_idle(struct app_factory *app, uint64_t now)
         trace_state(app);
         return;
     }
-    sync_home_aod(app, now);
+    sync_panel_aod(app, now);
 }
 
 static const char *module_text(factory_module_state_t state)
@@ -1018,15 +1036,14 @@ static void show(struct app_factory *app, route_t route, bool push)
     if (route >= ROUTE_COUNT || route == app->route || app->snapshot.idea.busy) {
         return;
     }
-    home_activity(app, factory_motion_now_ms());
     (void)factory_boot_shortcut(&app->boot_shortcut, &app->snapshot.system.keys[FACTORY_KEY_BOOT],
                                 factory_motion_now_ms(), false);
     if (push && app->history_count < HISTORY_MAX) {
         app->history[app->history_count++] = app->route;
     }
-    camera_tools_set(app, false);
     const route_t previous_route = app->route;
-    app->route = route;
+    set_panel_route(app, route, factory_motion_now_ms());
+    camera_tools_set(app, false);
     factory_backend_set_activity_enabled(route == ROUTE_HOME || route == ROUTE_CAMERA || route == ROUTE_INTERACT);
     app->pending_file = false;
     app->pending_check = false;

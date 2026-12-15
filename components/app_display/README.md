@@ -21,9 +21,11 @@ panel transfer, so host simulation and screenshots cannot verify alignment.
 The home controller stops animation after 15 seconds of inactivity and calls
 `app_display_set_aod()` on the GSP render task. The adapter drains pending
 transfers before switching the CO5300 to Idle mode and caps brightness at 20%.
-On interaction it exits Idle mode and reapplies the effective brightness
-before further drawing. Verify text legibility, normal and Eco brightness
-restoration, and the first touch on the physical device.
+The sleep page also uses Idle mode, which stays enabled while the clock is
+refreshed and during MCU light sleep. Leaving the sleep page or interacting
+with the idle Home screen restores normal mode and the effective brightness
+before drawing the active page. Verify clock updates, text legibility, TE,
+normal and Eco brightness restoration, and the first touch on the device.
 
 For standalone reuse, keep this complete component and set `MOSAICO_BSP_ROOT`.
 After the consumer's top-level `project(...)`, resolve this component's

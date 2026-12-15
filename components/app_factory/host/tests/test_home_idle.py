@@ -24,6 +24,7 @@ typedef void *esp_lcd_panel_io_handle_t;
 typedef int gsp_component_key_t;
 typedef int esp_err_t;
 enum { ESP_OK, ESP_ERR_INVALID_STATE, ESP_ERR_TIMEOUT };
+typedef int route_t;
 enum { ROUTE_HOME, ROUTE_SLEEP };
 enum { CONFIRM_NONE };
 enum { GSP_FACTORY_BIND_TOAST, GSP_FACTORY_OBJ_KEY_HOME_CAMERA, GSP_FACTORY_OBJ_KEY_HOME_INTERACT,
@@ -38,7 +39,7 @@ struct app_factory {
     esp_gsp_handle_t ui;
     factory_snapshot_t snapshot;
     factory_boot_shortcut_t boot_shortcut;
-    uint64_t home_activity_ms, home_aod_retry_ms, nav_until_ms, toast_until_ms;
+    uint64_t home_activity_ms, aod_retry_ms, nav_until_ms, toast_until_ms;
     bool home_idle, intro_done, pointer_down, vibe_pending, usb_power_notice;
     int route, confirm;
     unsigned pressed, history_count;
@@ -83,12 +84,11 @@ static esp_err_t bsp_display_brightness_set(int level)
 }
 static uint64_t factory_motion_now_ms(void) { return clock_ms; }
 static void trace_state(struct app_factory *app) { (void)app; }
-static void home_activity(struct app_factory *app, uint64_t now);
+static void set_panel_route(struct app_factory *app, route_t route, uint64_t now);
 static void show(struct app_factory *app, int route, bool push)
 {
     assert(!push && !app->history_count);
-    home_activity(app, clock_ms);
-    app->route = route;
+    set_panel_route(app, route, clock_ms);
 }
 static void visible(struct app_factory *app, int bind, bool setting) { (void)app; (void)bind; (void)setting; }
 static void opacity(struct app_factory *app, int bind, int level) { (void)app; (void)bind; (void)level; }
@@ -143,10 +143,20 @@ int main(void)
     clock_ms = 47200;
     pointer(NULL, 330, 110, true, &app);
     assert(!idle_mode && brightness == 30 && app.pressed == 2);
-    app.route = ROUTE_SLEEP;
+    set_panel_route(&app, ROUTE_SLEEP, clock_ms);
+    update_home_idle(&app, clock_ms + 99);
+    assert(!idle_mode);
+    update_home_idle(&app, clock_ms + 100);
+    assert(idle_mode && brightness == 20);
+    const unsigned sleep_fences = fences;
+    app.snapshot.system.sleeping = true;
+    update_home_idle(&app, clock_ms + 5000);
+    assert(idle_mode && fences == sleep_fences);
     pointer(NULL, 330, 110, false, &app);
     pointer(NULL, 330, 110, true, &app);
-    assert(sleep_wakes == 1);
+    assert(sleep_wakes == 1 && idle_mode);
+    set_panel_route(&app, ROUTE_HOME, clock_ms + 5100);
+    assert(!idle_mode && brightness == 30);
 
     const unsigned timeouts[] = {15, 20, 30};
     for (unsigned i = 0; i < 3; ++i) {
@@ -193,7 +203,7 @@ int main(void)
 '''
 
 functions = [extract_function(display, name) for name in ('set_panel_aod', 'app_display_set_aod')]
-functions += [extract_function(controller, name) for name in ('sync_home_aod', 'home_activity', 'update_home_idle', 'pointer')]
+functions += [extract_function(controller, name) for name in ('sync_panel_aod', 'home_activity', 'set_panel_route', 'update_home_idle', 'pointer')]
 with tempfile.TemporaryDirectory(prefix='factory-home-idle-') as directory:
     harness = Path(directory) / 'test.c'
     program = Path(directory) / 'test'

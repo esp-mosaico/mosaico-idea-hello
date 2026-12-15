@@ -127,8 +127,8 @@
       "sha256": "fe4dd7f656e1d5c7eb5e2a71272d2b31f75e2806249671134c265d5037a53c0a"
     },
     "components/app_display/README.md": {
-      "bytes": 1963,
-      "sha256": "bcbc5c6a92cd874aef1f64afcd7a68b219be3632ea75e1898e64a1cb4bd51234"
+      "bytes": 2135,
+      "sha256": "915bf41aabe0c06fc26df55a5f0118d0082c39d6e4f299d7af38e90effc5c877"
     },
     "components/app_display/app_display.c": {
       "bytes": 5312,
@@ -159,8 +159,8 @@
       "sha256": "c79c2b0dd2bccc1cd5d1e7e870a099e12f02826190769fa93432bf49a6d28278"
     },
     "components/app_factory/app_factory.c": {
-      "bytes": 114639,
-      "sha256": "7435b72e835fff945ab218548b76b20d94533c058a821a69909353c5136e49e2"
+      "bytes": 115256,
+      "sha256": "7a12c1cc479e27043b7c0930cc7e64517636ac925719784a091bfce33a133697"
     },
     "components/app_factory/backend/factory_backend_activity.c": {
       "bytes": 9786,
@@ -391,8 +391,8 @@
       "sha256": "5ad8b56ec3a1ab32c9d249feefe68113e5808b60236f0b1b2555b6a2ec6fec9d"
     },
     "components/app_factory/host/tests/test_home_idle.py": {
-      "bytes": 8083,
-      "sha256": "f3ffd735553253c947891817a7372564c95eae7e2429e4daf33ffa05fc6a15e7"
+      "bytes": 8586,
+      "sha256": "5fcc671ae50eafda4b50ad42485a66d1f23b7192ac93ca9fed40ad129b8c1437"
     },
     "components/app_factory/host/tests/test_i2c_lifecycle.py": {
       "bytes": 6734,
