@@ -51,6 +51,7 @@ include("${MOSAICO_UTILS_ROOT}/mosaico-tools/cmake/system_update.cmake")
 # Register UI resources for native flashing as well as System Update bundles.
 esptool_py_flash_to_partition(flash "ui_apps" "${CMAKE_BINARY_DIR}/ui_apps.bin")
 add_dependencies(flash gsp-ui-apps-image)
+add_dependencies(merge-bin gsp-ui-apps-image)
 
 # Keep generated resources checked; byte budgets are opt-in during bring-up.
 idf_build_get_property(factory_build_python PYTHON)

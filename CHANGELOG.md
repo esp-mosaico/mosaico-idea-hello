@@ -2,6 +2,7 @@
 
 ## 未发布
 
+- `merge-bin` 目标自动依赖并包含 `gsp-ui-apps-image`（`ui_apps.bin`），源码回退版本基线更新为 `0.1.5`。
 - 整理 `esp-mosaico/mosaico-idea-hello` 的构建说明、源码包和实机验收文档。ESP-IDF 工程名为 `hello_mosaico`。
 - 更新中文「加入社群」页的企业微信二维码。
 - IDEA 更新沿用 ESP-Mosaico 的标准分区布局，保留 `0x210000` 的应用分区和 `0xf00000` 的 UI 分区，方便切换回其他 IDEA。

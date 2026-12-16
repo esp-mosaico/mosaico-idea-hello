@@ -31,12 +31,12 @@
       "sha256": "34ded8afde50beac21d4c910155f864c658d16d868e2719241f0c4e598c6fe49"
     },
     "CHANGELOG.md": {
-      "bytes": 3313,
-      "sha256": "18bb62cfa23294dd54710a72b1a55160cae6a221cfa9f58270bda8bd690c9b7a"
+      "bytes": 3441,
+      "sha256": "7da54bd0b2995e81ef29eac4fa380b03ebe789052d02aa6ad49a44e85bc0afde"
     },
     "CMakeLists.txt": {
-      "bytes": 4444,
-      "sha256": "755f0a655ca1b7af956ddc268ce0de73e47cfb5b2b310ac40bf4d38577b1d299"
+      "bytes": 4490,
+      "sha256": "165ead5996e9c4e75b8aaf8a52f1b0b4f6fab5f0df5ac014475b3c9f0fa49704"
     },
     "CONTRIBUTING.md": {
       "bytes": 4050,
@@ -1095,8 +1095,8 @@
       "sha256": "7a80af876775df1c1181b56b3691d2fad71df5daf6122a359b2c63515914f13b"
     },
     "docs/build.md": {
-      "bytes": 8436,
-      "sha256": "6d6ab27d817ad4fefdd8968b1d4d480e1b7908d6567082898256dc37e820ab9f"
+      "bytes": 8567,
+      "sha256": "9d19ee90e62da2ff41c6ec46faf34da4aab26a0b28e36ae9d4b186915abaf753"
     },
     "docs/components.md": {
       "bytes": 16637,
@@ -1204,7 +1204,7 @@
     },
     "tools/cmake/version.cmake": {
       "bytes": 1999,
-      "sha256": "dcf953eb60b9c7430837d53f4f7d615b1e2dcc9d917f8d1a627c184078b16d5f"
+      "sha256": "4290e441a8409936fe60f954b38f09739ba3d7a30255c58c1c97c1323d5d56fc"
     },
     "tools/dependency-versions.json": {
       "bytes": 8415,
