@@ -33,17 +33,18 @@ int factory_backend_diagnostics(char *out, size_t capacity)
     int written = factory_format_snapshot(&factory_hw_backend.state, out, capacity);
     const uint32_t frames = factory_hw_backend.camera_frames, received = factory_hw_backend.camera_received;
     const factory_activity_state_t activity = factory_hw_backend.state.activity;
+    const unsigned facing = factory_hw_backend.state.camera_facing;
     const unsigned stage = factory_hw_backend.camera_stage;
     factory_hw_state_unlock();
     if (written > 0 && (size_t)written < capacity && out[written - 1] == '}') {
         const int extra = snprintf(out + written - 1, capacity - (size_t)written + 1U,
                                    ",\"focus_draws\":%lu,\"camera_frames\":%lu,\"camera_received\":%lu,\"camera_stage\":%u,"
-                                   "\"activity\":{\"keys\":%lu,\"magnetic\":%lu,\"pressed\":%u,\"ready\":%u,\"magnetic_ready\":%u,\"z\":%ld}}",
+                                   "\"activity\":{\"keys\":%lu,\"magnetic\":%lu,\"pressed\":%u,\"ready\":%u,\"magnetic_ready\":%u,\"z\":%ld,\"facing\":%u}}",
                                    (unsigned long)factory_focus_draw_count(), (unsigned long)frames,
                                    (unsigned long)received, stage, (unsigned long)activity.key_generation,
                                    (unsigned long)activity.magnetic_generation, (unsigned)activity.pressed,
                                    (unsigned)activity.ready, activity.magnetic_ready ? 1U : 0U,
-                                   (long)activity.magnetic_difference_ut[2]);
+                                   (long)activity.magnetic_difference_ut[2], facing);
         written = extra < 0 ? -1 : written - 1 + extra;
     }
     return written;
@@ -536,6 +537,9 @@ static void worker(void *arg)
         } else if (page == FACTORY_PAGE_CAMERA) {
             factory_hw_imu_poll();
             factory_hw_camera_port_poll();
+            /* Sample before blocking camera open/dequeue so transition time
+             * does not stack onto the previous magnetic poll interval. */
+            if (factory_hw_backend.activity_enabled) factory_hw_magnetic_poll();
             factory_hw_camera_poll();
         } else if (page == FACTORY_PAGE_AUDIO) {
             audio_poll();

@@ -4,6 +4,7 @@
 #include <stdatomic.h>
 
 #include "factory_backend.h"
+#include "factory_camera_facing.h"
 #include "factory_camera_probe.h"
 #include "esp_pm.h"
 #include "freertos/FreeRTOS.h"
@@ -68,6 +69,7 @@ typedef struct {
     uint8_t magnetic_valid;
     uint8_t magnetic_valid_axes;
     factory_activity_t activity;
+    factory_camera_facing_filter_t camera_facing_filter;
     bool activity_initialized;
     bool activity_requested;
     bool activity_enabled;

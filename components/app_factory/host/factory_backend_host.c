@@ -87,6 +87,7 @@ static uint64_t clock_ms(void)
 static struct {
     factory_key_t keys[FACTORY_KEY_COUNT];
     factory_activity_t activity;
+    factory_camera_facing_filter_t camera_facing_filter;
     bool activity_enabled;
     uint64_t activity_magnetic_at;
     unsigned wake, source;
@@ -161,8 +162,12 @@ static void sample_activity(uint64_t now)
         }
         fclose(magnetic);
     }
-    factory_activity_magnetic(&input_poller.activity, camera == FACTORY_MODULE_READY ? axes : 0,
-                               samples, (uint32_t)now);
+    const bool camera_ready = camera == FACTORY_MODULE_READY;
+    const bool camera_attached = camera != FACTORY_MODULE_MISSING && camera != FACTORY_MODULE_ERROR;
+    const uint8_t effective_axes = camera_ready ? axes : 0U;
+    factory_activity_magnetic(&input_poller.activity, effective_axes, samples, (uint32_t)now);
+    (void)factory_camera_facing_update(&input_poller.camera_facing_filter, camera_attached,
+                                       effective_axes, samples, (uint32_t)now);
 }
 #ifdef _WIN32
 static DWORD WINAPI poll_input(LPVOID ctx)
@@ -257,6 +262,7 @@ static void system_simulation(uint64_t now)
         lock_input();
         if (controlled_keys) memcpy(s->keys, input_poller.keys, sizeof(s->keys));
         backend.state.activity = *factory_activity_state(&input_poller.activity);
+        backend.state.camera_facing = input_poller.camera_facing_filter.facing;
         wake = input_poller.wake; source = input_poller.source;
         unlock_input();
         /* Interaction/magnetic fixtures do not own the body-key demo. */
@@ -301,7 +307,7 @@ static void draw_preview(const esp_gsp_canvas_surface_t *surface, void *ctx)
 {
     (void)ctx;
     const uint64_t now = clock_ms();
-    const bool flip = factory_camera_preview_flip(&backend.state.activity,
+    const bool flip = factory_camera_preview_flip_for(backend.state.camera_facing,
         backend.camera_flip, &backend.camera_front);
     if (flip != backend.camera_preview_mirrored) {
         factory_vision_reset(vision);
@@ -593,6 +599,7 @@ void factory_backend_set_activity_enabled(bool enabled)
     lock_input();
     if (enabled != input_poller.activity_enabled) {
         factory_activity_reset(&input_poller.activity);
+        factory_camera_facing_reset(&input_poller.camera_facing_filter);
         input_poller.activity_enabled = enabled;
     }
     unlock_input();

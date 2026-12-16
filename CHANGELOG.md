@@ -10,6 +10,7 @@
 - 修复通过 USB 访问 `/nand` 后触发重启、`system-update` 或返回 Vibe Mode 时的死锁（避免关机路径在 worker 中调用 `esp_iris_stop()` 阻塞 Iris 协议线程，并保留仍在使用的挂载直至整机数字复位，同时避免取消 USB 自动下载复位标记）。
 - 空白 NAND 物理扫描改为支持每块前及格式化前取消（关机、离页、IDEA 保存或 USB 会话变更时返回 `ESP_ERR_NOT_FINISHED`），并在初始化排队/运行期间阻止本机切回 Vibe Mode。
 - `FACTORY_CMD_POWER_PROBE` 执行前先排空并卸载 USB NAND；收窄设置页相邻文本标签宽度避免英文边界重叠；`factory_preferences_valid()` 补齐 `auto_sleep_seconds` 范围校验。
+- 修复摄像头前后置方向识别偏慢及容易停留在「识别中」的问题：将顶栏方向、切换提示与预览镜像解耦到独立的 `factory_camera_facing` 滤波器（3 样本中位数 + 当前样本一致门控 + 280/320 µT 迟滞 + 2.5 s 短暂失锁保持，仅使用有效 Z 轴差值并忽略左传感器 Y 轴饱和），在相机阻塞打开/取帧前补采磁力计，单次 I2C 读错退避缩至 250 ms，并放宽 `mosaico_activity` 的 `magnetic_noise_ut`（20 µT）与 `max_sample_gap_ms`（1500 ms）；RPC `0x4641/1` 的 `activity` 对象新增 `facing` 字段并在方向变化时记录日志。
 - `merge-bin` 目标自动依赖并包含 `gsp-ui-apps-image`（`ui_apps.bin`），源码回退版本更新为 `0.1.6`。
 - 整理 `esp-mosaico/mosaico-idea-hello` 的构建说明、源码包、双语 README 链接格式与实机验收文档。ESP-IDF 工程名为 `hello_mosaico`。
 - 更新中文「加入社群」页的企业微信二维码。

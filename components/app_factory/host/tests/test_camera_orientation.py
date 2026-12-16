@@ -27,7 +27,7 @@ typedef int esp_err_t,notice_t;
 #define ESP_RETURN_ON_ERROR(c,...) do{int e=(c);if(e)return e;}while(0)
 typedef struct {const uint8_t *data;size_t size;uint32_t width,height,bytes_per_line,pixel_format;} mosaico_camera_frame_t;
 typedef struct {unsigned pattern;} factory_camera_probe_t;
-typedef struct {factory_activity_state_t activity;struct{bool busy;}idea;bool eeprom_busy;} factory_snapshot_t;
+typedef struct {factory_activity_state_t activity;uint8_t camera_facing;struct{bool busy;}idea;bool eeprom_busy;} factory_snapshot_t;
 struct app_factory {unsigned camera_facing_seen,route,confirm;bool vibe_pending;uint64_t toast_until_ms;};
 static unsigned notices,resets,processed;static const char *message;
 static void toast(struct app_factory *app,notice_t level,const char *copy){assert(app&&level==NOTICE_INFO);++notices;message=copy;}
@@ -50,36 +50,72 @@ int main(void){
  for(unsigned y=0;y<480;++y)for(unsigned x=0;x<640;x+=2){unsigned i=(y*640+x)*2;
   raw[i]=128;raw[i+1]=(uint8_t)(16+y%180);raw[i+2]=128;raw[i+3]=(uint8_t)(16+(x+y)%180);}
  mosaico_camera_frame_t frame={raw,sizeof(raw),640,480,1280,V4L2_PIX_FMT_UYVY};
- factory_activity_state_t *a=&factory_hw_backend.state.activity;a->magnetic_ready=true;a->magnetic_difference_ut[2]=230;
+ factory_snapshot_t *st=&factory_hw_backend.state;st->camera_facing=FACTORY_CAMERA_FACING_REAR;
  assert(camera_convert(&frame,rear)==ESP_OK&&!resets);
- a->magnetic_difference_ut[2]=370;camera_motion.samples=9;
+ st->camera_facing=FACTORY_CAMERA_FACING_FRONT;camera_motion.samples=9;
  assert(camera_convert(&frame,front)==ESP_OK&&resets==1&&!camera_motion.samples);
  for(unsigned y=0;y<320;++y)for(unsigned x=0;x<448;++x)assert(front[y*448+x]==rear[y*448+447-x]);
  assert(memcmp(front,rear,sizeof(front)));
- a->magnetic_ready=false;assert(camera_convert(&frame,actual)==ESP_OK&&resets==1&&!memcmp(actual,front,sizeof(front)));
- a->magnetic_ready=true;a->magnetic_difference_ut[2]=300;
- assert(camera_convert(&frame,actual)==ESP_OK&&resets==1&&!memcmp(actual,front,sizeof(front)));
- a->magnetic_difference_ut[2]=370;factory_hw_backend.camera_flip=true;
+ st->camera_facing=FACTORY_CAMERA_FACING_UNKNOWN;assert(camera_convert(&frame,actual)==ESP_OK&&resets==1&&!memcmp(actual,front,sizeof(front)));
+ st->camera_facing=FACTORY_CAMERA_FACING_FRONT;factory_hw_backend.camera_flip=true;
  assert(camera_convert(&frame,actual)==ESP_OK&&resets==2&&!memcmp(actual,rear,sizeof(rear)));
- factory_hw_backend.camera_flip=false;a->magnetic_difference_ut[2]=230;
+ factory_hw_backend.camera_flip=false;st->camera_facing=FACTORY_CAMERA_FACING_REAR;
  assert(camera_convert(&frame,actual)==ESP_OK&&!memcmp(actual,rear,sizeof(rear)));
  frame.size--;assert(camera_convert(&frame,actual)==ESP_ERR_INVALID_SIZE);
- struct app_factory ui={.route=ROUTE_CAMERA};factory_snapshot_t s={0};s.activity.magnetic_ready=true;s.activity.magnetic_difference_ut[2]=230;
+ struct app_factory ui={.route=ROUTE_CAMERA};factory_snapshot_t s={0};s.camera_facing=FACTORY_CAMERA_FACING_REAR;
  camera_fold_notice(&ui,&s,1000);assert(!notices);
- s.activity.magnetic_difference_ut[2]=370;camera_fold_notice(&ui,&s,1100);
+ s.camera_facing=FACTORY_CAMERA_FACING_FRONT;camera_fold_notice(&ui,&s,1100);
  assert(notices==1&&!strcmp(message,"已切换为前置相机")&&ui.toast_until_ms==2600&&ui.route==ROUTE_CAMERA);
  camera_fold_notice(&ui,&s,1200);assert(notices==1&&ui.toast_until_ms==2600);
- s.activity.magnetic_ready=false;camera_fold_notice(&ui,&s,1300);assert(notices==1);
- s.activity.magnetic_ready=true;s.activity.magnetic_difference_ut[2]=230;camera_fold_notice(&ui,&s,1400);
+ s.camera_facing=FACTORY_CAMERA_FACING_UNKNOWN;camera_fold_notice(&ui,&s,1300);assert(notices==1);
+ s.camera_facing=FACTORY_CAMERA_FACING_REAR;camera_fold_notice(&ui,&s,1400);
  assert(notices==2&&!strcmp(message,"已切换为后置相机")&&ui.toast_until_ms==2900);
- ui.route=8;s.activity.magnetic_difference_ut[2]=370;camera_fold_notice(&ui,&s,1500);
+ ui.route=8;s.camera_facing=FACTORY_CAMERA_FACING_FRONT;camera_fold_notice(&ui,&s,1500);
  ui.route=ROUTE_CAMERA;camera_fold_notice(&ui,&s,1600);assert(notices==2);
- ui.confirm=1;s.activity.magnetic_difference_ut[2]=230;camera_fold_notice(&ui,&s,1700);
+ ui.confirm=1;s.camera_facing=FACTORY_CAMERA_FACING_REAR;camera_fold_notice(&ui,&s,1700);
  ui.confirm=0;camera_fold_notice(&ui,&s,1800);assert(notices==2);
- s.idea.busy=true;s.activity.magnetic_difference_ut[2]=370;camera_fold_notice(&ui,&s,1900);
+ s.idea.busy=true;s.camera_facing=FACTORY_CAMERA_FACING_FRONT;camera_fold_notice(&ui,&s,1900);
  s.idea.busy=false;camera_fold_notice(&ui,&s,2000);assert(notices==2);
- assert(processed==6);
- puts("PASS real front/rear conversion pixels, unknown retention, manual mirror, motion reset and 1500ms non-modal notifications");
+ assert(processed==5);
+ /* Decoupled facing filter: fast initial lock under >12 uT drift and Y overflow. */
+ factory_camera_facing_filter_t f={0};
+ int32_t ut[2][3]={{-296,64,72},{-864,-32768,571}}; /* dz=499, Y overflow on sensor 1 */
+ assert(factory_camera_facing_update(&f,true,47,ut,0)==FACTORY_CAMERA_FACING_UNKNOWN);
+ ut[0][2]=51;ut[1][2]=562; /* dz=511 (+12..+50 drift does not stall lock) */
+ assert(factory_camera_facing_update(&f,true,47,ut,128)==FACTORY_CAMERA_FACING_FRONT);
+ ut[0][2]=0;ut[1][2]=490;assert(factory_camera_facing_update(&f,true,47,ut,256)==FACTORY_CAMERA_FACING_FRONT);
+ /* Single- and double-sample rear spikes are rejected by median-of-3 + 2-sample streak. */
+ ut[1][2]=100;assert(factory_camera_facing_update(&f,true,47,ut,384)==FACTORY_CAMERA_FACING_FRONT);
+ ut[1][2]=100;assert(factory_camera_facing_update(&f,true,47,ut,512)==FACTORY_CAMERA_FACING_FRONT);
+ ut[1][2]=450;assert(factory_camera_facing_update(&f,true,47,ut,640)==FACTORY_CAMERA_FACING_FRONT);
+ /* Deadband (281..319) keeps current facing instead of flashing unknown. */
+ ut[1][2]=300;
+ for(unsigned i=0;i<5;++i)assert(factory_camera_facing_update(&f,true,47,ut,768+i*128U)==FACTORY_CAMERA_FACING_FRONT);
+ /* Small step out of deadband (300 -> 250, <80 uT) switches to rear without freezing. */
+ ut[1][2]=250;assert(factory_camera_facing_update(&f,true,47,ut,1500)==FACTORY_CAMERA_FACING_FRONT);
+ assert(factory_camera_facing_update(&f,true,47,ut,1628)==FACTORY_CAMERA_FACING_FRONT);
+ assert(factory_camera_facing_update(&f,true,47,ut,1756)==FACTORY_CAMERA_FACING_REAR);
+ /* Slow ramp across deadband to front switches cleanly without flashing unknown. */
+ ut[1][2]=305;assert(factory_camera_facing_update(&f,true,47,ut,1884)==FACTORY_CAMERA_FACING_REAR);
+ ut[1][2]=310;assert(factory_camera_facing_update(&f,true,47,ut,2012)==FACTORY_CAMERA_FACING_REAR);
+ ut[1][2]=335;assert(factory_camera_facing_update(&f,true,47,ut,2140)==FACTORY_CAMERA_FACING_REAR);
+ ut[1][2]=355;assert(factory_camera_facing_update(&f,true,47,ut,2268)==FACTORY_CAMERA_FACING_REAR);
+ ut[1][2]=370;assert(factory_camera_facing_update(&f,true,47,ut,2396)==FACTORY_CAMERA_FACING_FRONT);
+ /* Transient missing Z sample (<2500 ms) retains facing; sustained loss clears it. */
+ assert(factory_camera_facing_update(&f,true,15,ut,3000)==FACTORY_CAMERA_FACING_FRONT);
+ assert(factory_camera_facing_update(&f,true,15,ut,4895)==FACTORY_CAMERA_FACING_FRONT);
+ assert(factory_camera_facing_update(&f,true,15,ut,4896)==FACTORY_CAMERA_FACING_UNKNOWN);
+ /* Deadband on startup stays unknown until 2 confirmed samples cross threshold, including clock wrap. */
+ factory_camera_facing_reset(&f);
+ ut[1][2]=300;assert(factory_camera_facing_update(&f,true,47,ut,UINT32_MAX-200U)==FACTORY_CAMERA_FACING_UNKNOWN);
+ ut[1][2]=340;assert(factory_camera_facing_update(&f,true,47,ut,UINT32_MAX-100U)==FACTORY_CAMERA_FACING_UNKNOWN);
+ ut[1][2]=350;assert(factory_camera_facing_update(&f,true,47,ut,50U)==FACTORY_CAMERA_FACING_FRONT);
+ /* Gap >1500 ms and <2500 ms drops stale window while retaining facing until 2 new samples confirm flip. */
+ ut[1][2]=220;assert(factory_camera_facing_update(&f,true,47,ut,2000U)==FACTORY_CAMERA_FACING_FRONT);
+ assert(factory_camera_facing_update(&f,true,47,ut,2128U)==FACTORY_CAMERA_FACING_REAR);
+ /* Detaching camera resets immediately. */
+ assert(factory_camera_facing_update(&f,false,47,ut,2200U)==FACTORY_CAMERA_FACING_UNKNOWN);
+ puts("PASS real front/rear conversion pixels, facing filter hysteresis/hold, manual mirror, motion reset and 1500ms non-modal notifications");
 }
 '''
 with tempfile.TemporaryDirectory(prefix='factory-camera-orientation-') as directory:

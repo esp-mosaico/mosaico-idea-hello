@@ -41,6 +41,7 @@ int main(void){
  s.system.effective_brightness=100;s.file_count=24;s.interact.light=100;s.interact.leds=63;
  s.activity.key_generation=s.activity.magnetic_generation=UINT32_MAX;
  s.activity.pressed=s.activity.ready=3;s.activity.magnetic_ready=true;s.activity.magnetic_difference_ut[2]=-65534;
+ s.camera_facing=2;
  factory_hw_backend.lock=(void*)1;factory_hw_backend.state=s;
  factory_hw_backend.camera_frames=factory_hw_backend.camera_received=UINT32_MAX;factory_hw_backend.camera_stage=UINT8_MAX;
  int size=factory_backend_diagnostics(json,sizeof(json));
@@ -58,7 +59,7 @@ with tempfile.TemporaryDirectory(prefix='factory-diagnostics-') as directory:
                     '-I'+str(root),'-I'+str(component), *component_includes(),str(component/'factory_diagnostics.c'),
                     str(root/'test.c'),'-o',str(exe)],check=True)
     state = json.loads(subprocess.check_output([str(exe)],text=True))
-assert state['activity']['z']==-65534 and state['activity']['keys']==4294967295
+assert state['activity']['z']==-65534 and state['activity']['keys']==4294967295 and state['activity']['facing']==2
 encoded = json.dumps(state,separators=(',',':')).encode()
 config = (component.parents[1]/'sdkconfig.defaults').read_text()
 capacity = int(re.search(r'^CONFIG_ESP_IRIS_RPC_BODY_BYTES=(\d+)$',config,re.M)[1])

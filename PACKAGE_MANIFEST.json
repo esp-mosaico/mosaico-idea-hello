@@ -31,8 +31,8 @@
       "sha256": "34ded8afde50beac21d4c910155f864c658d16d868e2719241f0c4e598c6fe49"
     },
     "CHANGELOG.md": {
-      "bytes": 4810,
-      "sha256": "baa51ff0d1f4b6a8d20b3b244439be0b64cb3e7f8ea303830b8f7689f93639e1"
+      "bytes": 5446,
+      "sha256": "fd685e82d43e416bc5de7437b32bc8b983b47303806e4cee391febfc46246d80"
     },
     "CMakeLists.txt": {
       "bytes": 4490,
@@ -155,20 +155,20 @@
       "sha256": "5bff05c2e7745bc7df8278ddc129c9120a1d7feac2fe37dbb7d31e7937a1750c"
     },
     "components/app_factory/README.md": {
-      "bytes": 22773,
-      "sha256": "7c5464a4be8c7bab97a91f01dcf3d61d9bd15124cee4bae63a9007c1334b0bcc"
+      "bytes": 22910,
+      "sha256": "c91c4a3b1899034775d95e4c18fc4a703005dbfe823584dc10e78921f066c80d"
     },
     "components/app_factory/app_factory.c": {
-      "bytes": 115256,
-      "sha256": "7a12c1cc479e27043b7c0930cc7e64517636ac925719784a091bfce33a133697"
+      "bytes": 115237,
+      "sha256": "d60b53140ca1b0bbe34c2a276e3525836a28926d466a508d2e3a6d8fe537ae68"
     },
     "components/app_factory/backend/factory_backend_activity.c": {
-      "bytes": 9786,
-      "sha256": "4e44b200f6a231bc2e28e2f28a959346aec6dacf58800ab5703d74d3ca98b7a0"
+      "bytes": 11718,
+      "sha256": "a154cbe7fc47a3b8a5d7d560059491c9062d1ea557cc84e2b834827f81efb95f"
     },
     "components/app_factory/backend/factory_backend_camera.c": {
-      "bytes": 28374,
-      "sha256": "90b7d8951fec9755402d0e021cf0051e28af6e1f294c130802942cacdc422a96"
+      "bytes": 28382,
+      "sha256": "9a540d67063e246fa14e804ead55d4a849cd450d528c338cae85582fed80ef89"
     },
     "components/app_factory/backend/factory_backend_eeprom.c": {
       "bytes": 6505,
@@ -183,8 +183,8 @@
       "sha256": "d16eef4c8df693052412023c4f179ebec03544344e4e93569e984cc56c04e78e"
     },
     "components/app_factory/backend/factory_backend_internal.h": {
-      "bytes": 5963,
-      "sha256": "e6fbaea66d02b6e667fafb9b56c3a6302fa09ddece76ea8e0cf23de4fa8dac5c"
+      "bytes": 6055,
+      "sha256": "d6dcc7128fd619b38dd53dde9a0cdd2b982494019aba1299a0d1d858d2c1fc38"
     },
     "components/app_factory/backend/factory_backend_modules.c": {
       "bytes": 16757,
@@ -195,16 +195,16 @@
       "sha256": "44b8efcb15229db6b97c36b638ce4e58b38df8c3c550c5536e0919c1add1bd32"
     },
     "components/app_factory/factory_backend.c": {
-      "bytes": 37038,
-      "sha256": "b6b0a0c240df204572af48e780d7ad44bcb67d99fdbe3a27bfde9594b71d6a84"
+      "bytes": 37361,
+      "sha256": "98dbaeb171a2ae8fc2dd763caeab43892d312ac02ca9b40f1e908b672f18b8f4"
     },
     "components/app_factory/factory_backend.h": {
-      "bytes": 6037,
-      "sha256": "0fea8e66de0f51aa13d016bce1fca88739cf7da18b2f6fd55d6dbada6367d7b5"
+      "bytes": 6064,
+      "sha256": "2b05920a95bbbd8d44bd15f82790b66c97787b073a9c7725aa176e7969fb64f3"
     },
     "components/app_factory/factory_camera_facing.h": {
-      "bytes": 1105,
-      "sha256": "2b6e06a465d3fef94ef11b2405d363561c975e4e7586b9a0a9a29df58ecdca45"
+      "bytes": 5486,
+      "sha256": "da6e26b8d28477c0f9bb84f8f5b72739dac6114010d30652a2f50975c173c049"
     },
     "components/app_factory/factory_camera_power.inc": {
       "bytes": 1855,
@@ -295,8 +295,8 @@
       "sha256": "cd7dbb3a1aafdba0c9800c0795f4e888861c6a9e1727160975df33d0affb586f"
     },
     "components/app_factory/host/factory_backend_host.c": {
-      "bytes": 40884,
-      "sha256": "4cbdd36dd0d6d477f04701ec8b86986a9420072e8b7fb9e84a20af8a896d6da1"
+      "bytes": 41440,
+      "sha256": "5c0b66df14131e5ee7349aa068b2bc1a99d35929411eb0976a9da04cbd4ab338"
     },
     "components/app_factory/host/platform_pc.c": {
       "bytes": 476,
@@ -319,8 +319,8 @@
       "sha256": "fe2a70d342f078034f8ea242af8f6c3d347a646580f94bb7cdd92f33bdfc95e9"
     },
     "components/app_factory/host/tests/test_activity_watch.py": {
-      "bytes": 7579,
-      "sha256": "692453f3f2f0d05106e68ad41018129989b1e8356dc84901e1d361d746801ee8"
+      "bytes": 7728,
+      "sha256": "5d402fe729747b0ca93f5a694ba5fa06e5513aa090725df4a556a46a0c7a820d"
     },
     "components/app_factory/host/tests/test_audio.py": {
       "bytes": 10540,
@@ -339,8 +339,8 @@
       "sha256": "988cb6782db3acf9e6a46203149ab9ce7d7bdeec31ae4ffb67fab025caffd583"
     },
     "components/app_factory/host/tests/test_camera_orientation.py": {
-      "bytes": 6788,
-      "sha256": "8f7aa227d70fa4fbba4a4b9987468e09f307d7d251a6d00291264f4d265293eb"
+      "bytes": 10058,
+      "sha256": "3cf5c4dd5e3e161d9b935af4b44e0e069f6ebeecf6701f59d95ce74d07b15ccb"
     },
     "components/app_factory/host/tests/test_camera_ownership.py": {
       "bytes": 5644,
@@ -367,8 +367,8 @@
       "sha256": "f21d1e968bed9bfdd7b04241bd8d38b76121fdd410c408e80247f3553cac5f23"
     },
     "components/app_factory/host/tests/test_camera_view.py": {
-      "bytes": 7056,
-      "sha256": "0c850dd9c4773e7d2cd544a210b7e5f2f19e15ab036b608f30f3ca60c858df5c"
+      "bytes": 7245,
+      "sha256": "f9f2504fa4b21823f6027f3b6fff8a1299ed5538dbc5ba4988e4137d39f55308"
     },
     "components/app_factory/host/tests/test_component_reuse.py": {
       "bytes": 4110,
@@ -379,8 +379,8 @@
       "sha256": "c223872831acb815808e1d3645d2e0bcf918bffd9f1048ec1e1c795eb30ad892"
     },
     "components/app_factory/host/tests/test_diagnostics.py": {
-      "bytes": 9583,
-      "sha256": "9c462f682f6d59a1bb48974b6cc8de553780bb35139532ba9a3198594e340455"
+      "bytes": 9638,
+      "sha256": "001c48c430ae4d7524daed11087c94adcb55386212af8129aaeb0b7d9522f242"
     },
     "components/app_factory/host/tests/test_display_power.py": {
       "bytes": 4353,
@@ -443,8 +443,8 @@
       "sha256": "7b64084229e1401e4341013af25811d883627fe0a860350317866ed648ecdd7f"
     },
     "components/app_factory/host/tests/test_magnetic_lifecycle.py": {
-      "bytes": 7109,
-      "sha256": "736f25367f6a5231b0c41aaf2cc0b15a0e309daa47031c941024ed2a9a7cad27"
+      "bytes": 8665,
+      "sha256": "ffac468e41128527fbe2d40132b361777c3af5570c4f7c19cb3089a2eca29817"
     },
     "components/app_factory/host/tests/test_module_descriptor.py": {
       "bytes": 9052,
@@ -1119,12 +1119,12 @@
       "sha256": "4dd8286fd6301c18506a1ac41a923ae46abbe088a45d53c69a4886fe61603864"
     },
     "docs/releases/0.1.6.md": {
-      "bytes": 1279,
-      "sha256": "c264eb2efa773819a169943a996406f8684cdbbfed0daae95e17800bcbe4ef47"
+      "bytes": 1897,
+      "sha256": "edbd9a382984efb042295ae818321d948e66c03a7216b23ba49b91e747152ae0"
     },
     "docs/verification.md": {
-      "bytes": 12449,
-      "sha256": "2dabe9cbffafb386020b7770f20576d9d0fe4133a75e0169d381d2e477100080"
+      "bytes": 15023,
+      "sha256": "b192e2bd5168db3c9a210313ec95a7761a3f65a15172ec5153799242afeb18bf"
     },
     "main/CMakeLists.txt": {
       "bytes": 1488,
@@ -1355,8 +1355,8 @@
       "sha256": "980cdf0b7b63ebe6f6044e92b82a7f0bd2625b941b991c5df0220ca7201a046d"
     },
     "website/readme.md": {
-      "bytes": 3298,
-      "sha256": "712ea6645644c094999110d7d6b705225c8e5e2c00ccbc832d816ed4817691ca"
+      "bytes": 3484,
+      "sha256": "3b6443f3586c8206fb4564dcc826b1b91396fa3438fbb77d6b07888d27d582d1"
     }
   }
 }

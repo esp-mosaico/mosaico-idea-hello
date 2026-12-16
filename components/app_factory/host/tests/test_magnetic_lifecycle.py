@@ -19,6 +19,7 @@ SHIM = r'''
 #include <string.h>
 #include <math.h>
 #include "factory_activity.h"
+#include "factory_camera_facing.h"
 typedef uint32_t TickType_t;
 typedef unsigned bsp_magnetometer_t;
 enum {BSP_MAGNETOMETER_NUM=2,BMM150_POWERMODE_SUSPEND=7,BMM150_OK=0,
@@ -39,11 +40,12 @@ static struct {
  bool magnetic_owned[2];TickType_t magnetic_sample_at,magnetic_retry_at[2];
  int32_t magnetic_ut[2][3];int magnetic_error[2];uint32_t magnetic_sequence;uint8_t magnetic_valid;
  uint8_t magnetic_valid_axes;bool activity_initialized,activity_enabled;factory_activity_t activity;
- struct{factory_activity_state_t activity;int camera_module;bool camera_wrong_slot;}state;
+ factory_camera_facing_filter_t camera_facing_filter;
+ struct{factory_activity_state_t activity;uint8_t camera_facing;int camera_module;bool camera_wrong_slot;}state;
 } factory_hw_backend;
-enum {FACTORY_MODULE_READY=2};
+enum {FACTORY_MODULE_MISSING=0,FACTORY_MODULE_RECOGNIZING=1,FACTORY_MODULE_READY=2,FACTORY_MODULE_ERROR=3};
 static TickType_t ticks=100;
-static unsigned locked,reads[2],inits[2],deinits[2],suspends[2];
+static unsigned locked,reads[2],inits[2],deinits[2],suspends[2],facing_logs;
 static bool present[2],initialized[2];
 static int init_error[2],read_error[2],stop_error[2],deinit_error[2];
 static struct bmm150_dev sensors[2]={{0},{1}};
@@ -64,6 +66,9 @@ static int bmm150_set_op_mode(struct bmm150_settings *settings,struct bmm150_dev
 }
 static int skip_suspend(struct bmm150_settings *settings,struct bmm150_dev *sensor){
  (void)settings;(void)sensor;return BMM150_OK;
+}
+static void log_camera_facing(unsigned facing,bool z_valid,const int32_t ut[2][3],int32_t med){
+ (void)facing;(void)z_valid;(void)ut;(void)med;++facing_logs;
 }
 static int bsp_magnetometer_deinit(unsigned id){
  assert(!locked&&id<2);++deinits[id];
@@ -100,8 +105,19 @@ int main(void){
  assert(factory_hw_backend.magnetic_owned[0]&&!factory_hw_backend.magnetic_owned[1]);
  assert(factory_hw_backend.magnetic_valid==2&&factory_hw_backend.magnetic_error[0]==-3);
  unsigned attempts=inits[0];ticks=1600;factory_hw_magnetic_poll();assert(inits[0]==attempts);
+ ticks=2000;factory_hw_magnetic_poll();assert(inits[0]==attempts); /* Init keeps 1000 ms backoff. */
  assert(factory_hw_magnetic_stop());assert(!present[0]&&present[1]&&initialized[1]);
  assert(deinits[1]==old_deinits&&suspends[1]==old_suspends&&!locked);
+ /* Facing locks in 2 samples, retains across a 250 ms read retry, and clears on stop. */
+ init_error[0]=0;factory_hw_backend.state.camera_module=FACTORY_MODULE_READY;
+ values[0]=(struct bmm150_mag_data){-290,64,70};values[1]=(struct bmm150_mag_data){-860,BMM150_OVERFLOW_OUTPUT,570};
+ ticks=3000;factory_hw_magnetic_poll();assert(factory_hw_backend.state.camera_facing==FACTORY_CAMERA_FACING_UNKNOWN);
+ ticks=3128;factory_hw_magnetic_poll();assert(factory_hw_backend.state.camera_facing==FACTORY_CAMERA_FACING_FRONT&&facing_logs==1);
+ read_error[1]=-2;ticks=3256;factory_hw_magnetic_poll();
+ assert(factory_hw_backend.state.camera_facing==FACTORY_CAMERA_FACING_FRONT);
+ read_error[1]=0;unsigned r1=reads[1];ticks=3384;factory_hw_magnetic_poll();assert(reads[1]==r1);
+ ticks=3520;factory_hw_magnetic_poll();assert(reads[1]==r1+1&&factory_hw_backend.state.camera_facing==FACTORY_CAMERA_FACING_FRONT);
+ assert(factory_hw_magnetic_stop());assert(factory_hw_backend.state.camera_facing==FACTORY_CAMERA_FACING_UNKNOWN&&!locked);
  return 0;
 }
 '''
@@ -122,7 +138,8 @@ with tempfile.TemporaryDirectory(prefix='factory-magnetic-') as directory:
         binary = root / 'test'
         subprocess.run([compiler, *sdk, '-std=c11', '-O2', '-Wall', '-Wextra', '-Werror',
                         '-Wno-unused-function', '-Wno-unused-variable', '-fsanitize=address,undefined',
-                        '-I'+str(activity_component/'include'), str(activity_component/'factory_activity.c'),
+                        '-I'+str(activity_component/'include'), '-I'+str(Path(__file__).resolve().parents[2]),
+                        str(activity_component/'factory_activity.c'),
                         str(test), '-o', str(binary)], check=True)
         result = subprocess.run([str(binary)], capture_output=True)
         assert bool(result.returncode) == negative, result.stderr.decode()

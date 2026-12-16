@@ -123,6 +123,7 @@ typedef struct {
     int interact_error;
     factory_interact_state_t interact;
     factory_activity_state_t activity;
+    uint8_t camera_facing;
     factory_keys_state_t keys;
     factory_system_state_t system;
     factory_audio_state_t audio;

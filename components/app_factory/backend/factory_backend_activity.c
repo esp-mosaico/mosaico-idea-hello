@@ -3,17 +3,31 @@
 #include <stdio.h>
 #include <string.h>
 #include "bsp/esp_mosaico.h"
+#include "esp_log.h"
 #include "esp_timer.h"
 
 _Static_assert(BSP_MAGNETOMETER_NUM == 2, "Magnetic activity requires the pinned two-sensor BSP");
 _Static_assert(sizeof(((struct bmm150_mag_data *)0)->x) == sizeof(int16_t),
                "Magnetic activity requires compensated integer microtesla");
 
+static void log_camera_facing(unsigned facing, bool z_valid, const int32_t ut[2][3], int32_t median_z)
+{
+    static const char *const names[] = {"unknown", "front", "rear"};
+    const char *label = facing <= FACTORY_CAMERA_FACING_REAR ? names[facing] : "unknown";
+    if (z_valid) {
+        ESP_LOGI(TAG, "Camera facing: %s (med=%ld dz=%ld s0z=%ld s1z=%ld)",
+                 label, (long)median_z, (long)(ut[1][2] - ut[0][2]), (long)ut[0][2], (long)ut[1][2]);
+    } else {
+        ESP_LOGI(TAG, "Camera facing: %s (no valid Z sample)", label);
+    }
+}
+
 static void publish_activity(void)
 {
     if (!factory_hw_backend.activity_initialized) return;
     factory_hw_state_lock();
     factory_hw_backend.state.activity = *factory_activity_state(&factory_hw_backend.activity);
+    factory_hw_backend.state.camera_facing = factory_hw_backend.camera_facing_filter.facing;
     factory_hw_state_unlock();
 }
 
@@ -23,15 +37,16 @@ bool factory_hw_activity_enable(bool enabled)
         /* The camera's left Y axis clips at one endpoint. The measured Z
          * difference rejects body rotation while preserving fold contrast. */
         const factory_activity_config_t config = {
-            .magnetic_delta_ut = 80, .magnetic_noise_ut = 12,
+            .magnetic_delta_ut = 80, .magnetic_noise_ut = 20,
             .baseline_ms = 400, .confirm_ms = 400, .cooldown_ms = 400,
-            .max_sample_gap_ms = 600, .magnetic_axes = 4,
+            .max_sample_gap_ms = 1500, .magnetic_axes = 4,
         };
         if (!factory_activity_init(&factory_hw_backend.activity, &config)) return false;
         factory_hw_backend.activity_initialized = true;
     }
     if (enabled != factory_hw_backend.activity_enabled) {
         factory_activity_reset(&factory_hw_backend.activity);
+        factory_camera_facing_reset(&factory_hw_backend.camera_facing_filter);
         factory_hw_backend.activity_enabled = enabled;
         factory_hw_backend.activity_input_at = 0;
         publish_activity();
@@ -131,9 +146,11 @@ bool factory_hw_magnetic_stop(void)
         factory_hw_backend.magnetic_owned[i] = false;
         factory_hw_backend.magnetic_retry_at[i] = 0;
     }
+    factory_camera_facing_reset(&factory_hw_backend.camera_facing_filter);
     factory_hw_state_lock();
     factory_hw_backend.magnetic_valid = 0;
     factory_hw_backend.magnetic_valid_axes = 0;
+    factory_hw_backend.state.camera_facing = FACTORY_CAMERA_FACING_UNKNOWN;
     factory_hw_state_unlock();
     if (factory_hw_backend.activity_initialized) {
         factory_activity_magnetic(&factory_hw_backend.activity, 0, NULL, (uint32_t)(esp_timer_get_time() / 1000));
@@ -157,15 +174,17 @@ void factory_hw_magnetic_poll(void)
             errors[i] = ESP_ERR_TIMEOUT;
             continue;
         }
+        bool init_attempted = false;
         if (!bsp_magnetometer_get_handle((bsp_magnetometer_t)i)) {
             /* A failed init can retain an I2C handle for retryable cleanup. */
             factory_hw_backend.magnetic_owned[i] = true;
+            init_attempted = true;
             errors[i] = bsp_magnetometer_init((bsp_magnetometer_t)i);
         }
         struct bmm150_mag_data sample = {0};
         if (errors[i] == ESP_OK) errors[i] = bsp_magnetometer_read((bsp_magnetometer_t)i, &sample);
         if (errors[i] != ESP_OK) {
-            factory_hw_backend.magnetic_retry_at[i] = now + pdMS_TO_TICKS(1000);
+            factory_hw_backend.magnetic_retry_at[i] = now + pdMS_TO_TICKS(init_attempted ? 1000U : 250U);
             continue;
         }
         if (sample.x == BMM150_OVERFLOW_OUTPUT || sample.y == BMM150_OVERFLOW_OUTPUT || sample.z == BMM150_OVERFLOW_OUTPUT) {
@@ -179,17 +198,29 @@ void factory_hw_magnetic_poll(void)
         }
         if (errors[i] == ESP_OK) valid |= (uint8_t)(1U << i);
     }
+    const uint32_t now_ms = (uint32_t)(esp_timer_get_time() / 1000);
+    const bool camera = factory_hw_backend.state.camera_module == FACTORY_MODULE_READY &&
+                        !factory_hw_backend.state.camera_wrong_slot;
+    const bool camera_attached = !factory_hw_backend.state.camera_wrong_slot &&
+                                 factory_hw_backend.state.camera_module != FACTORY_MODULE_MISSING &&
+                                 factory_hw_backend.state.camera_module != FACTORY_MODULE_ERROR;
+    const uint8_t effective_axes = camera ? valid_axes : 0U;
     if (factory_hw_backend.activity_initialized && factory_hw_backend.activity_enabled) {
-        const bool camera = factory_hw_backend.state.camera_module == FACTORY_MODULE_READY &&
-                            !factory_hw_backend.state.camera_wrong_slot;
-        factory_activity_magnetic(&factory_hw_backend.activity, camera ? valid_axes : 0, samples,
-                                   (uint32_t)(esp_timer_get_time() / 1000));
+        factory_activity_magnetic(&factory_hw_backend.activity, effective_axes, samples, now_ms);
+    }
+    const unsigned previous_facing = factory_hw_backend.camera_facing_filter.facing;
+    const unsigned facing = factory_camera_facing_update(&factory_hw_backend.camera_facing_filter,
+                                                         camera_attached, effective_axes, samples, now_ms);
+    if (facing != previous_facing) {
+        const bool z_valid = (effective_axes & FACTORY_CAMERA_FACING_Z_MASK) == FACTORY_CAMERA_FACING_Z_MASK;
+        log_camera_facing(facing, z_valid, samples, factory_hw_backend.camera_facing_filter.median_z_ut);
     }
     factory_hw_state_lock();
     memcpy(factory_hw_backend.magnetic_ut, samples, sizeof(samples));
     memcpy(factory_hw_backend.magnetic_error, errors, sizeof(errors));
     factory_hw_backend.magnetic_valid = valid;
     factory_hw_backend.magnetic_valid_axes = valid_axes;
+    factory_hw_backend.state.camera_facing = (uint8_t)facing;
     ++factory_hw_backend.magnetic_sequence;
     factory_hw_state_unlock();
     publish_activity();

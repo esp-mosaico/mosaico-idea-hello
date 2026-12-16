@@ -625,7 +625,7 @@ static void localize(struct app_factory *app)
 
 static unsigned camera_facing(const factory_snapshot_t *snapshot)
 {
-    return factory_camera_facing(&snapshot->activity);
+    return snapshot->camera_facing;
 }
 
 static uint64_t camera_view_key(const struct app_factory *app)

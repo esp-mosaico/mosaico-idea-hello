@@ -22,6 +22,7 @@ production='\n'.join(extract_function(source,name) for name in (
  'factory_hw_activity_enable','factory_hw_activity_watch_poll'))
 SHIM=r'''
 #include "factory_activity.h"
+#include "factory_camera_facing.h"
 #include <assert.h>
 #include <stdbool.h>
 #include <stdint.h>
@@ -35,9 +36,9 @@ enum {ESP_OK=0,FACTORY_PAGE_HOME=0,FACTORY_PAGE_INTERACT=1,FACTORY_MODULE_READY=
 typedef struct {unsigned ready,pressed;} factory_interact_input_state_t;
 typedef struct {unsigned token;} mosaico_module_lease_t;
 typedef struct {unsigned expected_type,timeout_ms,flags;int slot;} mosaico_module_mgr_claim_config_t;
-static struct {factory_activity_t activity;bool activity_initialized,activity_enabled;
+static struct {factory_activity_t activity;factory_camera_facing_filter_t camera_facing_filter;bool activity_initialized,activity_enabled;
  TickType_t activity_input_at,activity_input_retry_at;int active_page,activity_input_error;
- struct{factory_activity_state_t activity;}state;
+ struct{factory_activity_state_t activity;uint8_t camera_facing;}state;
  mosaico_module_lease_t activity_input_lease;bool activity_input_claimed,activity_input_running;
 } factory_hw_backend;
 static TickType_t ticks=100;static bool locked,leased,native_running;
@@ -98,7 +99,7 @@ with tempfile.TemporaryDirectory(prefix='factory-activity-watch-') as directory:
  for body,negative in cases((production,False),controls=((production.replace(guard,'(void)err;'),True),)):
   (work/'test.c').write_text(SHIM+body+TEST)
   subprocess.run([os.environ.get('CC','cc'),'-std=c11','-O2','-Wall','-Wextra','-Werror',
-   '-I'+str(root/'components/mosaico_activity/include'),str(root/'components/mosaico_activity/factory_activity.c'),
+   '-I'+str(root/'components/mosaico_activity/include'),'-I'+str(root/'components/app_factory'),str(root/'components/mosaico_activity/factory_activity.c'),
    str(work/'test.c'),'-o',str(work/'test')],check=True)
   result=subprocess.run([str(work/'test')],capture_output=True)
   assert bool(result.returncode)==negative,result.stderr.decode()

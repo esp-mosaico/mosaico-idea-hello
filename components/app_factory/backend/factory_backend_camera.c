@@ -164,7 +164,7 @@ static esp_err_t camera_convert(const mosaico_camera_frame_t *frame, uint16_t *o
     ESP_RETURN_ON_ERROR(esp_cache_msync((void *)frame->data, frame->size,
                                         ESP_CACHE_MSYNC_FLAG_DIR_M2C | ESP_CACHE_MSYNC_FLAG_INVALIDATE), TAG, "Camera cache sync");
     factory_hw_state_lock();
-    const bool flip = factory_camera_preview_flip(&factory_hw_backend.state.activity,
+    const bool flip = factory_camera_preview_flip_for(factory_hw_backend.state.camera_facing,
         factory_hw_backend.camera_flip, &factory_hw_backend.camera_front);
     factory_hw_state_unlock();
     if (flip != factory_hw_backend.camera_preview_mirrored) {

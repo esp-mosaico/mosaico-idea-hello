@@ -34,6 +34,7 @@ typedef struct {
  int camera_error,camera_module,camera_mode,camera_color;
  factory_vision_result_t camera_detection;
  factory_activity_state_t activity;
+ uint8_t camera_facing;
  factory_system_state_t system;
  struct {bool saved;} idea;
  uint32_t hardware_polls,camera_detection_us;int16_t accel_mg[3];
@@ -61,10 +62,13 @@ static void equal(const struct app_factory *a,const struct app_factory *b){
 }
 int main(void){
  struct app_factory a={0},b={0};
- a.snapshot.activity.magnetic_difference_ut[2]=370;assert(!camera_facing(&a.snapshot));
- a.snapshot.activity.magnetic_ready=true;assert(camera_facing(&a.snapshot)==1);
- a.snapshot.activity.magnetic_difference_ut[2]=230;assert(camera_facing(&a.snapshot)==2);
- a.snapshot.activity.magnetic_difference_ut[2]=300;assert(!camera_facing(&a.snapshot));
+ a.snapshot.camera_facing=0;assert(!camera_facing(&a.snapshot));
+ update(&a,false);assert(!strcmp(a.labels[GSP_FACTORY_BIND_CAMERA_FACING],"0:识别中"));
+ a.snapshot.camera_facing=1;assert(camera_facing(&a.snapshot)==1);
+ update(&a,false);assert(!strcmp(a.labels[GSP_FACTORY_BIND_CAMERA_FACING],"0:前置"));
+ a.snapshot.camera_facing=2;assert(camera_facing(&a.snapshot)==2);
+ update(&a,false);assert(!strcmp(a.labels[GSP_FACTORY_BIND_CAMERA_FACING],"0:后置"));
+ memset(&a,0,sizeof(a));assert(!camera_facing(&a.snapshot));
  a.snapshot.camera_mode=FACTORY_VISION_COLOR;a.snapshot.camera_detection.count=2;
  for(unsigned i=0;i<1000;i++){
   unsigned before=b.writes;
@@ -88,7 +92,7 @@ int main(void){
     case 12:a.snapshot.system.usb_connected^=1;break;
     case 13:a.snapshot.idea.saved^=1;break;
     case 14:a.snapshot.activity.magnetic_ready^=1;break;
-    case 15:a.snapshot.activity.magnetic_difference_ut[2]=(i%3)*200;break;
+    case 15:a.snapshot.camera_facing=(uint8_t)(i%3);break;
    }
    a.route=i/19%3;
   }
