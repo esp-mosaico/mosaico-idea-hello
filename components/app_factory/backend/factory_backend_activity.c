@@ -10,15 +10,16 @@ _Static_assert(BSP_MAGNETOMETER_NUM == 2, "Magnetic activity requires the pinned
 _Static_assert(sizeof(((struct bmm150_mag_data *)0)->x) == sizeof(int16_t),
                "Magnetic activity requires compensated integer microtesla");
 
-static void log_camera_facing(unsigned facing, bool z_valid, const int32_t ut[2][3], int32_t median_z)
+static void log_camera_facing(unsigned facing, bool s1_valid, bool s0_valid,
+                              const int32_t ut[2][3], int32_t median_z)
 {
     static const char *const names[] = {"unknown", "front", "rear"};
     const char *label = facing <= FACTORY_CAMERA_FACING_REAR ? names[facing] : "unknown";
-    if (z_valid) {
-        ESP_LOGI(TAG, "Camera facing: %s (med=%ld dz=%ld s0z=%ld s1z=%ld)",
-                 label, (long)median_z, (long)(ut[1][2] - ut[0][2]), (long)ut[0][2], (long)ut[1][2]);
+    if (s1_valid) {
+        ESP_LOGI(TAG, "Camera facing: %s (med=%ld s0z=%ld s1z=%ld s0ok=%u)",
+                 label, (long)median_z, (long)ut[0][2], (long)ut[1][2], (unsigned)s0_valid);
     } else {
-        ESP_LOGI(TAG, "Camera facing: %s (no valid Z sample)", label);
+        ESP_LOGI(TAG, "Camera facing: %s (no valid left Z sample)", label);
     }
 }
 
@@ -212,8 +213,10 @@ void factory_hw_magnetic_poll(void)
     const unsigned facing = factory_camera_facing_update(&factory_hw_backend.camera_facing_filter,
                                                          camera_attached, effective_axes, samples, now_ms);
     if (facing != previous_facing) {
-        const bool z_valid = (effective_axes & FACTORY_CAMERA_FACING_Z_MASK) == FACTORY_CAMERA_FACING_Z_MASK;
-        log_camera_facing(facing, z_valid, samples, factory_hw_backend.camera_facing_filter.median_z_ut);
+        const bool s1_valid = (effective_axes & FACTORY_CAMERA_FACING_S1_Z_BIT) != 0U;
+        const bool s0_valid = (effective_axes & FACTORY_CAMERA_FACING_S0_Z_BIT) != 0U;
+        log_camera_facing(facing, s1_valid, s0_valid, samples,
+                          factory_hw_backend.camera_facing_filter.median_z_ut);
     }
     factory_hw_state_lock();
     memcpy(factory_hw_backend.magnetic_ut, samples, sizeof(samples));

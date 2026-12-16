@@ -67,8 +67,8 @@ static int bmm150_set_op_mode(struct bmm150_settings *settings,struct bmm150_dev
 static int skip_suspend(struct bmm150_settings *settings,struct bmm150_dev *sensor){
  (void)settings;(void)sensor;return BMM150_OK;
 }
-static void log_camera_facing(unsigned facing,bool z_valid,const int32_t ut[2][3],int32_t med){
- (void)facing;(void)z_valid;(void)ut;(void)med;++facing_logs;
+static void log_camera_facing(unsigned facing,bool s1_valid,bool s0_valid,const int32_t ut[2][3],int32_t med){
+ (void)facing;(void)s1_valid;(void)s0_valid;(void)ut;(void)med;++facing_logs;
 }
 static int bsp_magnetometer_deinit(unsigned id){
  assert(!locked&&id<2);++deinits[id];
@@ -118,6 +118,11 @@ int main(void){
  read_error[1]=0;unsigned r1=reads[1];ticks=3384;factory_hw_magnetic_poll();assert(reads[1]==r1);
  ticks=3520;factory_hw_magnetic_poll();assert(reads[1]==r1+1&&factory_hw_backend.state.camera_facing==FACTORY_CAMERA_FACING_FRONT);
  assert(factory_hw_magnetic_stop());assert(factory_hw_backend.state.camera_facing==FACTORY_CAMERA_FACING_UNKNOWN&&!locked);
+ /* Missing right sensor falls back to left Z alone and still locks. */
+ read_error[0]=-2;values[1]=(struct bmm150_mag_data){-860,-32768,586};
+ ticks=5000;factory_hw_magnetic_poll();assert(factory_hw_backend.state.camera_facing==FACTORY_CAMERA_FACING_UNKNOWN);
+ ticks=5128;factory_hw_magnetic_poll();assert(factory_hw_backend.state.camera_facing==FACTORY_CAMERA_FACING_FRONT);
+ read_error[0]=0;assert(factory_hw_magnetic_stop());assert(factory_hw_backend.state.camera_facing==FACTORY_CAMERA_FACING_UNKNOWN&&!locked);
  return 0;
 }
 '''

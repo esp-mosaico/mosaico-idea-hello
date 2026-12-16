@@ -31,8 +31,8 @@
       "sha256": "34ded8afde50beac21d4c910155f864c658d16d868e2719241f0c4e598c6fe49"
     },
     "CHANGELOG.md": {
-      "bytes": 5446,
-      "sha256": "fd685e82d43e416bc5de7437b32bc8b983b47303806e4cee391febfc46246d80"
+      "bytes": 5686,
+      "sha256": "9bcaf38c725f8a23eaaa73a686f07b6e7a4c76f3a9517f0b1e39f89a9762377f"
     },
     "CMakeLists.txt": {
       "bytes": 4490,
@@ -155,16 +155,16 @@
       "sha256": "5bff05c2e7745bc7df8278ddc129c9120a1d7feac2fe37dbb7d31e7937a1750c"
     },
     "components/app_factory/README.md": {
-      "bytes": 22910,
-      "sha256": "c91c4a3b1899034775d95e4c18fc4a703005dbfe823584dc10e78921f066c80d"
+      "bytes": 23033,
+      "sha256": "6b676a1fd1caeca80bfb7bca90c032587cdef4f4580798304a9bd9b9fe9ca4ea"
     },
     "components/app_factory/app_factory.c": {
       "bytes": 115237,
       "sha256": "d60b53140ca1b0bbe34c2a276e3525836a28926d466a508d2e3a6d8fe537ae68"
     },
     "components/app_factory/backend/factory_backend_activity.c": {
-      "bytes": 11718,
-      "sha256": "a154cbe7fc47a3b8a5d7d560059491c9062d1ea557cc84e2b834827f81efb95f"
+      "bytes": 11863,
+      "sha256": "b71279eaf9d3a452355ccb1c3e589859b603c50edbf60551d9a7f9c6893240da"
     },
     "components/app_factory/backend/factory_backend_camera.c": {
       "bytes": 28382,
@@ -203,8 +203,8 @@
       "sha256": "2b05920a95bbbd8d44bd15f82790b66c97787b073a9c7725aa176e7969fb64f3"
     },
     "components/app_factory/factory_camera_facing.h": {
-      "bytes": 5486,
-      "sha256": "da6e26b8d28477c0f9bb84f8f5b72739dac6114010d30652a2f50975c173c049"
+      "bytes": 7454,
+      "sha256": "12f1990271535c8dba3b73ebb906d09530950a8215c13362627e7e68dccf7af3"
     },
     "components/app_factory/factory_camera_power.inc": {
       "bytes": 1855,
@@ -339,8 +339,8 @@
       "sha256": "988cb6782db3acf9e6a46203149ab9ce7d7bdeec31ae4ffb67fab025caffd583"
     },
     "components/app_factory/host/tests/test_camera_orientation.py": {
-      "bytes": 10058,
-      "sha256": "3cf5c4dd5e3e161d9b935af4b44e0e069f6ebeecf6701f59d95ce74d07b15ccb"
+      "bytes": 11644,
+      "sha256": "d319c245a12f3c53edf5fb24c1891d0125594135d259154663aa2d88b07ccd59"
     },
     "components/app_factory/host/tests/test_camera_ownership.py": {
       "bytes": 5644,
@@ -443,8 +443,8 @@
       "sha256": "7b64084229e1401e4341013af25811d883627fe0a860350317866ed648ecdd7f"
     },
     "components/app_factory/host/tests/test_magnetic_lifecycle.py": {
-      "bytes": 8665,
-      "sha256": "ffac468e41128527fbe2d40132b361777c3af5570c4f7c19cb3089a2eca29817"
+      "bytes": 9213,
+      "sha256": "5579d57b13e21f149ba83f9f0be2d3aac44e91fc4200956501413d907fe427d7"
     },
     "components/app_factory/host/tests/test_module_descriptor.py": {
       "bytes": 9052,
@@ -1119,12 +1119,12 @@
       "sha256": "4dd8286fd6301c18506a1ac41a923ae46abbe088a45d53c69a4886fe61603864"
     },
     "docs/releases/0.1.6.md": {
-      "bytes": 1897,
-      "sha256": "edbd9a382984efb042295ae818321d948e66c03a7216b23ba49b91e747152ae0"
+      "bytes": 2068,
+      "sha256": "b45dc2bef3a6812657ecc1c76f773dfd434b81f9d7f673c58322671da70a79d2"
     },
     "docs/verification.md": {
-      "bytes": 15023,
-      "sha256": "b192e2bd5168db3c9a210313ec95a7761a3f65a15172ec5153799242afeb18bf"
+      "bytes": 17903,
+      "sha256": "f4d18be1292382ebf21f5317a10b0e1f06254e07987fa9a6f8e3f18b4e35815b"
     },
     "main/CMakeLists.txt": {
       "bytes": 1488,

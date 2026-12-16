@@ -8,6 +8,24 @@ Hello Mosaico builds with the pinned ESP32-S31 toolchain and Vibe Mode source. T
 
 ## Device smoke test
 
+### 2026-12-16 (0.1.6, camera-facing compensation update)
+
+On 2026-12-16, one ESP-Mosaico (camera module attached on the left slot, USB-powered) updated from the prior 0.1.6 candidate via `iris system-update` (20.9 s device operation, 2,250,960 bytes written across `0x8000`, `0x210000`, and `0xf00000`) with the standard Vibe Hello World partition table and passed target health validation (`first_ui=1207 ms`, `services=1418 ms`, `crash_count=0`, `invalid_frames=0`). Host `tools/check.py ci --controls` (36 checks), directed controls (`camera_orientation`, `magnetic_lifecycle`, `activity_watch`, `camera_view`, `diagnostics`, `activity`), and `tools/check_firmware_size.py --build-dir build` (`application=1399.0/1536 KiB`, `ui=795.2/832 KiB`) passed; `components/app_factory/host/factory_backend_host.c` compiled cleanly on host with `-std=c11 -Wall -Wextra -Werror -O2`.
+
+- `device-status` reported `app_version=0.1.6` and matched the exact built ELF SHA-256 (`free_internal=120,975 B`, `min_free_internal=82,684 B`, `free_spiram=13,206,644 B`, `task_stack_free_min_bytes=1,652 B`).
+- Boot logs recorded `Camera facing: front (med=615 s0z=83 s1z=583 s0ok=1)` 80 ms after `BMM150[1]` initialized (`3255 ms` → `3335 ms`), with zero `E (` lines across the new boot.
+- Under left-sensor Y-axis saturation (`0x4641/6` reporting `valid=1`, `axes=47`, `error=[0, 264]`, `ut=[[-233, 162, 81], [-885, -32768, 587]]` on Home and `s0z=61..64`, `s1z=573..576` while streaming), RPC `0x4641/1` steadily reported `activity.facing=1` across Home and across a `Home → Camera` transition (170 ms claim-to-stream, `camera_frames` `0 → 128`, up to `15.1` rendered fps, zero `unknown` drop logged).
+- Two transient macOS `HELLO` handshake timeouts occurred while pre-claiming the second USB CDC interface prior to the update; `iris system-update` then completed cleanly.
+- Not re-run on this build: physical rear↔front flips after flashing (the elevated right-sensor stray-field readings captured on the prior candidate are regression-tested in `test_camera_orientation.py`), blank-NAND formatting, offline IDEA save, USB NAND file operations, interaction module, and English Settings-page / battery light-sleep checks.
+
+| Verified artifact | SHA-256 |
+| --- | --- |
+| Application ELF (`hello_mosaico.elf`) | `b2d4ce9f8f38e1df33c4cad448b9d49c50b0e44328fa28bc34e97ccd62c18c52` |
+| Application binary (`hello_mosaico.bin`, 1,432,576 B) | `6c6e6f5a241ff51f17d1217c0cb775c3b9daf9cda4e1888f190d7ed8217e5c9c` |
+| Installed partition-table sector (4,096 B) | `3c26b245870110b955f490e07fe047309b44b098c5adce18a449b1010bb2fd12` |
+| UI resource image (`ui_apps.bin`, 814,288 B) | `135df396b22577825fd8bfda8a2769402fbfac27ec0f9faa694fafccee82a376` |
+| System Update bundle (`hello_mosaico-system-update.irisfw`, 1,220,517 B) | `68e0df33091fdae9515476aacbb8d65bcb2242736a80f187fb1addae1b9a08de` |
+
 ### 2026-12-16 (0.1.6, camera-facing update)
 
 On 2026-12-16, one ESP-Mosaico (camera module attached on the left slot, USB-powered) updated from the earlier 0.1.6 candidate via `iris system-update` (21.1 s device operation, 2,250,960 bytes written across `0x8000`, `0x210000`, and `0xf00000`) with the standard Vibe Hello World partition table and passed target health validation (`ui_ms=1207`, `crash_count=0`). `tools/check.py ci` (36 checks), `activity_watch`, and `tools/check_firmware_size.py` (`application=1399.0/1536 KiB`, `ui=795.2/832 KiB`) passed; `components/app_factory/host/factory_backend_host.c` compiled cleanly on host with `-std=c11 -Wall -Wextra -Werror -O2`.
