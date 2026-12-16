@@ -1119,8 +1119,8 @@
       "sha256": "4dd8286fd6301c18506a1ac41a923ae46abbe088a45d53c69a4886fe61603864"
     },
     "docs/verification.md": {
-      "bytes": 5971,
-      "sha256": "e4d4d0b4dbd1dcf754eba3db522c66ae11c8a7e9af9675b139117e171d7a774c"
+      "bytes": 9243,
+      "sha256": "96fcab8132ad161385e70a8f56dd2e4ec402812d1d5e0eeedaae3b1026aa12b9"
     },
     "main/CMakeLists.txt": {
       "bytes": 1488,

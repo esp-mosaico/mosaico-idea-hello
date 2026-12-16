@@ -2,11 +2,32 @@
 
 ## Release status
 
-Hello Mosaico 0.1.4 is a release candidate for boards running compatible Vibe Mode. Results apply to the exact tested application, partition table and UI resource image.
+Hello Mosaico 0.1.5 is under development for boards running compatible Vibe Mode. Results apply to the exact tested application, partition table and UI resource image.
 
-Hello Mosaico builds with the pinned ESP32-S31 toolchain and Vibe Mode source. The IDEA bundle, size budgets, and standalone source archive passed offline checks. Public CI runs 34 host check groups with negative controls on Ubuntu 24.04, including an exact match against the partition table pinned by ESP-Mosaico Vibe.
+Hello Mosaico builds with the pinned ESP32-S31 toolchain and Vibe Mode source. The IDEA bundle, size budgets, and standalone source archive passed offline checks. Public CI runs 36 host check groups with negative controls on Ubuntu 24.04, including an exact match against the partition table pinned by ESP-Mosaico Vibe.
 
 ## Device smoke test
+
+### 2026-12-16 (0.1.5)
+
+On 2026-12-16, one ESP-Mosaico running Vibe Mode 0.4.1 (no optional modules attached, USB-powered) updated to Hello Mosaico 0.1.5 (commit `669374f`) via `iris system-update` with the standard Vibe Hello World partition table and booted into the Chinese Home screen (`first_ui=1220 ms`, `services=1431 ms`, zero `E (` log lines, `crash_count=0`). `build.ninja` confirmed `merge-bin` depends on `gsp-ui-apps-image`, and `sdkconfig` confirmed `CONFIG_ESP_IRIS_MAX_RPC_HANDLERS=14`.
+
+- `system-inventory` matched the installed partition-table sector SHA-256 with `last_result=0`, and `device-status` reported the exact built ELF SHA-256 (`free_internal` 102–125 KB, `free_spiram` ~13.2 MB, `task_stack_free_min_bytes=1064`; `ctl memory` returned `501 not_supported`).
+- A software restart produced a new Boot ID, reconnected cleanly with `crash_count=0`, and automatically remounted the existing NAND volume (`mode=4` QIO 80 MHz, 120,002,560 bytes, `write=1`, `result=0x0`). A 480×480 screenshot over the Iris data link confirmed the Home screen rendered with version `0.1.5` and no blanking, tearing, or missing glyphs.
+- With both USB CDC interfaces claimed (control and Iris 0.2 data link), `GET /v2/.../files/volumes` exposed `nand` (`capabilities=511`). Listing root and `ideas/` returned HTTP 200. A 4,096-byte temporary file passed upload (`PUT`), `stat`, download (`GET`) byte-for-byte SHA-256 verification, and `DELETE` (all HTTP 200), leaving all 9 pre-existing root entries unchanged.
+- RPC `0x4642/1` returned `{"phase":0,"generation":0,"error":0,"mounted":1}` on an empty payload, rejected `0x02` with `0x102` (`ESP_ERR_INVALID_ARG`), and returned `{"phase":3,"generation":1,"error":0,"mounted":1}` idempotently on `0x01` while the valid volume was already mounted.
+- After accessing `nand` over USB, injecting a pointer tap to open the Camera page drained and restarted Iris without rebooting (same Boot ID, new Iris session, incremented `usb_generation`, `crash_count=0`), set `0x4642/1` to `mounted=0`, and caused file listing to return HTTP 409 `file_busy`. Tapping Back returned to Home without another USB reconnect, restored `mounted=1`, and resumed HTTP 200 file listing.
+- Not yet covered in this run: blank-NAND first-time formatting (the test board carried a valid non-empty volume), Settings-page mount retention, offline IDEA save, attached camera or interaction modules, and battery-only automatic light sleep. On the first claim of the second USB CDC interface immediately after booting into Hello Mosaico, one `HELLO` handshake timed out; re-claiming succeeded cleanly.
+
+| Verified artifact | SHA-256 |
+| --- | --- |
+| Application ELF (`hello_mosaico.elf`) | `2bef2be283be006b3e7fe4a38d013cc3acbb971470c029674e7ff4d3aaf2b63f` |
+| Application binary (`hello_mosaico.bin`, 1,431,136 B) | `a04d1fcbef1192e2b3947e691d273f973426958e6b840ef0020a5659a2520b8f` |
+| Installed partition-table sector (4,096 B) | `3c26b245870110b955f490e07fe047309b44b098c5adce18a449b1010bb2fd12` |
+| UI resource image (`ui_apps.bin`, 814,288 B) | `214c7e316766e88044d363d4f2db0f7a72492a5e6f759000ba81c38f8ea71a06` |
+| System Update bundle (1,219,453 B) | `532eb396dfa65b0e2c4efeeba88e1dfdc33b5f758a08f35169da1cde103ec7b9` |
+
+### 2026-12-09 (0.1.4)
 
 On 2026-12-09, one ESP-Mosaico updated from Stick Wall 0.22.0 to Hello Mosaico 0.1.4 via Vibe Mode and displayed the Home screen. The Hello Mosaico update used the partition table already on the device, which matched the pinned ESP-Mosaico Vibe Hello World template.
 
