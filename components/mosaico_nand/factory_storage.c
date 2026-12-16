@@ -242,7 +242,8 @@ esp_err_t factory_storage_mount_for_idea_save(void)
 
 /* Probe physical data and the driver's OOB page-used marker. Dhara returns
  * all-FF for unmapped sectors, including after losing a damaged map. */
-static esp_err_t verify_erased_nand(esp_blockdev_handle_t raw)
+static esp_err_t verify_erased_nand(esp_blockdev_handle_t raw,
+                                    factory_storage_cancel_fn_t cancel, void *ctx)
 {
     const size_t page = raw->geometry.read_size;
     const size_t block = raw->geometry.erase_size;
@@ -256,6 +257,10 @@ static esp_err_t verify_erased_nand(esp_blockdev_handle_t raw)
     esp_err_t err = ESP_OK;
     bool checked = false;
     for (uint64_t base = 0; base < size && err == ESP_OK; base += block) {
+        if (cancel && cancel(ctx)) {
+            err = ESP_ERR_NOT_FINISHED;
+            break;
+        }
         esp_blockdev_cmd_arg_is_bad_block_t bad = {.num = (uint32_t)(base / block)};
         err = raw->ops->ioctl(raw, ESP_BLOCKDEV_CMD_IS_BAD_BLOCK, &bad);
         if (err == ESP_OK && !bad.status) {
@@ -280,17 +285,20 @@ static esp_err_t verify_erased_nand(esp_blockdev_handle_t raw)
     return err == ESP_OK && !checked ? ESP_ERR_NOT_FOUND : err;
 }
 
-esp_err_t factory_storage_initialize_blank(void)
+esp_err_t factory_storage_initialize_blank(factory_storage_cancel_fn_t cancel, void *ctx)
 {
+    if (cancel && cancel(ctx)) return ESP_ERR_NOT_FINISHED;
     if (factory_storage_mount_for_idea_save() == ESP_OK) return ESP_OK;
+    if (cancel && cancel(ctx)) return ESP_ERR_NOT_FINISHED;
 
     spi_nand_flash_config_t nand;
     esp_err_t err = open_nand_bus(&nand);
     if (err == ESP_OK) err = nand_flash_get_blockdev(&nand, &storage.blockdev);
-    if (err == ESP_OK) err = verify_erased_nand(storage.blockdev);
+    if (err == ESP_OK) err = verify_erased_nand(storage.blockdev, cancel, ctx);
     const esp_err_t closed = factory_storage_close();
     if (err != ESP_OK) return err;
     if (closed != ESP_OK) return closed;
+    if (cancel && cancel(ctx)) return ESP_ERR_NOT_FINISHED;
     return mount_volume(true, true);
 }
 

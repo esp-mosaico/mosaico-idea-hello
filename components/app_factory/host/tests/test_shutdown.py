@@ -30,15 +30,22 @@ static int bsp_imu_deinit(void){assert(audio_closed);if(++imu_calls<=2)return -1
 static bool factory_hw_interact_close(void){assert(audio_closed&&!imu_live&&imu_calls==3);return ++input_calls>1;}
 static bool factory_hw_camera_close(bool canvas){assert(canvas&&input_calls==2);return ++camera_calls>1;}
 static int factory_storage_close(void){assert(camera_calls==2);return ++nand_calls<=2?-1:0;}
-static bool factory_hw_stop_module_manager(void){assert(nand_calls==3);return ++module_calls>1;}
+static bool factory_hw_stop_module_manager(void){assert(nand_calls==0||nand_calls==3);return ++module_calls%2==0;}
 '''
 WORKER_TEST = r'''
 int main(void){
  factory_hw_backend.power_ready=true;
  factory_hw_backend.idea_sleep_lock=(void *)1;factory_hw_backend.audio=(void *)2;
- worker_release_resources();
+ worker_release_resources(false);
  assert(!factory_hw_backend.power_ready&&!factory_hw_backend.idea_sleep_lock&&!factory_hw_backend.audio);
  assert(pm_calls==2&&input_calls==2&&camera_calls==2&&nand_calls==3&&module_calls==2&&magnetic_calls==3&&activity_calls==3&&delays==12);
+ /* Retaining storage skips factory_storage_close() when live Iris file handles exist. */
+ factory_hw_backend.power_ready=true;
+ factory_hw_backend.idea_sleep_lock=(void *)1;factory_hw_backend.audio=(void *)2;
+ pm_calls=input_calls=camera_calls=nand_calls=module_calls=imu_calls=magnetic_calls=activity_calls=delays=0;
+ power_stopped=audio_closed=false;imu_live=true;
+ worker_release_resources(true);
+ assert(nand_calls==0&&module_calls==2&&delays==10);
  puts("PASS worker shutdown retains ownership through PM/IMU/input/camera/NAND/module release failures");
 }
 '''
@@ -83,7 +90,8 @@ int main(void){
 
 backend = read_backend()
 worker = extract_function(backend, 'worker')
-assert worker.index('worker_release_resources();') < worker.rindex('xSemaphoreGive(factory_hw_backend.done)')
+assert worker.index('const bool retain_storage = factory_hw_usb_nand_shutdown();') < worker.index('worker_release_resources(retain_storage);')
+assert worker.index('worker_release_resources(retain_storage);') < worker.rindex('xSemaphoreGive(factory_hw_backend.done)')
 power = source_file('factory_power.c').read_text()
 programs = (
     ('worker', WORKER_SHIM, extract_function(backend, 'worker_release_resources'), WORKER_TEST,

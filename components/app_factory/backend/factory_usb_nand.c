@@ -150,6 +150,23 @@ static bool close_volume(bool restart)
     return true;
 }
 
+static bool init_cancelled(void *ctx)
+{
+    const uint32_t expected = *(const uint32_t *)ctx;
+    if (!atomic_load(&registered) || !factory_hw_usb_nand_allowed_now()) return true;
+    esp_iris_status_t iris = {0};
+    return esp_iris_get_status(&iris) != ESP_OK || !iris.session_ready ||
+           iris.transport != ESP_IRIS_TRANSPORT_KIND_USB || iris.session_id != expected;
+}
+
+bool factory_usb_nand_busy(void)
+{
+    taskENTER_CRITICAL(&init_lock);
+    const bool busy = init.phase == INIT_QUEUED || init.phase == INIT_RUNNING;
+    taskEXIT_CRITICAL(&init_lock);
+    return busy;
+}
+
 bool factory_hw_usb_nand_poll(bool allowed)
 {
     if (!atomic_load(&registered)) return true;
@@ -195,7 +212,9 @@ bool factory_hw_usb_nand_poll(bool allowed)
 
     worker.attempted = true;
     worker.owns_storage = true;
-    const esp_err_t err = initialize ? factory_storage_initialize_blank() : factory_storage_mount_for_idea_save();
+    uint32_t init_session = session;
+    const esp_err_t err = initialize ? factory_storage_initialize_blank(init_cancelled, &init_session)
+                                     : factory_storage_mount_for_idea_save();
     worker.published = err == ESP_OK;
     atomic_store(&access_status, err == ESP_ERR_INVALID_STATE ? ESP_FAIL : err);
     if (initialize) {
@@ -212,11 +231,29 @@ bool factory_hw_usb_nand_poll(bool allowed)
     return true;
 }
 
-void factory_hw_usb_nand_shutdown(void)
+bool factory_hw_usb_nand_shutdown(void)
 {
-    if (!atomic_exchange(&registered, false)) return;
+    if (!atomic_exchange(&registered, false)) return false;
     atomic_store(&available_session, 0);
+    taskENTER_CRITICAL(&init_lock);
+    atomic_store(&access_status, ESP_ERR_INVALID_STATE);
+    const bool drain = files_admitted;
+    if (init.phase == INIT_QUEUED) {
+        init.phase = INIT_FAILED;
+        init.error = ESP_ERR_INVALID_STATE;
+    }
+    taskEXIT_CRITICAL(&init_lock);
+    if (drain) {
+        /* Shutdown may run on the Iris protocol worker (blocked waiting for this
+         * task in factory_backend_stop) or from the USB auto-download timer
+         * (where esp_iris_stop clears the download-boot request). Skip stopping
+         * Iris and keep the volume alive for any active iris_files handle until
+         * the imminent digital reset. */
+        worker.published = false;
+        return true;
+    }
     while (!close_volume(false)) {
         vTaskDelay(pdMS_TO_TICKS(50));
     }
+    return false;
 }

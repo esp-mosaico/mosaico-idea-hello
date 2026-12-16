@@ -98,6 +98,17 @@ int main(void) {
     assert(!factory_preferences_set(&p, FACTORY_SETTING_BRIGHTNESS, 0));
     assert(!factory_preferences_set(&p, FACTORY_SETTING_ECO, 2));
     p.brightness = 255; assert(!factory_preferences_valid(&p));
+    p.brightness = 80;
+    const uint8_t sleep_ok[] = {0, 15, 20, 30};
+    for (unsigned i = 0; i < 4; ++i) {
+        p.auto_sleep_seconds = sleep_ok[i];
+        assert(factory_preferences_valid(&p));
+    }
+    const uint8_t sleep_bad[] = {1, 10, 45, 255};
+    for (unsigned i = 0; i < 4; ++i) {
+        p.auto_sleep_seconds = sleep_bad[i];
+        assert(!factory_preferences_valid(&p));
+    }
     assert(factory_power_classify(true, false, 0, 0, 0) == FACTORY_POWER_USB);
     assert(factory_power_classify(false, true, 9, 3900, -50) == FACTORY_POWER_BATTERY);
     assert(factory_power_classify(false, true, 8, 4200, 12) == FACTORY_POWER_USB);

@@ -19,7 +19,7 @@ USB_SHIM = r'''
 #include <stdio.h>
 #include <string.h>
 enum {ESP_OK, ESP_FAIL, ESP_ERR_INVALID_STATE, ESP_ERR_INVALID_SIZE, ESP_ERR_INVALID_ARG,
-      ESP_IRIS_TRANSPORT_KIND_USB};
+      ESP_ERR_NOT_FINISHED, ESP_IRIS_TRANSPORT_KIND_USB};
 #define NAND_ROOT "/nand"
 #define ESP_IRIS_FILE_VOLUME_READ 1U
 #define ESP_IRIS_FILE_VOLUME_LIST 2U
@@ -40,7 +40,8 @@ typedef int (*rpc_t)(const esp_iris_rpc_request_t *, uint8_t *, size_t, size_t *
 typedef struct {const char *id, *base_path; uint32_t capabilities;} esp_iris_file_volume_config_t;
 static rpc_t rpc;
 static int (*volume_check)(void *);
-static bool connected = true, iris_running = true, mounted, queue_during_mount, file_handle;
+typedef bool (*factory_storage_cancel_fn_t)(void *);
+static bool connected = true, iris_running = true, mounted, queue_during_mount, file_handle, allowed_now = true;
 static unsigned mounts, inits, stops, starts, closes;
 static int mount_error, init_error, close_error, stop_error, start_error;
 static uint32_t session = 1;
@@ -102,9 +103,13 @@ static int factory_storage_mount_for_idea_save(void)
     mounted = !mount_error;
     return mount_error;
 }
-static int factory_storage_initialize_blank(void)
+bool factory_usb_nand_busy(void);
+static bool factory_hw_usb_nand_allowed_now(void) { return allowed_now; }
+static int factory_storage_initialize_blank(factory_storage_cancel_fn_t cancel, void *ctx)
 {
-    assert(iris_running && !mounted && volume_check(NULL) != ESP_OK);
+    assert(iris_running && !mounted && volume_check(NULL) != ESP_OK && cancel && ctx);
+    assert(factory_usb_nand_busy());
+    if (cancel(ctx)) return ESP_ERR_NOT_FINISHED;
     ++inits;
     assert(call_rpc(1, 2) == ESP_OK);
     mounted = !init_error;
@@ -118,7 +123,7 @@ static int factory_storage_close(void)
     return close_error;
 }
 #define pdMS_TO_TICKS(ms) (ms)
-static void vTaskDelay(unsigned ms) { assert(ms == 50); }
+static void vTaskDelay(unsigned ms) { assert(ms == 50); close_error = ESP_OK; }
 '''
 
 USB_TEST = r'''
@@ -132,6 +137,7 @@ int main(void)
     assert(factory_hw_usb_nand_poll(true) && mounts == 1 && !inits && !mounted);
     assert(factory_hw_usb_nand_poll(true) && mounts == 1);
     assert(call_rpc(1, INIT_QUEUED) == ESP_OK && !inits);
+    assert(factory_usb_nand_busy());
     assert(call_rpc(1, INIT_QUEUED) == ESP_OK && init.generation == 1);
     ++session;
     assert(factory_hw_usb_nand_poll(true) && !inits);
@@ -141,9 +147,14 @@ int main(void)
     assert(factory_hw_usb_nand_poll(true) && inits == 1 && !mounted);
     assert(call_rpc(-1, INIT_FAILED) == ESP_OK && init.error == ESP_FAIL);
     init_error = ESP_OK;
+    allowed_now = false;
+    assert(call_rpc(1, INIT_QUEUED) == ESP_OK);
+    assert(factory_hw_usb_nand_poll(true) && inits == 1 && !mounted);
+    assert(!factory_usb_nand_busy() && call_rpc(-1, INIT_FAILED) == ESP_OK && init.error == ESP_ERR_NOT_FINISHED);
+    allowed_now = true;
     assert(call_rpc(1, INIT_QUEUED) == ESP_OK);
     assert(factory_hw_usb_nand_poll(true) && inits == 2 && mounted);
-    assert(call_rpc(1, INIT_READY) == ESP_OK && init.generation == 3 && inits == 2);
+    assert(!factory_usb_nand_busy() && call_rpc(1, INIT_READY) == ESP_OK && init.generation == 4 && inits == 2);
     assert(volume_check(NULL) == ESP_OK);
     file_handle = true;
 
@@ -176,8 +187,27 @@ int main(void)
     ++session;
     assert(factory_hw_usb_nand_poll(true) && mounted && volume_check(NULL) == ESP_OK);
     file_handle = true;
-    factory_hw_usb_nand_shutdown();
-    assert(!iris_running && !mounted && volume_check(NULL) == ESP_ERR_INVALID_STATE);
+    const unsigned stops_before = stops, closes_before = closes;
+    assert(factory_hw_usb_nand_shutdown());
+    assert(iris_running && mounted && stops == stops_before && closes == closes_before);
+    assert(volume_check(NULL) == ESP_ERR_INVALID_STATE);
+    assert(!factory_hw_usb_nand_shutdown());
+
+    /* Reset and verify shutdown with no admitted file closes NAND without stopping Iris. */
+    file_handle = false;
+    files_admitted = false;
+    mounted = true;
+    worker.owns_storage = true;
+    worker.published = false;
+    atomic_store(&registered, true);
+    atomic_store(&available_session, session);
+    atomic_store(&access_status, ESP_OK);
+    init.phase = INIT_QUEUED;
+    close_error = ESP_FAIL;
+    assert(!factory_hw_usb_nand_shutdown());
+    assert(iris_running && !mounted && stops == stops_before && closes == closes_before + 2);
+    assert(init.phase == INIT_FAILED && init.error == ESP_ERR_INVALID_STATE);
+    assert(volume_check(NULL) == ESP_ERR_INVALID_STATE);
 }
 '''
 
@@ -188,7 +218,8 @@ RAW_SHIM = r'''
 #include <stdlib.h>
 #include <string.h>
 enum {ESP_OK, ESP_FAIL, ESP_ERR_INVALID_SIZE, ESP_ERR_NO_MEM, ESP_ERR_INVALID_STATE,
-      ESP_ERR_NOT_FOUND, ESP_BLOCKDEV_CMD_IS_BAD_BLOCK, ESP_BLOCKDEV_CMD_IS_FREE_PAGE, MALLOC_CAP_DMA};
+      ESP_ERR_NOT_FOUND, ESP_ERR_NOT_FINISHED, ESP_BLOCKDEV_CMD_IS_BAD_BLOCK,
+      ESP_BLOCKDEV_CMD_IS_FREE_PAGE, MALLOC_CAP_DMA};
 typedef int esp_err_t;
 typedef struct {uint32_t num; bool status;} esp_blockdev_cmd_arg_is_bad_block_t, esp_blockdev_cmd_arg_is_free_page_t;
 typedef struct dev *esp_blockdev_handle_t;
@@ -199,7 +230,13 @@ typedef struct {
 struct dev {struct {size_t read_size, erase_size; uint64_t disk_size;} geometry; ops_t *ops;};
 static struct {esp_blockdev_handle_t blockdev;} storage;
 typedef int spi_nand_flash_config_t;
-static unsigned reads, formats, closes, raw_opens, yield_count;
+typedef bool (*factory_storage_cancel_fn_t)(void *);
+static unsigned reads, formats, closes, raw_opens, yield_count, cancel_after, cancel_polls;
+static bool cancel_probe(void *ctx)
+{
+    assert(ctx == &cancel_after);
+    return cancel_after && ++cancel_polls >= cancel_after;
+}
 static bool valid_fs, marker, data, all_bad, read_error;
 static int mount_error, close_error;
 static inline void *heap_caps_malloc(size_t bytes, int caps) { assert(caps == MALLOC_CAP_DMA); return malloc(bytes); }
@@ -251,26 +288,31 @@ RAW_TEST = r'''
 int main(void)
 {
     valid_fs = true;
-    assert(factory_storage_initialize_blank() == ESP_OK && !raw_opens && !formats);
+    assert(factory_storage_initialize_blank(NULL, NULL) == ESP_OK && !raw_opens && !formats);
     valid_fs = false;
-    assert(factory_storage_initialize_blank() == ESP_OK && reads == 4 && yield_count == 3 && formats == 1);
+    assert(factory_storage_initialize_blank(NULL, NULL) == ESP_OK && reads == 4 && yield_count == 3 && formats == 1);
+    cancel_after = 4; cancel_polls = 0; reads = 0;
+    assert(factory_storage_initialize_blank(cancel_probe, &cancel_after) == ESP_ERR_NOT_FINISHED && formats == 1 && reads == 2);
+    cancel_after = 6; cancel_polls = 0;
+    assert(factory_storage_initialize_blank(cancel_probe, &cancel_after) == ESP_ERR_NOT_FINISHED && formats == 1);
+    cancel_after = 0;
     marker = true;
-    assert(factory_storage_initialize_blank() == ESP_ERR_INVALID_STATE && formats == 1);
+    assert(factory_storage_initialize_blank(NULL, NULL) == ESP_ERR_INVALID_STATE && formats == 1);
     marker = false;
     data = true;
-    assert(factory_storage_initialize_blank() == ESP_ERR_INVALID_STATE && formats == 1);
+    assert(factory_storage_initialize_blank(NULL, NULL) == ESP_ERR_INVALID_STATE && formats == 1);
     data = false;
     read_error = true;
-    assert(factory_storage_initialize_blank() == ESP_FAIL && formats == 1);
+    assert(factory_storage_initialize_blank(NULL, NULL) == ESP_FAIL && formats == 1);
     read_error = false;
     all_bad = true;
-    assert(factory_storage_initialize_blank() == ESP_ERR_NOT_FOUND && formats == 1);
+    assert(factory_storage_initialize_blank(NULL, NULL) == ESP_ERR_NOT_FOUND && formats == 1);
     all_bad = false;
     close_error = ESP_FAIL;
-    assert(factory_storage_initialize_blank() == ESP_FAIL && formats == 1);
+    assert(factory_storage_initialize_blank(NULL, NULL) == ESP_FAIL && formats == 1);
     close_error = ESP_OK;
     mount_error = ESP_FAIL;
-    assert(factory_storage_initialize_blank() == ESP_FAIL && formats == 2);
+    assert(factory_storage_initialize_blank(NULL, NULL) == ESP_FAIL && formats == 2);
     assert(raw_opens == closes);
 }
 '''

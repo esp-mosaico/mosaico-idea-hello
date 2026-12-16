@@ -223,6 +223,9 @@ static void handle_command(command_item_t item)
     case FACTORY_CMD_LANGUAGE: save_language(item.arg); break;
     case FACTORY_CMD_WAKE: factory_power_wake((factory_wake_t)item.arg); break;
     case FACTORY_CMD_POWER_PROBE:
+        if (!factory_hw_usb_nand_poll(false)) {
+            break;
+        }
         factory_hw_transition_page(FACTORY_PAGE_SLEEP);
         if (factory_hw_backend.active_page == FACTORY_PAGE_SLEEP) {
             factory_power_probe_run(item.arg);
@@ -383,7 +386,22 @@ static bool worker_wait_for_ui(void)
     return !stop;
 }
 
-static void worker_release_resources(void)
+static bool usb_nand_page_allowed(factory_page_t page)
+{
+    return page == FACTORY_PAGE_HOME || page == FACTORY_PAGE_SETTINGS;
+}
+
+bool factory_hw_usb_nand_allowed_now(void)
+{
+    factory_hw_state_lock();
+    const bool allowed = !factory_hw_backend.stop && !factory_hw_backend.idea_requested &&
+                         !factory_hw_backend.idea_cleanup_pending &&
+                         usb_nand_page_allowed(factory_hw_backend.state.page);
+    factory_hw_state_unlock();
+    return allowed && usb_nand_page_allowed(factory_hw_backend.active_page);
+}
+
+static void worker_release_resources(bool retain_storage)
 {
     /* Keep the worker and its queues owned until every peripheral has released
      * its lease. The caller cannot safely report completion on a failed close. */
@@ -415,8 +433,10 @@ static void worker_release_resources(void)
     while (!factory_hw_camera_close(true)) {
         vTaskDelay(pdMS_TO_TICKS(50));
     }
-    while (factory_storage_close() != ESP_OK) {
-        vTaskDelay(pdMS_TO_TICKS(50));
+    if (!retain_storage) {
+        while (factory_storage_close() != ESP_OK) {
+            vTaskDelay(pdMS_TO_TICKS(50));
+        }
     }
     while (!factory_hw_stop_module_manager()) {
         vTaskDelay(pdMS_TO_TICKS(50));
@@ -532,8 +552,8 @@ static void worker(void *arg)
         const bool camera_busy = page == FACTORY_PAGE_CAMERA && factory_hw_backend.camera;
         vTaskDelay(audio_busy || camera_busy ? 1 : pdMS_TO_TICKS(20));
     }
-    factory_hw_usb_nand_shutdown();
-    worker_release_resources();
+    const bool retain_storage = factory_hw_usb_nand_shutdown();
+    worker_release_resources(retain_storage);
     xSemaphoreGive(factory_hw_backend.done);
     vTaskDelete(NULL);
 }
@@ -793,6 +813,6 @@ int factory_backend_enter_vibe(void)
     factory_hw_state_lock();
     const bool busy = factory_hw_backend.state.idea.busy || factory_hw_backend.idea_cleanup_pending || factory_hw_backend.state.eeprom_busy;
     factory_hw_state_unlock();
-    if (busy) return ESP_ERR_INVALID_STATE;
+    if (busy || factory_usb_nand_busy()) return ESP_ERR_INVALID_STATE;
     return iris_ota_support_enter_recovery();
 }

@@ -100,7 +100,7 @@ SERVICE_INPUTS = {
     'components/mosaico_activity/*': ['activity', 'component_reuse'],
     'components/mosaico_interact_input/*': ['interact_input', 'activity_input', 'module_lifecycle', 'component_reuse'],
     'components/mosaico_nand/*': ['storage_mount', 'storage_usage', 'storage_cache', 'storage_interop', 'nand_quad', 'files_catalog', 'usb_nand'],
-    'components/mosaico_power/*': ['system', 'sleep_lifecycle', 'component_reuse', 'shutdown'],
+    'components/mosaico_power/*': ['system', 'sleep_lifecycle', 'home_idle', 'component_reuse', 'shutdown'],
     'components/mosaico_power/cmake/*': ['i2c_lifecycle', 'i2c_probe', 'sleep_stall', 'restart_dma', 'dfs_cache'],
     'components/mosaico_power/tools/*': ['i2c_lifecycle', 'i2c_probe', 'sleep_stall', 'restart_dma', 'dfs_cache'],
     'components/app_display/*': ['display_power', 'home_idle'],

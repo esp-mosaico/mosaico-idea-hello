@@ -749,7 +749,7 @@ def overlays():
 
 def system_pages():
     root = page("settings_page", "设置")
-    label(root, 20, 56, 160, 20, "仅此应用", 12, DIM)
+    label(root, 20, 56, 112, 20, "仅此应用", 12, DIM)
     for name, y, title in (("brightness", 84, "屏幕亮度"), ("volume", 168, "音量")):
         card = box(root, 16, y, 448, 76, "#1B1B1B", 20)
         if name == "brightness":
@@ -775,8 +775,8 @@ def system_pages():
     label(root, 136, 56, 155, 20, "DFS · 40–320 MHz", 12, DIM, bind="setting_dfs")
     label(root, 294, 56, 170, 20, "已保存", 12, DIM, bind="setting_saved", align="right")
     sleep = button(root, 16, 420, 268, 48, "", "setting_auto_sleep", "#1B1B1B", radius=15)
-    label(sleep, 14, 0, 180, 48, "电池自动休眠", 18, TEXT, callback="setting_auto_sleep")
-    label(sleep, 188, 0, 65, 48, "20 s", 18, TEXT, align="right", bind="setting_auto_sleep_value", callback="setting_auto_sleep")
+    label(sleep, 14, 0, 174, 48, "电池自动休眠", 18, TEXT, callback="setting_auto_sleep")
+    label(sleep, 192, 0, 62, 48, "20 s", 18, TEXT, align="right", bind="setting_auto_sleep_value", callback="setting_auto_sleep")
     button(root, 294, 420, 170, 48, "测试息屏", "setting_sleep", WHITE, INK, 19, radius=15)
 
     # Same choices, geometry and selected cards as Vibe Mode 0.3.0.

@@ -75,9 +75,9 @@ GSP 控制器与串行硬件 worker。公共 API 在 `include/app_factory.h`，�
 
 ### USB 文件服务和空白 NAND 初始化
 
-- USB Iris 会话在首页或设置页自动挂载 `/nand`。Workbench 使用与 Vibe Mode 相同的 `nand` 卷和相对路径。挂载期间返回 BUSY，挂载失败返回 I/O 错误。切换到相机等硬件页、断开会话或开始本机 IDEA 保存时，如果已有文件请求获准访问，worker 先停止 Iris 并释放文件句柄，再卸载 NAND，随后恢复 USB 服务。主机可能短暂重连。
+- USB Iris 会话在首页或设置硬件页（含复用这两类硬件页的帮助、社群、返回 Vibe 确认、语言与欢迎页）自动挂载 `/nand`。Workbench 使用与 Vibe Mode 相同的 `nand` 卷和相对路径。挂载期间返回 BUSY，挂载失败返回 I/O 错误。运行期切换到相机等硬件页、断开会话、执行 `FACTORY_CMD_POWER_PROBE` 或开始本机 IDEA 保存时，如果已有文件请求获准访问，worker 先停止 Iris 并释放文件句柄，再卸载 NAND，随后恢复 USB 服务（主机可能短暂重连）。系统关机/重启路径可能直接运行在 Iris 协议线程或 USB 自动下载定时器上：若已有文件请求获准访问，worker 仅拒绝后续访问并保留挂载直至随后的整机数字复位，不调用 `esp_iris_stop()` 也不强行卸载；若未放行过文件请求，则正常卸载 NAND。
 - Iris RPC `0x4642/1` 的空载荷查询状态，单字节 `01` 提交初始化请求。响应为 `phase/generation/error/mounted`，阶段依次定义为 `0` 空闲、`1` 排队、`2` 运行、`3` 就绪、`4` 失败。轮询同一 `generation` 的终态，`mounted` 是当前卷是否已发布。已有有效卷直接就绪，重复请求不重建。其他载荷拒绝。
-  使用 workspace 的 `mosaico.py rpc 0x4642 1 --device-id "$DEVICE_ID" --payload-hex 01` 提交，去掉 `--payload-hex 01` 查询。
-- 初始化只在物理检查通过后创建 LittleFS。逐个检查可用块的页数据和页使用标记，保留已标坏的块。读错误、非空介质或无法确认的几何都会拒绝初始化。挂载失败本身不会触发写入，现有板上确认格式化入口仍用于本机恢复。
+  使用 workspace 的 `mosaico.py iris rpc 0x4642 1 --device-id "$DEVICE_ID" --payload-hex 01` 提交，去掉 `--payload-hex 01` 查询。
+- 初始化只在物理检查通过后创建 LittleFS。逐个检查可用块的页数据和页使用标记，保留已标坏的块。每块检查前及格式化前都会检查取消条件（关机、离页、IDEA 保存或 USB 会话断开/变更时返回 `ESP_ERR_NOT_FINISHED` 并不写入）；读错误、非空介质或无法确认的几何同样拒绝初始化。初始化排队或运行期间禁止通过本机入口切换到 Vibe Mode。挂载失败本身不会触发写入，现有板上确认格式化入口仍用于本机恢复。
 
 检查入口：`python3 -B tools/check.py --files 本次改动路径`；共享源中的局部修改用 `--test NAME`，`--plan` 仅查看。`storage_interop` 可用 `FACTORY_COMPAT_LITTLEFS` 指定对照源码；模拟保存/故障注入只在主机临时目录，实机保存、断电及 Vibe 恢复须单独验收。
