@@ -231,6 +231,7 @@ static const translation_t translations[] = {
     {"环境光", "Ambient"},
     {"电池休眠时，计时每 5 秒更新", "On battery, the clock updates every 5s"},
     {"电池供电 · Light sleep", "Battery · Light sleep"},
+    {"电池自动休眠", "Battery auto sleep"},
     {"电源状态未确认", "Power source unconfirmed"},
     {"画面变化较大，请保持平稳", "Scene changed · Hold still"},
     {"画面正常", "Image looks good"},

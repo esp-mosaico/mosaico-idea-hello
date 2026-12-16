@@ -654,6 +654,7 @@ static bool command_page(factory_command_t command, factory_page_t *out_page)
     case FACTORY_CMD_BRIGHTNESS:
     case FACTORY_CMD_VOLUME:
     case FACTORY_CMD_ECO:
+    case FACTORY_CMD_AUTO_SLEEP:
     case FACTORY_CMD_LANGUAGE: *out_page = FACTORY_PAGE_SETTINGS; return true;
     case FACTORY_CMD_WAKE: *out_page = FACTORY_PAGE_SLEEP; return true;
     case FACTORY_CMD_AUDIO_TONE:
@@ -709,7 +710,8 @@ void factory_backend_command(factory_command_t command, uint32_t arg)
     if (expected_page == FACTORY_PAGE_SETTINGS) {
         factory_preferences_set(&backend.state.system.preferences,
             command == FACTORY_CMD_BRIGHTNESS ? FACTORY_SETTING_BRIGHTNESS :
-            command == FACTORY_CMD_VOLUME ? FACTORY_SETTING_VOLUME : FACTORY_SETTING_ECO, arg);
+            command == FACTORY_CMD_VOLUME ? FACTORY_SETTING_VOLUME :
+            command == FACTORY_CMD_AUTO_SLEEP ? FACTORY_SETTING_AUTO_SLEEP : FACTORY_SETTING_ECO, arg);
         backend.state.system.effective_brightness = factory_effective_brightness(&backend.state.system.preferences, false);
         return;
     }

@@ -4,10 +4,15 @@
 
 #include "bsp/esp_mosaico.h"
 #include "esp_check.h"
+#include "esp_display_present.h"
+#include "esp_lcd_panel_io.h"
 #include "esp_log.h"
 #include "sdkconfig.h"
 
 static const char *TAG = "gsp_board";
+static esp_display_presenter_t *s_presenter;
+static bool s_aod_active;
+static bool s_aod_restore_needed;
 
 static esp_err_t board_display_init(esp_display_present_target_config_t *out_target)
 {
@@ -79,6 +84,66 @@ esp_err_t app_display_init(esp_gsp_esp_lcd_config_t *out_config)
     };
     ESP_RETURN_ON_ERROR(board_display_init(&config.display), TAG, "display initialization");
     ESP_RETURN_ON_ERROR(board_touch_init(&config.touch), TAG, "touch initialization");
+    /* Match GSP 1.5.1's internal presenter configuration. Borrowing it lets
+     * render-task panel commands fence the same presenter GSP is using. */
+    const esp_display_presenter_config_t presenter_config = {
+        .width = BSP_LCD_H_RES,
+        .height = BSP_LCD_V_RES,
+        .pixel_format = ESP_DISPLAY_PRESENT_PIXEL_FORMAT_RGB565,
+        .max_damage_areas = 128,
+        .target = config.display,
+    };
+    ESP_RETURN_ON_ERROR(esp_display_presenter_create(&presenter_config, &s_presenter), TAG, "presenter initialization");
+    config.presenter = s_presenter;
     *out_config = config;
     return ESP_OK;
+}
+
+static esp_err_t set_panel_aod(esp_lcd_panel_io_handle_t io, bool enabled, uint8_t brightness)
+{
+    const uint8_t page = 0;
+    esp_err_t err = esp_lcd_panel_io_tx_param(io, 0x0200FE00, &page, 1);
+    if (enabled && err == ESP_OK) {
+        err = bsp_display_brightness_set(brightness < 20 ? brightness : 20);
+    }
+    if (err == ESP_OK) {
+        /* Idle mode retains the displayed image and keeps the panel scanning. */
+        err = esp_lcd_panel_io_tx_param(io, enabled ? 0x02003900 : 0x02003800, NULL, 0);
+    }
+    if (!enabled && err == ESP_OK) {
+        err = bsp_display_brightness_set(brightness);
+    }
+    return err;
+}
+
+esp_err_t app_display_set_aod(bool enabled, uint8_t brightness)
+{
+    if (enabled ? s_aod_active : !s_aod_restore_needed) {
+        return ESP_OK;
+    }
+    esp_lcd_panel_io_handle_t io = bsp_display_get_panel_io();
+    if (!io || !s_presenter) {
+        return ESP_ERR_INVALID_STATE;
+    }
+    esp_err_t err = esp_display_presenter_quiesce(s_presenter, 500);
+    if (err != ESP_OK) {
+        return err;
+    }
+    if (s_aod_restore_needed) {
+        s_aod_active = false;
+        err = set_panel_aod(io, false, brightness);
+        if (err != ESP_OK) {
+            return err;
+        }
+        s_aod_restore_needed = false;
+    }
+    if (enabled) {
+        s_aod_restore_needed = true;
+        err = set_panel_aod(io, true, brightness);
+        s_aod_active = err == ESP_OK;
+        if (err != ESP_OK) {
+            s_aod_restore_needed = set_panel_aod(io, false, brightness) != ESP_OK;
+        }
+    }
+    return err;
 }

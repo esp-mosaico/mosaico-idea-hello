@@ -23,10 +23,13 @@
 
 #define ANIMATION_MS 33U
 #define SNAPSHOT_MS 90U
+#define HOME_IDLE_MS 15000U
 #define HISTORY_MAX 12U
 #ifdef ESP_PLATFORM
 #include "sdkconfig.h"
+#include "app_display.h"
 #include "esp_app_desc.h"
+#include "esp_log.h"
 #include "freertos/FreeRTOS.h"
 #include "freertos/semphr.h"
 #include "freertos/task.h"
@@ -68,6 +71,8 @@ struct app_factory {
     bool vibe_pending;
     factory_focus_t focus;
     uint64_t origin_ms;
+    uint64_t home_activity_ms;
+    bool home_idle;
     uint64_t last_snapshot_ms;
     uint64_t nav_until_ms;
     uint64_t toast_until_ms;
@@ -86,6 +91,7 @@ struct app_factory {
     bool initializing;
     unsigned init_commands;
 #ifdef ESP_PLATFORM
+    uint64_t aod_retry_ms;
     TaskHandle_t initializing_task;
     SemaphoreHandle_t initialized;
 #endif
@@ -275,7 +281,9 @@ static void trace_state(struct app_factory *app)
             (unsigned)s->idea.phase, s->idea.error, s->idea.generation);
     fprintf(app->trace, "\"language_generation\":%" PRIu32 ",\"language_error\":%d,\"language_required\":%s,",
             s->language_generation, s->language_error, s->language_required ? "true" : "false");
-    fprintf(app->trace, "\"boot_click\":%u,\"boot_double\":%u,\"boot_pending\":%s,\"input_ms\":%" PRIu64 ",",
+    fprintf(app->trace, "\"auto_sleep_seconds\":%u,", (unsigned)s->system.preferences.auto_sleep_seconds);
+    fprintf(app->trace, "\"home_idle\":%s,\"boot_click\":%u,\"boot_double\":%u,\"boot_pending\":%s,\"input_ms\":%" PRIu64 ",",
+            app->home_idle ? "true" : "false",
             (unsigned)s->system.keys[FACTORY_KEY_BOOT].click_generation,
             (unsigned)s->system.keys[FACTORY_KEY_BOOT].double_generation,
             app->boot_shortcut.pending ? "true" : "false", factory_motion_now_ms());
@@ -290,6 +298,80 @@ static void trace_state(struct app_factory *app)
 #else
     (void)app;
 #endif
+}
+
+static void sync_panel_aod(struct app_factory *app, uint64_t now)
+{
+#ifdef ESP_PLATFORM
+    const bool sleep_page = app->route == ROUTE_SLEEP;
+    /* The first sleep frame is submitted during the navigation interval. */
+    if (now >= app->aod_retry_ms && (!sleep_page || now >= app->nav_until_ms)) {
+        const bool enabled = app->home_idle || sleep_page;
+        const uint8_t brightness = factory_effective_brightness(&app->snapshot.system.preferences, sleep_page);
+        const esp_err_t err = app_display_set_aod(enabled, brightness);
+        if (err != ESP_OK) {
+            app->aod_retry_ms = now + 1000U;
+            ESP_LOGW("factory", "Display AOD %s: %s", enabled ? "enter" : "exit", esp_err_to_name(err));
+        }
+    }
+#else
+    (void)app;
+    (void)now;
+#endif
+}
+
+static void home_activity(struct app_factory *app, uint64_t now)
+{
+    app->home_activity_ms = now;
+    if (app->home_idle) {
+        app->home_idle = false;
+#ifdef ESP_PLATFORM
+        app->aod_retry_ms = 0;
+#endif
+        sync_panel_aod(app, now);
+        trace_state(app);
+    }
+}
+
+static void set_panel_route(struct app_factory *app, route_t route, uint64_t now)
+{
+    const bool leaving_sleep = app->route == ROUTE_SLEEP;
+    app->route = route;
+    app->nav_until_ms = now + 100U;
+    home_activity(app, now);
+    if (leaving_sleep) {
+#ifdef ESP_PLATFORM
+        app->aod_retry_ms = 0;
+#endif
+        /* Return to normal color and brightness before drawing the wake page. */
+        sync_panel_aod(app, now);
+    }
+}
+
+static void show(struct app_factory *app, route_t route, bool push);
+
+static void update_home_idle(struct app_factory *app, uint64_t now)
+{
+    const factory_system_state_t *system = &app->snapshot.system;
+    const uint32_t sleep_seconds = system->preferences.auto_sleep_seconds;
+    if (app->route != ROUTE_HOME || !app->intro_done || app->pointer_down ||
+            app->confirm != CONFIRM_NONE || app->boot_shortcut.pending || app->vibe_pending ||
+            app->snapshot.idea.busy || app->snapshot.eeprom_busy || system->sleeping ||
+            system->keys[FACTORY_KEY_AI].raw || system->keys[FACTORY_KEY_BOOT].raw ||
+            now < app->nav_until_ms || app->toast_until_ms) {
+        home_activity(app, now);
+    } else if (sleep_seconds && system->source == FACTORY_POWER_BATTERY && !system->usb_connected &&
+               now - app->home_activity_ms >= sleep_seconds * 1000U) {
+        app->history_count = 0;
+        show(app, ROUTE_SLEEP, false);
+        return;
+    } else if (!app->home_idle && now - app->home_activity_ms >= HOME_IDLE_MS) {
+        /* Stop animation for a render iteration before switching the panel. */
+        app->home_idle = true;
+        trace_state(app);
+        return;
+    }
+    sync_panel_aod(app, now);
 }
 
 static const char *module_text(factory_module_state_t state)
@@ -797,7 +879,7 @@ static void apply_home_modules(struct app_factory *app)
     visible(app, GSP_FACTORY_BIND_MODULE_ECO_ARROW, !interact || eco);
     opacity(app, GSP_FACTORY_OBJ_KEY_MODULE_ART, eco ? 163 : 0);
     app->focus.inactive = !camera;
-    animate_home_arrows(app, app->origin_ms ? (uint32_t)(factory_motion_now_ms() - app->origin_ms) : 0U);
+    animate_home_arrows(app, app->origin_ms && !app->home_idle ? (uint32_t)(factory_motion_now_ms() - app->origin_ms) : 0U);
     checked(app, esp_gsp_canvas_invalidate(app->ui, GSP_FACTORY_BIND_HOME_FOCUS));
 }
 
@@ -810,6 +892,8 @@ static void render_settings(struct app_factory *app)
     text(app, GSP_FACTORY_BIND_SETTING_VOLUME, app->text);
     text(app, GSP_FACTORY_BIND_SETTING_BRIGHTNESS_HINT, s->preferences.eco ? "关闭低功耗后可调" : "10–100%");
     text(app, GSP_FACTORY_BIND_SETTING_ECO_LABEL, s->preferences.eco ? "开" : "关");
+    snprintf(app->text, sizeof(app->text), "%u s", s->preferences.auto_sleep_seconds);
+    text(app, GSP_FACTORY_BIND_SETTING_AUTO_SLEEP_VALUE, s->preferences.auto_sleep_seconds ? app->text : "关");
     text(app, GSP_FACTORY_BIND_SETTING_DFS, s->dfs_enabled ? "DFS · 40–320 MHz" : "DFS 未启用");
     text(app, GSP_FACTORY_BIND_SETTING_SAVED, s->settings_error ? "保存失败，请重试" : s->settings_saved ? "已保存" : "正在保存…");
 }
@@ -863,7 +947,7 @@ static void render(struct app_factory *app, bool refresh_list)
         visible(app, GSP_FACTORY_BIND_HOME_IMU_READY, app->snapshot.imu_available);
         visible(app, GSP_FACTORY_BIND_HOME_IMU_UNAVAILABLE, !app->snapshot.imu_available);
         text(app, GSP_FACTORY_BIND_HOME_IMU_STATUS, app->snapshot.imu_checked ? "错误" : "--");
-        if (app->snapshot.imu_available) {
+        if (app->snapshot.imu_available && !app->home_idle) {
             int16_t x, y;
             factory_imu_update(&app->imu, app->snapshot.accel_mg, app->snapshot.gyro_dps10, factory_motion_now_ms(), &x, &y);
             if (x != app->imu_x || y != app->imu_y) {
@@ -957,9 +1041,9 @@ static void show(struct app_factory *app, route_t route, bool push)
     if (push && app->history_count < HISTORY_MAX) {
         app->history[app->history_count++] = app->route;
     }
-    camera_tools_set(app, false);
     const route_t previous_route = app->route;
-    app->route = route;
+    set_panel_route(app, route, factory_motion_now_ms());
+    camera_tools_set(app, false);
     factory_backend_set_activity_enabled(route == ROUTE_HOME || route == ROUTE_CAMERA || route == ROUTE_INTERACT);
     app->pending_file = false;
     app->pending_check = false;
@@ -1465,6 +1549,7 @@ static void initialize_ui(struct app_factory *app)
     app->activity_magnetic_seen = app->snapshot.activity.magnetic_generation;
     render(app, false);
     app->origin_ms = factory_motion_now_ms();
+    app->home_activity_ms = app->origin_ms;
     animate_home(app, app->origin_ms);
     /* Reveal only after localized copy, the correct route and QR are ready. */
     opacity(app, GSP_FACTORY_OBJ_KEY_PAGE_COVER, 0);
@@ -1489,6 +1574,9 @@ static void tick(esp_gsp_handle_t ui, void *ctx)
     memcpy(app->snapshot.system.keys, keys, sizeof(keys));
     app->snapshot.keys.ai = keys[FACTORY_KEY_AI].down;
     app->snapshot.keys.boot = keys[FACTORY_KEY_BOOT].down;
+    if (keys_changed) {
+        home_activity(app, now);
+    }
     physical_keys(app);
     if (keys_changed) {
         if (app->route == ROUTE_KEYS) render_keys(app);
@@ -1534,7 +1622,8 @@ static void tick(esp_gsp_handle_t ui, void *ctx)
             render_interact(app);
         }
     }
-    if (app->route == ROUTE_HOME) {
+    update_home_idle(app, now);
+    if (app->route == ROUTE_HOME && !app->home_idle) {
         animate_home(app, now);
     }
     if (app->route == ROUTE_INTERACT && app->snapshot.interact_available) {
@@ -1557,6 +1646,9 @@ static void tick(esp_gsp_handle_t ui, void *ctx)
     }
     app->last_snapshot_ms = now;
     factory_backend_snapshot(&app->next);
+    if (app->route == ROUTE_HOME && app->next.system.source != app->snapshot.system.source) {
+        home_activity(app, now);
+    }
     const bool navigated = activity_route(app, &app->next, now);
     camera_fold_notice(app, &app->next, now);
     if (navigated) return;
@@ -1642,6 +1734,9 @@ static void pointer(esp_gsp_handle_t ui, int32_t x, int32_t y, bool down, void *
 {
     (void)ui;
     struct app_factory *app = ctx;
+    if (down || app->pointer_down) {
+        home_activity(app, factory_motion_now_ms());
+    }
     if (down && !app->pointer_down && app->usb_power_notice) {
         app->usb_power_notice = false;
         app->toast_until_ms = 0U;
@@ -1688,9 +1783,11 @@ static void on_event(esp_gsp_handle_t ui, const esp_gsp_event_t *event, void *ct
 {
     (void)ui;
     struct app_factory *app = ctx;
-    if (event->type != ESP_GSP_EVENT_CALL || factory_motion_now_ms() < app->nav_until_ms) {
+    const uint64_t now = factory_motion_now_ms();
+    if (event->type != ESP_GSP_EVENT_CALL || now < app->nav_until_ms) {
         return;
     }
+    home_activity(app, now);
     if (app->usb_power_notice) {
         app->usb_power_notice = false;
         app->toast_until_ms = 0U;
@@ -1767,6 +1864,13 @@ static void on_event(esp_gsp_handle_t ui, const esp_gsp_event_t *event, void *ct
     case GSP_FACTORY_ACT_ID_SLEEP_WAKE:
         if (app->route == ROUTE_SLEEP) {
             factory_backend_command(FACTORY_CMD_WAKE, FACTORY_WAKE_TOUCH);
+        }
+        break;
+    case GSP_FACTORY_ACT_ID_SETTING_AUTO_SLEEP:
+        if (app->route == ROUTE_SETTINGS) {
+            const uint8_t seconds = app->snapshot.system.preferences.auto_sleep_seconds;
+            const uint8_t next = seconds == 0 ? 15 : seconds == 15 ? 20 : seconds == 20 ? 30 : 0;
+            factory_backend_command(FACTORY_CMD_AUTO_SLEEP, next);
         }
         break;
     case GSP_FACTORY_ACT_ID_SETTING_SLEEP:

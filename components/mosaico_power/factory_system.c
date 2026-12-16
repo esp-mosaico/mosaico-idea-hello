@@ -3,7 +3,7 @@
 
 factory_preferences_t factory_preferences_default(void)
 {
-    return (factory_preferences_t){.brightness = 80, .volume = 100};
+    return (factory_preferences_t){.brightness = 80, .volume = 100, .auto_sleep_seconds = 20};
 }
 
 bool factory_preferences_valid(const factory_preferences_t *p)
@@ -43,6 +43,12 @@ bool factory_preferences_set(factory_preferences_t *p, factory_setting_t setting
             return false;
         }
         p->eco = value != 0;
+        return true;
+    case FACTORY_SETTING_AUTO_SLEEP:
+        if (value != 0 && value != 15 && value != 20 && value != 30) {
+            return false;
+        }
+        p->auto_sleep_seconds = (uint8_t)value;
         return true;
     default:
         return false;

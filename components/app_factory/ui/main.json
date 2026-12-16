@@ -8573,7 +8573,7 @@
     {
       "type": "label",
       "parent": 657,
-      "x": 84,
+      "x": 20,
       "y": 56,
       "w": 160,
       "h": 20,
@@ -9021,13 +9021,13 @@
     {
       "type": "label",
       "parent": 657,
-      "x": 24,
-      "y": 420,
-      "w": 250,
-      "h": 22,
+      "x": 136,
+      "y": 56,
+      "w": 155,
+      "h": 20,
       "text": "DFS · 40–320 MHz",
       "font": "fonts/FactoryUI-Regular.otf",
-      "font_size": 16,
+      "font_size": 12,
       "fg_color": "#B4B4B4",
       "text_align": "left",
       "bind": "setting_dfs",
@@ -9036,17 +9036,70 @@
     {
       "type": "label",
       "parent": 657,
-      "x": 24,
-      "y": 444,
-      "w": 250,
+      "x": 294,
+      "y": 56,
+      "w": 170,
       "h": 20,
       "text": "已保存",
       "font": "fonts/FactoryUI-Regular.otf",
-      "font_size": 14,
+      "font_size": 12,
       "fg_color": "#B4B4B4",
-      "text_align": "left",
+      "text_align": "right",
       "font_charset": "已保存正在保存…保存失败，请重试Save failed; try againSavedCopying files…Saving IDEASaveRetrySave failed已保存Saved",
       "bind": "setting_saved"
+    },
+    {
+      "type": "button",
+      "parent": 657,
+      "x": 16,
+      "y": 420,
+      "w": 268,
+      "h": 48,
+      "bg_color": "#00000000",
+      "callback": "setting_auto_sleep",
+      "radius": 15
+    },
+    {
+      "type": "container",
+      "parent": 699,
+      "x": 0,
+      "y": 0,
+      "w": 268,
+      "h": 48,
+      "bg_color": "#1B1B1B",
+      "radius": 15
+    },
+    {
+      "type": "label",
+      "parent": 699,
+      "x": 14,
+      "y": 0,
+      "w": 180,
+      "h": 48,
+      "text": "电池自动休眠",
+      "font": "fonts/FactoryUI-Regular.otf",
+      "font_size": 18,
+      "fg_color": "#F3F3F3",
+      "text_align": "left",
+      "callback": "setting_auto_sleep",
+      "font_charset": "电池自动休眠Battery auto sleep",
+      "bind": "copy_132"
+    },
+    {
+      "type": "label",
+      "parent": 699,
+      "x": 188,
+      "y": 0,
+      "w": 65,
+      "h": 48,
+      "text": "20 s",
+      "font": "fonts/FactoryUI-Regular.otf",
+      "font_size": 18,
+      "fg_color": "#F3F3F3",
+      "text_align": "right",
+      "callback": "setting_auto_sleep",
+      "bind": "setting_auto_sleep_value",
+      "font_charset": "关0123456789 sOFF"
     },
     {
       "type": "button",
@@ -9061,7 +9114,7 @@
     },
     {
       "type": "container",
-      "parent": 699,
+      "parent": 703,
       "x": 0,
       "y": 0,
       "w": 170,
@@ -9073,7 +9126,7 @@
     },
     {
       "type": "label",
-      "parent": 699,
+      "parent": 703,
       "x": 8,
       "y": 0,
       "w": 154,
@@ -9085,11 +9138,11 @@
       "text_align": "center",
       "callback": "setting_sleep",
       "font_charset": "测试息屏Test sleep",
-      "bind": "copy_132"
+      "bind": "copy_133"
     },
     {
       "type": "layer",
-      "parent": 699,
+      "parent": 703,
       "x": 8,
       "y": 0,
       "w": 154,
@@ -9100,7 +9153,7 @@
     },
     {
       "type": "label",
-      "parent": 702,
+      "parent": 706,
       "x": 0,
       "y": 0,
       "w": 154,
@@ -9112,7 +9165,7 @@
       "text_align": "center",
       "callback": "setting_sleep",
       "font_charset": "测试息屏Test sleep",
-      "bind": "copy_132_oled"
+      "bind": "copy_133_oled"
     },
     {
       "type": "layer",
@@ -9136,7 +9189,7 @@
     },
     {
       "type": "button",
-      "parent": 704,
+      "parent": 708,
       "x": 4,
       "y": 4,
       "w": 72,
@@ -9146,7 +9199,7 @@
     },
     {
       "type": "container",
-      "parent": 705,
+      "parent": 709,
       "x": 8,
       "y": 8,
       "w": 56,
@@ -9156,7 +9209,7 @@
     },
     {
       "type": "image",
-      "parent": 705,
+      "parent": 709,
       "x": 24,
       "y": 24,
       "w": 24,
@@ -9167,7 +9220,7 @@
     },
     {
       "type": "label",
-      "parent": 704,
+      "parent": 708,
       "x": 84,
       "y": 20,
       "w": 184,
@@ -9178,11 +9231,11 @@
       "fg_color": "#F3F3F3",
       "text_align": "left",
       "font_charset": "语言Language",
-      "bind": "copy_133"
+      "bind": "copy_134"
     },
     {
       "type": "button",
-      "parent": 704,
+      "parent": 708,
       "x": 24,
       "y": 104,
       "w": 432,
@@ -9193,7 +9246,7 @@
     },
     {
       "type": "container",
-      "parent": 709,
+      "parent": 713,
       "x": 0,
       "y": 0,
       "w": 432,
@@ -9203,7 +9256,7 @@
     },
     {
       "type": "label",
-      "parent": 709,
+      "parent": 713,
       "x": 8,
       "y": 0,
       "w": 416,
@@ -9218,7 +9271,7 @@
     },
     {
       "type": "layer",
-      "parent": 704,
+      "parent": 708,
       "x": 0,
       "y": 0,
       "w": 480,
@@ -9229,7 +9282,7 @@
     },
     {
       "type": "container",
-      "parent": 712,
+      "parent": 716,
       "x": 24,
       "y": 104,
       "w": 432,
@@ -9242,7 +9295,7 @@
     },
     {
       "type": "label",
-      "parent": 712,
+      "parent": 716,
       "x": 32,
       "y": 104,
       "w": 416,
@@ -9257,7 +9310,7 @@
     },
     {
       "type": "layer",
-      "parent": 712,
+      "parent": 716,
       "x": 32,
       "y": 104,
       "w": 416,
@@ -9268,7 +9321,7 @@
     },
     {
       "type": "label",
-      "parent": 715,
+      "parent": 719,
       "x": 0,
       "y": 0,
       "w": 416,
@@ -9283,7 +9336,7 @@
     },
     {
       "type": "button",
-      "parent": 704,
+      "parent": 708,
       "x": 24,
       "y": 204,
       "w": 432,
@@ -9294,7 +9347,7 @@
     },
     {
       "type": "container",
-      "parent": 717,
+      "parent": 721,
       "x": 0,
       "y": 0,
       "w": 432,
@@ -9304,7 +9357,7 @@
     },
     {
       "type": "label",
-      "parent": 717,
+      "parent": 721,
       "x": 8,
       "y": 0,
       "w": 416,
@@ -9319,7 +9372,7 @@
     },
     {
       "type": "layer",
-      "parent": 704,
+      "parent": 708,
       "x": 0,
       "y": 0,
       "w": 480,
@@ -9330,7 +9383,7 @@
     },
     {
       "type": "container",
-      "parent": 720,
+      "parent": 724,
       "x": 24,
       "y": 204,
       "w": 432,
@@ -9343,7 +9396,7 @@
     },
     {
       "type": "label",
-      "parent": 720,
+      "parent": 724,
       "x": 32,
       "y": 204,
       "w": 416,
@@ -9358,7 +9411,7 @@
     },
     {
       "type": "layer",
-      "parent": 720,
+      "parent": 724,
       "x": 32,
       "y": 204,
       "w": 416,
@@ -9369,7 +9422,7 @@
     },
     {
       "type": "label",
-      "parent": 723,
+      "parent": 727,
       "x": 0,
       "y": 0,
       "w": 416,
@@ -9384,7 +9437,7 @@
     },
     {
       "type": "container",
-      "parent": 704,
+      "parent": 708,
       "x": 28,
       "y": 316,
       "w": 424,
@@ -9394,7 +9447,7 @@
     },
     {
       "type": "container",
-      "parent": 704,
+      "parent": 708,
       "x": 28,
       "y": 340,
       "w": 4,
@@ -9404,7 +9457,7 @@
     },
     {
       "type": "label",
-      "parent": 704,
+      "parent": 708,
       "x": 48,
       "y": 332,
       "w": 404,
@@ -9415,7 +9468,7 @@
       "fg_color": "#B4B4B4",
       "text_align": "left",
       "font_charset": "界面语言与 Vibe Mode 同步，\n切换后立即生效。Interface language only. Synced with Vibe Mode and applied immediately.",
-      "bind": "copy_134"
+      "bind": "copy_135"
     },
     {
       "type": "layer",
@@ -9439,7 +9492,7 @@
     },
     {
       "type": "image",
-      "parent": 728,
+      "parent": 732,
       "x": 180,
       "y": 40,
       "w": 120,
@@ -9449,7 +9502,7 @@
     },
     {
       "type": "label",
-      "parent": 728,
+      "parent": 732,
       "x": 24,
       "y": 172,
       "w": 432,
@@ -9463,7 +9516,7 @@
     },
     {
       "type": "label",
-      "parent": 728,
+      "parent": 732,
       "x": 24,
       "y": 210,
       "w": 432,
@@ -9477,7 +9530,7 @@
     },
     {
       "type": "button",
-      "parent": 728,
+      "parent": 732,
       "x": 24,
       "y": 260,
       "w": 210,
@@ -9488,7 +9541,7 @@
     },
     {
       "type": "container",
-      "parent": 732,
+      "parent": 736,
       "x": 0,
       "y": 0,
       "w": 210,
@@ -9498,7 +9551,7 @@
     },
     {
       "type": "label",
-      "parent": 732,
+      "parent": 736,
       "x": 8,
       "y": 0,
       "w": 194,
@@ -9513,7 +9566,7 @@
     },
     {
       "type": "button",
-      "parent": 728,
+      "parent": 732,
       "x": 246,
       "y": 260,
       "w": 210,
@@ -9524,7 +9577,7 @@
     },
     {
       "type": "container",
-      "parent": 735,
+      "parent": 739,
       "x": 0,
       "y": 0,
       "w": 210,
@@ -9534,7 +9587,7 @@
     },
     {
       "type": "label",
-      "parent": 735,
+      "parent": 739,
       "x": 8,
       "y": 0,
       "w": 194,
@@ -9549,7 +9602,7 @@
     },
     {
       "type": "label",
-      "parent": 728,
+      "parent": 732,
       "x": 24,
       "y": 368,
       "w": 432,
@@ -9563,7 +9616,7 @@
     },
     {
       "type": "label",
-      "parent": 728,
+      "parent": 732,
       "x": 24,
       "y": 402,
       "w": 432,
@@ -9597,7 +9650,7 @@
     },
     {
       "type": "button",
-      "parent": 740,
+      "parent": 744,
       "x": 0,
       "y": 0,
       "w": 480,
@@ -9608,7 +9661,7 @@
     },
     {
       "type": "container",
-      "parent": 741,
+      "parent": 745,
       "x": 0,
       "y": 0,
       "w": 480,
@@ -9618,7 +9671,7 @@
     },
     {
       "type": "container",
-      "parent": 740,
+      "parent": 744,
       "x": 220,
       "y": 86,
       "w": 40,
@@ -9628,7 +9681,7 @@
     },
     {
       "type": "label",
-      "parent": 740,
+      "parent": 744,
       "x": 24,
       "y": 116,
       "w": 432,
@@ -9639,11 +9692,11 @@
       "fg_color": "#F3F3F3",
       "text_align": "center",
       "font_charset": "息屏时长Screen idle time",
-      "bind": "copy_135"
+      "bind": "copy_136"
     },
     {
       "type": "label",
-      "parent": 740,
+      "parent": 744,
       "x": 24,
       "y": 170,
       "w": 432,
@@ -9658,7 +9711,7 @@
     },
     {
       "type": "label",
-      "parent": 740,
+      "parent": 744,
       "x": 24,
       "y": 250,
       "w": 432,
@@ -9673,7 +9726,7 @@
     },
     {
       "type": "label",
-      "parent": 740,
+      "parent": 744,
       "x": 40,
       "y": 298,
       "w": 400,
@@ -9688,7 +9741,7 @@
     },
     {
       "type": "label",
-      "parent": 740,
+      "parent": 744,
       "x": 24,
       "y": 387,
       "w": 432,
@@ -9699,11 +9752,11 @@
       "fg_color": "#B4B4B4",
       "text_align": "center",
       "font_charset": "AI 键 · 触屏 · USB 唤醒AI · Touch · USB to wake",
-      "bind": "copy_137"
+      "bind": "copy_138"
     },
     {
       "type": "label",
-      "parent": 740,
+      "parent": 744,
       "x": 24,
       "y": 438,
       "w": 432,
@@ -9714,7 +9767,7 @@
       "fg_color": "#B4B4B4",
       "text_align": "center",
       "font_charset": "电池休眠时，计时每 5 秒更新On battery, the clock updates every 5s",
-      "bind": "copy_138"
+      "bind": "copy_139"
     },
     {
       "type": "layer",
@@ -9730,7 +9783,7 @@
     },
     {
       "type": "image",
-      "parent": 750,
+      "parent": 754,
       "x": 0,
       "y": 0,
       "w": 22,
@@ -9752,7 +9805,7 @@
     },
     {
       "type": "image",
-      "parent": 752,
+      "parent": 756,
       "x": 0,
       "y": 0,
       "w": 22,
@@ -9789,7 +9842,7 @@
     },
     {
       "type": "container",
-      "parent": 755,
+      "parent": 759,
       "x": 0,
       "y": 0,
       "w": 480,
@@ -9800,7 +9853,7 @@
     },
     {
       "type": "container",
-      "parent": 755,
+      "parent": 759,
       "x": 24,
       "y": 135,
       "w": 432,
@@ -9812,7 +9865,7 @@
     },
     {
       "type": "container",
-      "parent": 755,
+      "parent": 759,
       "x": 44,
       "y": 156,
       "w": 32,
@@ -9824,7 +9877,7 @@
     },
     {
       "type": "label",
-      "parent": 755,
+      "parent": 759,
       "x": 44,
       "y": 156,
       "w": 32,
@@ -9839,7 +9892,7 @@
     },
     {
       "type": "label",
-      "parent": 755,
+      "parent": 759,
       "x": 88,
       "y": 153,
       "w": 348,
@@ -9854,7 +9907,7 @@
     },
     {
       "type": "label",
-      "parent": 755,
+      "parent": 759,
       "x": 44,
       "y": 201,
       "w": 392,
@@ -9869,7 +9922,7 @@
     },
     {
       "type": "layer",
-      "parent": 755,
+      "parent": 759,
       "x": 44,
       "y": 276,
       "w": 392,
@@ -9880,7 +9933,7 @@
     },
     {
       "type": "button",
-      "parent": 762,
+      "parent": 766,
       "x": 0,
       "y": 0,
       "w": 392,
@@ -9891,7 +9944,7 @@
     },
     {
       "type": "container",
-      "parent": 763,
+      "parent": 767,
       "x": 0,
       "y": 0,
       "w": 392,
@@ -9903,7 +9956,7 @@
     },
     {
       "type": "label",
-      "parent": 763,
+      "parent": 767,
       "x": 8,
       "y": 0,
       "w": 376,
@@ -9915,11 +9968,11 @@
       "text_align": "center",
       "callback": "confirm_cancel",
       "font_charset": "确认OK",
-      "bind": "copy_140"
+      "bind": "copy_141"
     },
     {
       "type": "layer",
-      "parent": 763,
+      "parent": 767,
       "x": 8,
       "y": 0,
       "w": 376,
@@ -9930,7 +9983,7 @@
     },
     {
       "type": "label",
-      "parent": 766,
+      "parent": 770,
       "x": 0,
       "y": 0,
       "w": 376,
@@ -9942,11 +9995,11 @@
       "text_align": "center",
       "callback": "confirm_cancel",
       "font_charset": "确认OK",
-      "bind": "copy_140_oled"
+      "bind": "copy_141_oled"
     },
     {
       "type": "layer",
-      "parent": 755,
+      "parent": 759,
       "x": 44,
       "y": 276,
       "w": 180,
@@ -9957,7 +10010,7 @@
     },
     {
       "type": "button",
-      "parent": 768,
+      "parent": 772,
       "x": 0,
       "y": 0,
       "w": 180,
@@ -9968,7 +10021,7 @@
     },
     {
       "type": "container",
-      "parent": 769,
+      "parent": 773,
       "x": 0,
       "y": 0,
       "w": 180,
@@ -9978,7 +10031,7 @@
     },
     {
       "type": "label",
-      "parent": 769,
+      "parent": 773,
       "x": 0,
       "y": 0,
       "w": 180,
@@ -9994,7 +10047,7 @@
     },
     {
       "type": "layer",
-      "parent": 755,
+      "parent": 759,
       "x": 256,
       "y": 276,
       "w": 180,
@@ -10005,7 +10058,7 @@
     },
     {
       "type": "button",
-      "parent": 772,
+      "parent": 776,
       "x": 0,
       "y": 0,
       "w": 180,
@@ -10016,7 +10069,7 @@
     },
     {
       "type": "container",
-      "parent": 773,
+      "parent": 777,
       "x": 0,
       "y": 0,
       "w": 180,
@@ -10028,7 +10081,7 @@
     },
     {
       "type": "label",
-      "parent": 773,
+      "parent": 777,
       "x": 0,
       "y": 0,
       "w": 180,
@@ -10044,7 +10097,7 @@
     },
     {
       "type": "layer",
-      "parent": 773,
+      "parent": 777,
       "x": 0,
       "y": 0,
       "w": 180,
@@ -10055,7 +10108,7 @@
     },
     {
       "type": "label",
-      "parent": 776,
+      "parent": 780,
       "x": 0,
       "y": 0,
       "w": 180,
@@ -10082,7 +10135,7 @@
     },
     {
       "type": "container",
-      "parent": 778,
+      "parent": 782,
       "x": 0,
       "y": 0,
       "w": 480,
@@ -10093,7 +10146,7 @@
     },
     {
       "type": "container",
-      "parent": 778,
+      "parent": 782,
       "x": 24,
       "y": 96,
       "w": 432,
@@ -10105,7 +10158,7 @@
     },
     {
       "type": "container",
-      "parent": 778,
+      "parent": 782,
       "x": 44,
       "y": 118,
       "w": 32,
@@ -10117,7 +10170,7 @@
     },
     {
       "type": "label",
-      "parent": 778,
+      "parent": 782,
       "x": 44,
       "y": 118,
       "w": 32,
@@ -10132,7 +10185,7 @@
     },
     {
       "type": "label",
-      "parent": 778,
+      "parent": 782,
       "x": 88,
       "y": 114,
       "w": 328,
@@ -10143,11 +10196,11 @@
       "fg_color": "#F3F3F3",
       "text_align": "left",
       "font_charset": "保存 IDEASave IDEA",
-      "bind": "copy_143"
+      "bind": "copy_144"
     },
     {
       "type": "label",
-      "parent": 778,
+      "parent": 782,
       "x": 44,
       "y": 172,
       "w": 392,
@@ -10162,7 +10215,7 @@
     },
     {
       "type": "layer",
-      "parent": 778,
+      "parent": 782,
       "x": 44,
       "y": 264,
       "w": 392,
@@ -10173,7 +10226,7 @@
     },
     {
       "type": "progress",
-      "parent": 785,
+      "parent": 789,
       "x": 0,
       "y": 24,
       "w": 392,
@@ -10189,7 +10242,7 @@
     },
     {
       "type": "label",
-      "parent": 785,
+      "parent": 789,
       "x": 0,
       "y": -4,
       "w": 392,
@@ -10204,7 +10257,7 @@
     },
     {
       "type": "layer",
-      "parent": 778,
+      "parent": 782,
       "x": 44,
       "y": 258,
       "w": 392,
@@ -10215,7 +10268,7 @@
     },
     {
       "type": "button",
-      "parent": 788,
+      "parent": 792,
       "x": 0,
       "y": 0,
       "w": 392,
@@ -10226,7 +10279,7 @@
     },
     {
       "type": "container",
-      "parent": 789,
+      "parent": 793,
       "x": 0,
       "y": 0,
       "w": 392,
@@ -10236,7 +10289,7 @@
     },
     {
       "type": "label",
-      "parent": 789,
+      "parent": 793,
       "x": 8,
       "y": 0,
       "w": 376,
@@ -10248,11 +10301,11 @@
       "text_align": "center",
       "callback": "idea_format",
       "font_charset": "格式化 NAND FlashFormat NAND Flash",
-      "bind": "copy_144"
+      "bind": "copy_145"
     },
     {
       "type": "layer",
-      "parent": 778,
+      "parent": 782,
       "x": 44,
       "y": 322,
       "w": 180,
@@ -10263,7 +10316,7 @@
     },
     {
       "type": "button",
-      "parent": 792,
+      "parent": 796,
       "x": 0,
       "y": 0,
       "w": 180,
@@ -10274,7 +10327,7 @@
     },
     {
       "type": "container",
-      "parent": 793,
+      "parent": 797,
       "x": 0,
       "y": 0,
       "w": 180,
@@ -10284,7 +10337,7 @@
     },
     {
       "type": "label",
-      "parent": 793,
+      "parent": 797,
       "x": 0,
       "y": 0,
       "w": 180,
@@ -10300,7 +10353,7 @@
     },
     {
       "type": "layer",
-      "parent": 778,
+      "parent": 782,
       "x": 256,
       "y": 322,
       "w": 180,
@@ -10311,7 +10364,7 @@
     },
     {
       "type": "button",
-      "parent": 796,
+      "parent": 800,
       "x": 0,
       "y": 0,
       "w": 180,
@@ -10322,7 +10375,7 @@
     },
     {
       "type": "container",
-      "parent": 797,
+      "parent": 801,
       "x": 0,
       "y": 0,
       "w": 180,
@@ -10334,7 +10387,7 @@
     },
     {
       "type": "label",
-      "parent": 797,
+      "parent": 801,
       "x": 0,
       "y": 0,
       "w": 180,
@@ -10350,7 +10403,7 @@
     },
     {
       "type": "layer",
-      "parent": 797,
+      "parent": 801,
       "x": 0,
       "y": 0,
       "w": 180,
@@ -10361,7 +10414,7 @@
     },
     {
       "type": "label",
-      "parent": 800,
+      "parent": 804,
       "x": 0,
       "y": 0,
       "w": 180,
@@ -10377,7 +10430,7 @@
     },
     {
       "type": "layer",
-      "parent": 778,
+      "parent": 782,
       "x": 44,
       "y": 322,
       "w": 392,
@@ -10388,7 +10441,7 @@
     },
     {
       "type": "button",
-      "parent": 802,
+      "parent": 806,
       "x": 0,
       "y": 0,
       "w": 392,
@@ -10399,7 +10452,7 @@
     },
     {
       "type": "container",
-      "parent": 803,
+      "parent": 807,
       "x": 0,
       "y": 0,
       "w": 392,
@@ -10411,7 +10464,7 @@
     },
     {
       "type": "label",
-      "parent": 803,
+      "parent": 807,
       "x": 8,
       "y": 0,
       "w": 376,
@@ -10423,11 +10476,11 @@
       "text_align": "center",
       "callback": "confirm_cancel",
       "font_charset": "完成Done",
-      "bind": "copy_147"
+      "bind": "copy_148"
     },
     {
       "type": "layer",
-      "parent": 803,
+      "parent": 807,
       "x": 8,
       "y": 0,
       "w": 376,
@@ -10438,7 +10491,7 @@
     },
     {
       "type": "label",
-      "parent": 806,
+      "parent": 810,
       "x": 0,
       "y": 0,
       "w": 376,
@@ -10450,7 +10503,7 @@
       "text_align": "center",
       "callback": "confirm_cancel",
       "font_charset": "完成Done",
-      "bind": "copy_147_oled"
+      "bind": "copy_148_oled"
     },
     {
       "type": "container",
@@ -10469,7 +10522,7 @@
     },
     {
       "type": "container",
-      "parent": 808,
+      "parent": 812,
       "x": 10,
       "y": 9,
       "w": 24,
@@ -10481,7 +10534,7 @@
     },
     {
       "type": "label",
-      "parent": 808,
+      "parent": 812,
       "x": 10,
       "y": 9,
       "w": 24,
@@ -10496,7 +10549,7 @@
     },
     {
       "type": "label",
-      "parent": 808,
+      "parent": 812,
       "x": 44,
       "y": 0,
       "w": 346,
@@ -10511,7 +10564,7 @@
     },
     {
       "type": "layer",
-      "parent": 808,
+      "parent": 812,
       "x": 44,
       "y": 0,
       "w": 346,
@@ -10522,7 +10575,7 @@
     },
     {
       "type": "label",
-      "parent": 812,
+      "parent": 816,
       "x": 0,
       "y": 0,
       "w": 346,
@@ -10548,7 +10601,7 @@
     },
     {
       "type": "container",
-      "parent": 814,
+      "parent": 818,
       "x": 340,
       "y": 4,
       "w": 64,
@@ -10559,7 +10612,7 @@
     },
     {
       "type": "container",
-      "parent": 814,
+      "parent": 818,
       "x": 328,
       "y": 48,
       "w": 88,
@@ -10571,7 +10624,7 @@
     },
     {
       "type": "label",
-      "parent": 814,
+      "parent": 818,
       "x": 328,
       "y": 53,
       "w": 88,
@@ -10597,7 +10650,7 @@
     },
     {
       "type": "container",
-      "parent": 818,
+      "parent": 822,
       "x": 76,
       "y": 468,
       "w": 64,
@@ -10608,7 +10661,7 @@
     },
     {
       "type": "container",
-      "parent": 818,
+      "parent": 822,
       "x": 64,
       "y": 428,
       "w": 88,
@@ -10620,7 +10673,7 @@
     },
     {
       "type": "label",
-      "parent": 818,
+      "parent": 822,
       "x": 64,
       "y": 433,
       "w": 88,

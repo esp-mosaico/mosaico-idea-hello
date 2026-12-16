@@ -226,6 +226,9 @@ static void save_preferences(void)
     if (err == ESP_OK) {
         err = nvs_set_u32(handle, "prefs", packed);
         if (err == ESP_OK) {
+            err = nvs_set_u32(handle, "auto_sleep_s", p->auto_sleep_seconds);
+        }
+        if (err == ESP_OK) {
             err = nvs_commit(handle);
         }
         nvs_close(handle);
@@ -390,10 +393,19 @@ factory_preferences_t factory_power_load_preferences(void)
     if (nvs_open_from_partition("sysmeta", "factory_ui", NVS_READONLY, &handle) == ESP_OK) {
         uint32_t packed;
         if (nvs_get_u32(handle, "prefs", &packed) == ESP_OK && (packed & 0xFFFE0000U) == 0xF1000000U) {
-            const factory_preferences_t saved = {.brightness = packed & 255U, .volume = (packed >> 8) & 255U, .eco = (packed >> 16) & 1U};
+            const factory_preferences_t saved = {
+                .brightness = packed & 255U,
+                .volume = (packed >> 8) & 255U,
+                .eco = (packed >> 16) & 1U,
+                .auto_sleep_seconds = preferences.auto_sleep_seconds,
+            };
             if (factory_preferences_valid(&saved)) {
                 preferences = saved;
             }
+        }
+        uint32_t timeout;
+        if (nvs_get_u32(handle, "auto_sleep_s", &timeout) == ESP_OK) {
+            (void)factory_preferences_set(&preferences, FACTORY_SETTING_AUTO_SLEEP, timeout);
         }
         nvs_close(handle);
     }

@@ -37,6 +37,7 @@ typedef enum {
     FACTORY_SETTING_BRIGHTNESS,
     FACTORY_SETTING_VOLUME,
     FACTORY_SETTING_ECO,
+    FACTORY_SETTING_AUTO_SLEEP,
 } factory_setting_t;
 
 /** Effective sleep policy and transition state. */
@@ -53,6 +54,7 @@ typedef struct {
     uint8_t brightness; /**< Normal brightness from 10 to 100 percent. */
     uint8_t volume;     /**< Playback volume from 0 to 100 percent. */
     bool eco;           /**< Apply the eco brightness limit. */
+    uint8_t auto_sleep_seconds; /**< Battery-only home timeout. Zero disables it. */
 } factory_preferences_t;
 
 /** Debouncer state and event generations for one physical key. */
