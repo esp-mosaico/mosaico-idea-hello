@@ -60,7 +60,7 @@ GSP 控制器与串行硬件 worker。公共 API 在 `include/app_factory.h`，�
 
 - 文件浏览/容量统计只读，保留卷几何，不自动格式化/扩容。每目录最多 24 项、名称小于 64 B，只显示名称/类型/大小，支持目录与父级；不打开/删除文件，旧删除命令仅兼容拒绝。目录失败清旧条目，不覆盖电源设置。
 - 只读统计用目录元数据和 CTZ 索引，不扫描文件数据；探针卸载后 VFS 接管，同次挂载复用，主动刷新重挂/统计。文件名/路径复用 18 px 字库。
-- 唯一写入口为确认的 IDEA 保存，worker 先释放只读挂载，再独占可写挂载，结束卸载。可写挂载不扫描容量使用量，只读取得旧卷几何以兼容更大的当前 FTL 容量；几何读取失败仍尝试标准挂载，不格式化或扩容。统计未知不能当空卷。`FACTORY_IDEA_FREE_BYTES_UNKNOWN` 只跳过容量预检，ENOSPC、flush/fsync/关闭/校验错误仍中止，不能删除其他 IDEA 腾空间。
+- 本机 IDEA 保存经确认后由 worker 执行，worker 先释放只读挂载，再独占可写挂载，结束卸载。可写挂载不扫描容量使用量，只读取得旧卷几何以兼容更大的当前 FTL 容量；几何读取失败仍尝试标准挂载，不格式化或扩容。统计未知不能当空卷。`FACTORY_IDEA_FREE_BYTES_UNKNOWN` 只跳过容量预检，ENOSPC、flush/fsync/关闭/校验错误仍中止，不能删除其他 IDEA 腾空间。
 - LittleFS 使用不带 release 的借用 blockdev 视图，物理 NAND 由 worker 唯一持有并释放，避免挂载/格式化的早期与后期失败对所有权处理不同。底层分层驱动的 release 即使失败也会消耗句柄，重试只能继续清理 SPI，不再释放旧指针。
 - 借用视图增加最多 64 页、128 KiB PSRAM 的逻辑读缓存，减少 CTZ 索引的重复 NAND 读取；分配失败退回直读。写、擦除、ioctl、sync 在转发前失效缓存，包括失败路径；不缓存写入数据。新副本校验前再次清空读缓存，卸载成功后释放，仍由同一个 worker 串行使用。
 - 仅本次保存失败后提供「格式化 NAND Flash」，二次确认清空全部 NAND 后格式化、挂载并自动重试；取消回失败页。初始确认、保存中、成功、仅 NVS 标记失败及副本已提交后的卸载失败均不提供格式化，前后端同时拒绝。保存期间禁止导航/息屏和触屏穿透，结束恢复页面所有权。
@@ -72,5 +72,12 @@ GSP 控制器与串行硬件 worker。公共 API 在 `include/app_factory.h`，�
 - 仅显式保存或完整校验后复用成功、且 NAND 卸载成功后，worker 清除 `sysmeta/settings/language` 与 `sysmeta/vibe_prefs/lang`，将 `onboarding` 置为 LANGUAGE_REQUIRED；本次语言和其他偏好保持有效，下次启动重新选语言。启动时的副本身份检查不清语言。清除失败按状态标记失败报告，已验证副本保留且禁止以此格式化；普通重试重新校验副本并重试清除。
 - 进度按实际复制到 90%，完整校验 95%、提交 99%，保存与卸载成功才 100%。捕获、复制及完整读回均累计工作 20 ms 后让 CPU；固定 SHA 的完整性核心只在 build 目录生成让出调度的私有副本，不改共享 Utils。阶段日志只记结果/耗时/路径/errno，不输出文件内容。
 - 保存测试接口为 Iris RPC `0x4641/7`：空载荷只读状态，单字节 `01` 异步触发一次普通保存，无需 BOOT/确认弹窗；其余载荷全部拒绝，不提供格式化。复用 UI 的 worker 入队、页所有权、忙碌/睡眠/EEPROM/清理检查及 PM 锁。返回 `phase/busy/checked/saved/reused/copy_saved/generation/completed/total/error/elapsed_ms`；以 `busy=0` 和新的 `generation` 判定完成，错误还需核对 `error`。`elapsed_ms` 从入队计到卸载、页面恢复结束，完成后冻结，重复保存仍先完整读回旧包。RPC 不强制显示确认弹窗，设备页面与物理 BOOT 流程保持原有行为。
+
+### USB 文件服务和空白 NAND 初始化
+
+- USB Iris 会话在首页或设置页自动挂载 `/nand`。Workbench 使用与 Vibe Mode 相同的 `nand` 卷和相对路径。挂载期间返回 BUSY，挂载失败返回 I/O 错误。切换到相机等硬件页、断开会话或开始本机 IDEA 保存时，如果已有文件请求获准访问，worker 先停止 Iris 并释放文件句柄，再卸载 NAND，随后恢复 USB 服务。主机可能短暂重连。
+- Iris RPC `0x4642/1` 的空载荷查询状态，单字节 `01` 提交初始化请求。响应为 `phase/generation/error/mounted`，阶段依次定义为 `0` 空闲、`1` 排队、`2` 运行、`3` 就绪、`4` 失败。轮询同一 `generation` 的终态，`mounted` 是当前卷是否已发布。已有有效卷直接就绪，重复请求不重建。其他载荷拒绝。
+  使用 workspace 的 `mosaico.py rpc 0x4642 1 --device-id "$DEVICE_ID" --payload-hex 01` 提交，去掉 `--payload-hex 01` 查询。
+- 初始化只在物理检查通过后创建 LittleFS。逐个检查可用块的页数据和页使用标记，保留已标坏的块。读错误、非空介质或无法确认的几何都会拒绝初始化。挂载失败本身不会触发写入，现有板上确认格式化入口仍用于本机恢复。
 
 检查入口：`python3 -B tools/check.py --files 本次改动路径`；共享源中的局部修改用 `--test NAME`，`--plan` 仅查看。`storage_interop` 可用 `FACTORY_COMPAT_LITTLEFS` 指定对照源码；模拟保存/故障注入只在主机临时目录，实机保存、断电及 Vibe 恢复须单独验收。

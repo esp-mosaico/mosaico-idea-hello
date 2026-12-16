@@ -15,6 +15,7 @@
 #include "app_display.h"
 #include "app_factory.h"
 #include "factory_input.h"
+#include "factory_usb_nand.h"
 
 static const char *TAG = "hello_mosaico";
 
@@ -133,6 +134,7 @@ void app_main(void)
     }
     boot_stage("visible UI", &previous);
     ESP_ERROR_CHECK_WITHOUT_ABORT(factory_input_register(s_application.ui));
+    ESP_ERROR_CHECK_WITHOUT_ABORT(factory_usb_nand_register());
     atomic_store(&s_application.ready, true);
     ESP_LOGI(TAG, "Hello Mosaico UI ready");
     const int64_t visible_at = previous;

@@ -156,6 +156,8 @@ void factory_hw_eeprom_operation(bool write, uint32_t target);
 void factory_hw_file_completion_locked(factory_command_t command, bool ok);
 void factory_hw_file_completion(factory_command_t command, bool ok);
 bool factory_hw_nand_scan(bool refresh_storage);
+bool factory_hw_usb_nand_poll(bool allowed);
+void factory_hw_usb_nand_shutdown(void);
 void factory_hw_nand_select(uint32_t index);
 void factory_hw_nand_up(void);
 void factory_hw_idea_check_startup(void);

@@ -33,7 +33,7 @@ idf.py --preview -B build build
 python -B tools/check_dependencies.py --lock dependencies.lock
 ```
 
-Reuse the build directory and resolved components for incremental builds. Configuration defaults are in `sdkconfig.defaults` and `sdkconfig.application.defaults`. A reused `build/sdkconfig` can override them. Check that it targets ESP32-S31, uses `CONFIG_BOOTLOADER_LOG_LEVEL_NONE=y`, and leaves `CONFIG_APP_PROJECT_VER_FROM_CONFIG` disabled. When changing checkout paths, rerun `idf.py --preview -B build update-dependencies`.
+Reuse the build directory and resolved components for incremental builds. Configuration defaults are in `sdkconfig.defaults` and `sdkconfig.application.defaults`. A reused `build/sdkconfig` can override them. Check that it targets ESP32-S31, uses `CONFIG_BOOTLOADER_LOG_LEVEL_NONE=y`, sets `CONFIG_ESP_IRIS_MAX_RPC_HANDLERS=14` (required for the USB NAND RPC), and leaves `CONFIG_APP_PROJECT_VER_FROM_CONFIG` disabled. When changing checkout paths, rerun `idf.py --preview -B build update-dependencies`.
 
 The build places verified driver backports in the build directory. See [component integration](components.md) for the hardware and lifecycle requirements. The application uses SPI3 for LCD and SPI2 for NAND. The checked-in UI and IDEA assets are validated during the build. Set `-DFACTORY_ENFORCE_SIZE_BUDGET=ON` to check image size budgets.
 

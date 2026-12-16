@@ -10,6 +10,9 @@
 #include "esp_check.h"
 #include "esp_littlefs.h"
 #include "esp_log.h"
+#include "esp_nand_blockdev.h"
+#include "freertos/FreeRTOS.h"
+#include "freertos/task.h"
 #include "esp_heap_caps.h"
 #include "spi_nand_flash.h"
 #include "mosaico_nand_extension.h"
@@ -116,11 +119,8 @@ static void trace_nand_head(void)
     heap_caps_free(buffer);
 }
 
-static esp_err_t mount_volume(bool writable, bool format)
+static esp_err_t open_nand_bus(spi_nand_flash_config_t *nand)
 {
-    if (storage.mounted && !format) {
-        return storage.writable == writable ? ESP_OK : ESP_ERR_INVALID_STATE;
-    }
     ESP_RETURN_ON_ERROR(factory_storage_close(), TAG, "Clean up previous NAND attempt");
     ESP_RETURN_ON_ERROR(release_pin(BSP_NAND_HOLD), TAG, "Release NAND HOLD");
     ESP_RETURN_ON_ERROR(release_pin(BSP_NAND_WP), TAG, "Release NAND WP");
@@ -140,12 +140,23 @@ static esp_err_t mount_volume(bool writable, bool format)
     };
     ESP_RETURN_ON_ERROR(spi_bus_initialize(BSP_NAND_SPI_HOST, &bus, SPI_DMA_CH_AUTO), TAG, "Initialize NAND SPI bus");
     storage.bus_initialized = true;
-    esp_err_t err = spi_bus_add_device(BSP_NAND_SPI_HOST, &device, &storage.spi);
+    ESP_RETURN_ON_ERROR(spi_bus_add_device(BSP_NAND_SPI_HOST, &device, &storage.spi),
+                        TAG, "Add NAND SPI device");
+    *nand = (spi_nand_flash_config_t) {
+        .device_handle = storage.spi, .gc_factor = 0,
+        .io_mode = io_mode, .flags = SPI_DEVICE_HALFDUPLEX, .poll_short_commands = true,
+    };
+    return ESP_OK;
+}
+
+static esp_err_t mount_volume(bool writable, bool format)
+{
+    if (storage.mounted && !format) {
+        return storage.writable == writable ? ESP_OK : ESP_ERR_INVALID_STATE;
+    }
+    spi_nand_flash_config_t nand;
+    esp_err_t err = open_nand_bus(&nand);
     if (err == ESP_OK) {
-        spi_nand_flash_config_t nand = {
-            .device_handle = storage.spi, .gc_factor = 0,
-            .io_mode = io_mode, .flags = SPI_DEVICE_HALFDUPLEX, .poll_short_commands = true,
-        };
         err = spi_nand_flash_init_with_layers(&nand, &storage.blockdev);
     }
     uint64_t volume_bytes = 0, used_bytes = 0;
@@ -164,8 +175,8 @@ static esp_err_t mount_volume(bool writable, bool format)
         storage.volume.device_flags.read_only = !writable;
         volume_bytes = storage.blockdev->geometry.disk_size;
         if (writable) {
-            ESP_LOGI(TAG, "NAND save transport: mode=%d hz=%d bytes=%llu page=%u", io_mode,
-                     device.clock_speed_hz, (unsigned long long)volume_bytes,
+            ESP_LOGI(TAG, "NAND save transport: mode=%d hz=%d bytes=%llu page=%u", nand.io_mode,
+                     BSP_NAND_FLASH_DEFAULT_CLOCK_HZ, (unsigned long long)volume_bytes,
                      (unsigned)storage.blockdev->geometry.read_size);
             ESP_LOGI(TAG, "NAND logical cache: pages=%u bytes=%u", (unsigned)storage.cache.count,
                      (unsigned)(storage.cache.count * storage.cache.page_size));
@@ -227,6 +238,60 @@ esp_err_t factory_storage_mount(void)
 esp_err_t factory_storage_mount_for_idea_save(void)
 {
     return mount_volume(true, false);
+}
+
+/* Probe physical data and the driver's OOB page-used marker. Dhara returns
+ * all-FF for unmapped sectors, including after losing a damaged map. */
+static esp_err_t verify_erased_nand(esp_blockdev_handle_t raw)
+{
+    const size_t page = raw->geometry.read_size;
+    const size_t block = raw->geometry.erase_size;
+    const uint64_t size = raw->geometry.disk_size;
+    if (!page || !block || block % page || !size || size % block || size / page > UINT32_MAX) {
+        return ESP_ERR_INVALID_SIZE;
+    }
+    uint8_t *data = heap_caps_malloc(page, MALLOC_CAP_DMA);
+    if (!data) return ESP_ERR_NO_MEM;
+
+    esp_err_t err = ESP_OK;
+    bool checked = false;
+    for (uint64_t base = 0; base < size && err == ESP_OK; base += block) {
+        esp_blockdev_cmd_arg_is_bad_block_t bad = {.num = (uint32_t)(base / block)};
+        err = raw->ops->ioctl(raw, ESP_BLOCKDEV_CMD_IS_BAD_BLOCK, &bad);
+        if (err == ESP_OK && !bad.status) {
+            for (uint64_t offset = base; offset < base + block && err == ESP_OK; offset += page) {
+                esp_blockdev_cmd_arg_is_free_page_t free_page = {.num = (uint32_t)(offset / page)};
+                err = raw->ops->ioctl(raw, ESP_BLOCKDEV_CMD_IS_FREE_PAGE, &free_page);
+                if (err == ESP_OK && !free_page.status) err = ESP_ERR_INVALID_STATE;
+                if (err == ESP_OK) err = raw->ops->read(raw, data, page, offset, page);
+                if (err != ESP_OK) break;
+                checked = true;
+                for (size_t i = 0; i < page; ++i) {
+                    if (data[i] != 0xff) {
+                        err = ESP_ERR_INVALID_STATE;
+                        break;
+                    }
+                }
+            }
+        }
+        vTaskDelay(1);
+    }
+    heap_caps_free(data);
+    return err == ESP_OK && !checked ? ESP_ERR_NOT_FOUND : err;
+}
+
+esp_err_t factory_storage_initialize_blank(void)
+{
+    if (factory_storage_mount_for_idea_save() == ESP_OK) return ESP_OK;
+
+    spi_nand_flash_config_t nand;
+    esp_err_t err = open_nand_bus(&nand);
+    if (err == ESP_OK) err = nand_flash_get_blockdev(&nand, &storage.blockdev);
+    if (err == ESP_OK) err = verify_erased_nand(storage.blockdev);
+    const esp_err_t closed = factory_storage_close();
+    if (err != ESP_OK) return err;
+    if (closed != ESP_OK) return closed;
+    return mount_volume(true, true);
 }
 
 esp_err_t factory_storage_prepare_readback(void)

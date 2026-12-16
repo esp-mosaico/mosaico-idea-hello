@@ -19,13 +19,25 @@ extern "C" {
 esp_err_t factory_storage_mount(void);
 
 /**
- * @brief Open a writable /nand mount for an exclusive IDEA save transaction.
+ * @brief Open an exclusive writable /nand mount without scanning usage.
  *
  * The mount preserves the existing filesystem and skips the usage scan.
  *
  * @return ESP_OK on success, or a storage initialization or mount error.
  */
 esp_err_t factory_storage_mount_for_idea_save(void);
+
+/**
+ * @brief Mount a valid /nand volume or create one after verifying erased physical NAND.
+ *
+ * If an existing volume cannot be mounted, every non-bad physical page is checked for
+ * both its driver-reported free-page marker and all-0xFF payload before formatting.
+ * Any non-blank page, read error, invalid geometry, or all-bad device fails closed.
+ *
+ * @return ESP_OK on success, ESP_ERR_INVALID_STATE if non-blank, ESP_ERR_NOT_FOUND if no
+ *         good pages exist, or an initialization, read, or mount error.
+ */
+esp_err_t factory_storage_initialize_blank(void);
 
 /**
  * @brief Discard cached reads before verifying newly staged files.

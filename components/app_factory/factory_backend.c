@@ -451,9 +451,18 @@ static void worker(void *arg)
         const bool stop = factory_hw_backend.stop;
         const factory_page_t page = factory_hw_backend.state.page;
         const bool activity = factory_hw_backend.activity_requested;
+        const bool saving_idea = factory_hw_backend.idea_requested;
         factory_hw_state_unlock();
         if (stop) {
             break;
+        }
+        const bool usb_nand_allowed = !saving_idea && !factory_hw_backend.idea_cleanup_pending &&
+                                     (page == FACTORY_PAGE_HOME || page == FACTORY_PAGE_SETTINGS) &&
+                                     (factory_hw_backend.active_page == FACTORY_PAGE_HOME ||
+                                      factory_hw_backend.active_page == FACTORY_PAGE_SETTINGS);
+        if (!factory_hw_usb_nand_poll(usb_nand_allowed)) {
+            vTaskDelay(pdMS_TO_TICKS(50));
+            continue;
         }
         if (factory_hw_backend.idea_cleanup_pending) {
             if (factory_storage_close() != ESP_OK) { vTaskDelay(pdMS_TO_TICKS(50)); continue; }
@@ -461,9 +470,6 @@ static void worker(void *arg)
             factory_hw_backend.idea_cleanup_pending = false;
             factory_hw_state_unlock();
         }
-        factory_hw_state_lock();
-        const bool saving_idea = factory_hw_backend.idea_requested;
-        factory_hw_state_unlock();
         if (saving_idea) {
             factory_hw_idea_save_worker();
             vTaskDelay(pdMS_TO_TICKS(20));
@@ -526,6 +532,7 @@ static void worker(void *arg)
         const bool camera_busy = page == FACTORY_PAGE_CAMERA && factory_hw_backend.camera;
         vTaskDelay(audio_busy || camera_busy ? 1 : pdMS_TO_TICKS(20));
     }
+    factory_hw_usb_nand_shutdown();
     worker_release_resources();
     xSemaphoreGive(factory_hw_backend.done);
     vTaskDelete(NULL);

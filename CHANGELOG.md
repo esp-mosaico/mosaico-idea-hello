@@ -2,6 +2,7 @@
 
 ## 未发布
 
+- 通过 USB 提供与 Vibe Mode 兼容的 Iris `nand` 文件卷（首页/设置页自动挂载）及空白 NAND 初始化 RPC `0x4642/1`。
 - `merge-bin` 目标自动依赖并包含 `gsp-ui-apps-image`（`ui_apps.bin`），源码回退版本基线更新为 `0.1.5`。
 - 整理 `esp-mosaico/mosaico-idea-hello` 的构建说明、源码包和实机验收文档。ESP-IDF 工程名为 `hello_mosaico`。
 - 更新中文「加入社群」页的企业微信二维码。

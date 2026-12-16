@@ -9,6 +9,7 @@ idf_component_register(SRCS "app_factory.c" "factory_motion.c" "factory_backend.
         "backend/factory_backend_camera.c" "backend/factory_backend_modules.c"
         "backend/factory_backend_activity.c"
         "backend/factory_backend_eeprom.c" "backend/factory_backend_files.c" "backend/factory_backend_idea.c"
+        "backend/factory_usb_nand.c"
         "factory_diagnostics.c" "factory_eeprom_profiles.c" "factory_locale.c"
         "factory_idea_save.c" "factory_idea_device.c" "factory_camera_probe.c" ${_idea_core}
     INCLUDE_DIRS "include"

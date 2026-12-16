@@ -191,7 +191,7 @@ int main(void) {
 
 state = re.search(r'static struct \{.*?\} storage;', source, re.S).group(0)
 body = '\n'.join(function(name) for name in (
-    'factory_storage_close', 'mount_volume', 'factory_storage_mount',
+    'factory_storage_close', 'open_nand_bus', 'mount_volume', 'factory_storage_mount',
     'factory_storage_mount_for_idea_save', 'factory_storage_format_for_idea_save', 'factory_storage_info'))
 with tempfile.TemporaryDirectory(prefix='factory-storage-mount-') as name:
     temp = Path(name)
