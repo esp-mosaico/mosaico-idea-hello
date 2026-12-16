@@ -31,8 +31,8 @@
       "sha256": "34ded8afde50beac21d4c910155f864c658d16d868e2719241f0c4e598c6fe49"
     },
     "CHANGELOG.md": {
-      "bytes": 3582,
-      "sha256": "a3fe07a77e97b1b6f942058e24dd3617bca6b296c68b19c104309a5d63ca9fcb"
+      "bytes": 4810,
+      "sha256": "baa51ff0d1f4b6a8d20b3b244439be0b64cb3e7f8ea303830b8f7689f93639e1"
     },
     "CMakeLists.txt": {
       "bytes": 4490,
@@ -51,12 +51,12 @@
       "sha256": "7fa428303f64bb44772988a36a5cbb0e8c717c4906ec6566f5ff42941944bf3c"
     },
     "README.md": {
-      "bytes": 2661,
-      "sha256": "ec6a1a64a4fe653577a0fef92ebf4ae7fcb6ed4784e45459d703baf465587b2c"
+      "bytes": 2658,
+      "sha256": "9aacea60296f226b42d6d574677c5d181ac82f8932559963327cf7d40bf2d96b"
     },
     "README_CN.md": {
-      "bytes": 2599,
-      "sha256": "003d42e0ca05642653fd37b304e8942d36ff0416af15d8e57976f738c0b35c07"
+      "bytes": 2596,
+      "sha256": "b19a01454e70062f2b9734259b9ee14abc69188611dcbf3cd3320f20c77b6f2a"
     },
     "app/README.md": {
       "bytes": 571,
@@ -1118,9 +1118,13 @@
       "bytes": 1058,
       "sha256": "4dd8286fd6301c18506a1ac41a923ae46abbe088a45d53c69a4886fe61603864"
     },
+    "docs/releases/0.1.6.md": {
+      "bytes": 1279,
+      "sha256": "c264eb2efa773819a169943a996406f8684cdbbfed0daae95e17800bcbe4ef47"
+    },
     "docs/verification.md": {
-      "bytes": 9243,
-      "sha256": "96fcab8132ad161385e70a8f56dd2e4ec402812d1d5e0eeedaae3b1026aa12b9"
+      "bytes": 12449,
+      "sha256": "2dabe9cbffafb386020b7770f20576d9d0fe4133a75e0169d381d2e477100080"
     },
     "main/CMakeLists.txt": {
       "bytes": 1488,
@@ -1216,7 +1220,7 @@
     },
     "tools/cmake/version.cmake": {
       "bytes": 1999,
-      "sha256": "4290e441a8409936fe60f954b38f09739ba3d7a30255c58c1c97c1323d5d56fc"
+      "sha256": "a87b74777ac5d42806c9638adf931109eddbdbfc58c7637958816bb18bfbac49"
     },
     "tools/dependency-versions.json": {
       "bytes": 8415,
@@ -1351,8 +1355,8 @@
       "sha256": "980cdf0b7b63ebe6f6044e92b82a7f0bd2625b941b991c5df0220ca7201a046d"
     },
     "website/readme.md": {
-      "bytes": 2598,
-      "sha256": "57c86db6568432485b8786ad345e2d99faaad4a9ae897263f03e04833f53b51d"
+      "bytes": 3298,
+      "sha256": "712ea6645644c094999110d7d6b705225c8e5e2c00ccbc832d816ed4817691ca"
     }
   }
 }

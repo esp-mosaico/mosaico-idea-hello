@@ -2,11 +2,31 @@
 
 ## Release status
 
-Hello Mosaico 0.1.5 is under development for boards running compatible Vibe Mode. Results apply to the exact tested application, partition table and UI resource image.
+Hello Mosaico 0.1.6 is the current release candidate for boards running compatible Vibe Mode. Results apply to the exact tested application, partition table and UI resource image.
 
 Hello Mosaico builds with the pinned ESP32-S31 toolchain and Vibe Mode source. The IDEA bundle, size budgets, and standalone source archive passed offline checks. Public CI runs 36 host check groups with negative controls on Ubuntu 24.04, including an exact match against the partition table pinned by ESP-Mosaico Vibe.
 
 ## Device smoke test
+
+### 2026-12-16 (0.1.6)
+
+On 2026-12-16, one ESP-Mosaico (no optional modules attached, USB-powered) updated from Hello Mosaico 0.1.5 to Hello Mosaico 0.1.6 via `iris system-update` (29.6 s, 2,250,032 bytes written across `0x8000`, `0x210000`, and `0xf00000`) with the standard Vibe Hello World partition table and passed target health validation (`ui_ms=1230`, `crash_count=0`, `invalid_frames=0`). Host `tools/check.py ci` passed all 36 checks with negative controls enabled, plus `nand_quad` and `restart_lifecycle`.
+
+- `device-status` reported `app_version=0.1.6` and matched the exact built ELF SHA-256 (`free_internal` 121–126 KB, `min_free_internal` 81–85 KB, `free_spiram` ~13.2 MB, `task_stack_free_min_bytes=1052–1056`).
+- RPC `0x4642/1` returned `{"phase":0,"generation":0,"error":0,"mounted":1}` on an empty payload, rejected `0x02` with `0x102` (`ESP_ERR_INVALID_ARG`), and returned `{"phase":3,"generation":1,"error":0,"mounted":1}` idempotently on `0x01`.
+- With both USB CDC interfaces claimed, `GET /v2/.../files/volumes` exposed `nand` (`capabilities=511`) and root listing returned HTTP 200 with all 9 pre-existing entries intact.
+- Two 480×480 screenshots over the Iris data link confirmed the Chinese Home screen rendered with version `0.1.6` and the Settings screen rendered cleanly with the updated subtitle and `电池自动休眠` (`20 s`) label bounds (no overlap, clipping, missing glyphs, or tearing). Navigating Home → Help → Settings retained `mounted=1` with no USB reconnect (`usb_generation` unchanged).
+- Switching Home → Camera drained and unmounted the USB volume (`mounted=0`, `usb_generation` incremented from 2 to 4, file listing returned HTTP 409 `file_busy`); tapping Back returned to Home without another reconnect and restored `mounted=1`.
+- Shutdown-deadlock regression: immediately after listing `/nand` over USB (HTTP 200, admitting a file request), `iris restart` completed cleanly in 7.74 s without hanging, producing a new Boot ID, `crash_count=0`, `app_version=0.1.6`, `mounted=1`, and HTTP 200 root listing with the same 9 entries.
+- Not yet covered in this run: blank-NAND first-time formatting and mid-scan cancellation on hardware (the test board carried a valid non-empty volume), offline IDEA save, attached camera or interaction modules, English Settings-page screenshot, and battery-only automatic light sleep / visual CO5300 Idle-mode panel check. Intermittent macOS `HELLO` handshake timeouts occurred on initial endpoint claims after reboot and cleared on retry.
+
+| Verified artifact | SHA-256 |
+| --- | --- |
+| Application ELF (`hello_mosaico.elf`) | `f94b5f0d838f808d344d2bf78ba6157c4456797866ee0b25f097e7d0050a5686` |
+| Application binary (`hello_mosaico.bin`, 1,431,648 B) | `edda82ca7e40ee946006f7cd9a15d86a347b64491eed510f2294bd2932e56a3a` |
+| Installed partition-table sector (4,096 B) | `3c26b245870110b955f490e07fe047309b44b098c5adce18a449b1010bb2fd12` |
+| UI resource image (`ui_apps.bin`, 814,288 B) | `135df396b22577825fd8bfda8a2769402fbfac27ec0f9faa694fafccee82a376` |
+| System Update bundle (`hello-mosaico-v0.1.6.irisfw`, 1,219,783 B) | `2e88077ef515a0ff8bbc39e864029924d78ee1ad20dbdd499f8b3496058bf994` |
 
 ### 2026-12-16 (0.1.5)
 
@@ -71,7 +91,7 @@ Record the ELF SHA-256, partition-table SHA-256 and `ui_apps.bin` SHA-256 with r
 - Connect the interaction module on the right. Verify press, hold, release, the corresponding LEDs and reinsert the module three times. Verify automatic routing from home and that settings, help and recording keep their current page.
 - Test AI and BOOT, USB and battery wake, speaker playback, recording, and the file browser. Scan the group QR codes from the device display in both languages.
 
-For source and simulator checks see [Build and install](build.md). The [release notes](releases/0.1.4.md) summarize the feature changes.
+For source and simulator checks see [Build and install](build.md). The [release notes](releases/0.1.6.md) summarize the feature changes.
 
 ## Public repository
 

@@ -1,17 +1,24 @@
 # 更新日志
 
-## 未发布
+## 0.1.6 — 2026-12-16
 
-- 通过 USB 提供与 Vibe Mode 兼容的 Iris `nand` 文件卷（首页/设置页自动挂载）及空白 NAND 初始化 RPC `0x4642/1`。
-- `merge-bin` 目标自动依赖并包含 `gsp-ui-apps-image`（`ui_apps.bin`），源码回退版本基线更新为 `0.1.5`。
-- 整理 `esp-mosaico/mosaico-idea-hello` 的构建说明、源码包和实机验收文档。ESP-IDF 工程名为 `hello_mosaico`。
+以下为相对 0.1.4 的变化。发布正文和升级说明见 [0.1.6 发布说明](docs/releases/0.1.6.md)。
+
+- 新增首页空闲 15 秒自动进入 CO5300 硬件 AOD（Idle 模式，亮度上限 20%），息屏计时页保持 AOD，交互或唤醒时恢复正常模式与有效亮度。
+- 设置页新增「电池自动休眠」选项（15/20/30 秒或关闭，默认 20 秒），持久化到 `sysmeta/factory_ui`，仅在确认电池供电且未连 USB 时生效。
+- 通过 USB 提供与 Vibe Mode 兼容的 Iris `nand` 文件卷（首页/设置硬件页自动挂载）及空白 NAND 初始化 RPC `0x4642/1`。
+- 修复通过 USB 访问 `/nand` 后触发重启、`system-update` 或返回 Vibe Mode 时的死锁（避免关机路径在 worker 中调用 `esp_iris_stop()` 阻塞 Iris 协议线程，并保留仍在使用的挂载直至整机数字复位，同时避免取消 USB 自动下载复位标记）。
+- 空白 NAND 物理扫描改为支持每块前及格式化前取消（关机、离页、IDEA 保存或 USB 会话变更时返回 `ESP_ERR_NOT_FINISHED`），并在初始化排队/运行期间阻止本机切回 Vibe Mode。
+- `FACTORY_CMD_POWER_PROBE` 执行前先排空并卸载 USB NAND；收窄设置页相邻文本标签宽度避免英文边界重叠；`factory_preferences_valid()` 补齐 `auto_sleep_seconds` 范围校验。
+- `merge-bin` 目标自动依赖并包含 `gsp-ui-apps-image`（`ui_apps.bin`），源码回退版本更新为 `0.1.6`。
+- 整理 `esp-mosaico/mosaico-idea-hello` 的构建说明、源码包、双语 README 链接格式与实机验收文档。ESP-IDF 工程名为 `hello_mosaico`。
 - 更新中文「加入社群」页的企业微信二维码。
 - IDEA 更新沿用 ESP-Mosaico 的标准分区布局，保留 `0x210000` 的应用分区和 `0xf00000` 的 UI 分区，方便切换回其他 IDEA。
 - BSP 固定到 `5674ab1`，LCD 使用 SPI3 / 40 MHz，NAND 使用 SPI2 / QIO 80 MHz。NAND/Dhara 使用 BSP 实现。
 - 当前 IDEA 成功保存或验证后复用时，下次启动重新选择语言。当前会话沿用已选语言。
 - 右侧模块描述符长读多次 CRC 失败时改用短读重试，通过完整 CRC 校验后才接受。实机状态见[验证](docs/verification.md)。
 
-## 0.1.4 — 待发布
+## 0.1.4
 
 以下为相对 0.1.3 的变化。发布正文和升级说明见 [0.1.4 发布说明](docs/releases/0.1.4.md)。
 
