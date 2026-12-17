@@ -9,10 +9,11 @@ from test_idea_device import HEADERS
 
 ROOT = Path(__file__).resolve().parents[4]
 sys.path.insert(0, str(ROOT / 'tools'))
-from factory_paths import utils_root
+from factory_paths import vibe_mode_root
 
 TEST = r'''
 #include "esp_timer.h"
+#include "factory_ideas.h"
 #include "ideas_package.h"
 #include "freertos/task.h"
 #include "psa/crypto.h"
@@ -49,14 +50,14 @@ int main(int argc, char **argv) {
     fail_at = 3; chunks = 0;
     assert(ideas_hash_file_progress(argv[1], sizeof(data), digest, progress, NULL) == ESP_FAIL);
     fail_at = 0; fail_update_at = crypto_updates + 3;
-    assert(ideas_hash_file_progress(argv[1], sizeof(data), digest, NULL, NULL) == ESP_FAIL && !crypto_live);
+    assert(ideas_hash_file_progress(argv[1], sizeof(data), digest, NULL, NULL) == FACTORY_IDEAS_ERR_HASH && !crypto_live);
     puts("IDEA integrity: PASS (full bytes/SHA, bounded yielding, wrong length/digest, cancellation and crypto cleanup)");
 }
 '''
 
 
 def main():
-    upstream = utils_root() / 'vibe-mode/components/app_ideas'
+    upstream = vibe_mode_root() / 'vibe-mode/components/app_ideas'
     original = upstream / 'src/ideas_integrity.c'
     openssl = Path(os.environ.get('OPENSSL_ROOT_DIR', '/opt/homebrew/opt/openssl@3'))
     with tempfile.TemporaryDirectory(prefix='factory-idea-integrity-') as directory:
@@ -65,6 +66,7 @@ def main():
             path = temp / name; path.parent.mkdir(parents=True, exist_ok=True)
             path.write_text(HEADERS[name])
         (temp / 'esp_timer.h').write_text('#include <stdint.h>\nint64_t esp_timer_get_time(void);\n')
+        (temp / 'esp_log.h').write_text('#pragma once\n#define ESP_LOGE(...) ((void)0)\n#define ESP_LOGW(...) ((void)0)\n')
         (temp / 'test.c').write_text(TEST)
         llvm = Path('/opt/homebrew/opt/llvm/bin/clang')
         cc = os.environ.get('CC') or (str(llvm) if llvm.is_file() else 'cc')
@@ -72,7 +74,7 @@ def main():
         binary = temp / 'test'
         command = [cc, *sdk, '-std=c11', '-DESP_PLATFORM', '-Wall', '-Wextra', '-Werror',
                    '-fsanitize=address,undefined', '-fno-sanitize-recover=all',
-                   f'-I{temp}', f'-I{upstream / "private"}', f'-I{openssl / "include"}',
+                   f'-I{temp}', f'-I{upstream / "include"}', f'-I{upstream / "private"}', f'-I{openssl / "include"}',
                    str(temp / 'test.c'), f'-L{openssl / "lib"}', '-lcrypto', '-o', str(binary)]
         subprocess.run([*command, str(original)], check=True)
         subprocess.run([str(binary), str(temp / 'payload')], check=True)

@@ -81,3 +81,23 @@ ret=7; recycle_and_out: recycle_trans(color_ctx,trans); return ret; }\n'''
         result = subprocess.run([str(exe)], capture_output=True)
         assert bool(result.returncode) == negative, result.stderr.decode()
 print('Display power: PASS (overlapping jobs, delayed EOF, failure cleanup, pinned source)')
+
+dma_spec = importlib.util.spec_from_file_location(
+    'display_dma', root / 'components/app_display/tools/patch_display_dma.py')
+dma_patcher = importlib.util.module_from_spec(dma_spec)
+dma_spec.loader.exec_module(dma_patcher)
+paths_spec = importlib.util.spec_from_file_location('factory_paths', root / 'tools/factory_paths.py')
+factory_paths = importlib.util.module_from_spec(paths_spec)
+paths_spec.loader.exec_module(factory_paths)
+bsp_display = (factory_paths.bsp_root() / 'components/esp-mosaico-bsp/onboard/display.c').read_bytes()
+bsp_patched = dma_patcher.patch(bsp_display)
+assert 'io_config.flags.psram_dma_direct = false;' in bsp_patched
+assert 'io_config.flags.psram_dma_direct = true;' not in bsp_patched
+assert bsp_patched.replace('io_config.flags.psram_dma_direct = false;', 'io_config.flags.psram_dma_direct = true;', 1) == bsp_display.decode()
+try:
+    dma_patcher.patch(bsp_display + b'\n')
+except ValueError:
+    pass
+else:
+    raise AssertionError('Unreviewed BSP display.c was accepted')
+print('Display DMA: PASS (psram_dma_direct disabled, pinned BSP source)')

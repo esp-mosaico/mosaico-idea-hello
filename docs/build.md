@@ -9,9 +9,10 @@ Use Python 3.10 or later and the ESP-IDF toolchain for **ESP32-S31**. The exact 
 | Environment variable | Checkout |
 | --- | --- |
 | `IDF_PATH` | [ESP-IDF](https://github.com/espressif/esp-idf) at `7b9cc1ac79f865983f59bb8ff3ff43eb74ff1dbe` with the camera patch below |
-| `ESP_MOSAICO_VIBE` | [ESP-Mosaico Vibe workspace](https://github.com/esp-mosaico/esp-mosaico-vibe) at `d6aa4a8d3277b0c7ad3d38e54c403f2388814d1e` |
-| `MOSAICO_BSP_ROOT` | [ESP-Mosaico BSP](https://github.com/esp-mosaico/esp-mosaico-bsp) at `5674ab1f4cc250350d02e0f03c409b1877c954ca` |
-| `MOSAICO_UTILS_ROOT` | Vibe Mode source at `d948d17d7f32e52688833989d91de9e794d69d65`, including `mosaico-tools/`, `ESP-Iris/` and `vibe-mode/components/app_ideas/` |
+| `ESP_MOSAICO_VIBE` | [ESP-Mosaico Vibe workspace](https://github.com/esp-mosaico/esp-mosaico-vibe) at `9c647e224a7afd3c61de50a2c947eb2331ea1395` |
+| `MOSAICO_BSP_ROOT` | [ESP-Mosaico BSP](https://github.com/esp-mosaico/esp-mosaico-bsp) at `92216013548b15d39ee760a7fe7cd3d86a55f2f3` |
+| `MOSAICO_UTILS_ROOT` | ESP-Mosaico Utils at `6dd96954673960832a04c0d0b315a72cff4a69e6`, including `mosaico-tools/` and `ESP-Iris/` |
+| `MOSAICO_VIBE_MODE_ROOT` | Vibe Mode source at `4e09cedbc2a650a4ab81b7cb2eaad1c3fb2af5fd`, including `vibe-mode/components/app_ideas/` |
 
 The pinned Vibe Mode source provides the Recovery adapter, Iris and IDEA save implementation. Building the IDEA requires access to this checkout. The browser preview and public CI checks run without it.
 
@@ -24,7 +25,7 @@ git -C "$IDF_PATH" apply "$PWD/tools/patches/esp-idf-7b9-camera-tail.patch"
 
 ## Build firmware
 
-Set the four paths above to absolute checkout paths and initialize the Vibe workspace's Utils submodule. Run from this repository:
+Set the paths above to absolute checkout paths and initialize the Vibe workspace's Utils and BSP submodules (or let `MOSAICO_UTILS_ROOT` and `MOSAICO_BSP_ROOT` resolve from `ESP_MOSAICO_VIBE`). Run from this repository:
 
 ```sh
 . "$IDF_PATH/export.sh"
@@ -65,7 +66,7 @@ python "$ESP_MOSAICO_VIBE/mosaico.py" --workspace "$ESP_MOSAICO_VIBE" iris logs 
   --project "$PWD" --device-id "$DEVICE_ID" --timeout 20
 ```
 
-After the update, confirm the language picker or home screen appears. The application logs `Hello Mosaico UI ready` when the controller is running. For a device that needs base firmware first, see the [Vibe workspace update methods](https://github.com/esp-mosaico/esp-mosaico-vibe/blob/d6aa4a8d3277b0c7ad3d38e54c403f2388814d1e/docs/mosaico-cli.md#select-an-update-method).
+After the update, confirm the language picker or home screen appears. The application logs `Hello Mosaico UI ready` when the controller is running. For a device that needs base firmware first, see the [Vibe workspace update methods](https://github.com/esp-mosaico/esp-mosaico-vibe/blob/9c647e224a7afd3c61de50a2c947eb2331ea1395/docs/mosaico-cli.md#select-an-update-method).
 
 ## Vibe workspace and Ideas listing
 
@@ -100,7 +101,7 @@ CC=clang CXX=clang++ python3 -B tools/check.py ci
 
 For code changes, select the checks for the affected files or behavior using the [contribution guide](../CONTRIBUTING.md#verify-the-change). Tests that compile SDK or registry code use `IDF_PATH` and `FACTORY_MANAGED_COMPONENTS` when set.
 
-For the native simulator, use a Python environment with [esp-gsp-tools](https://pypi.org/project/esp-gsp-tools/) and obtain the `espressif/esp-gsp` 1.5.1 component. The project pins compiler 0.6.1 and runtime 1.5.1. With the component resolved under `managed_components/`, run:
+For the native simulator, use a Python environment with [esp-gsp-tools](https://pypi.org/project/esp-gsp-tools/) and obtain the `espressif/esp-gsp` 1.12.1 component. The project pins compiler 0.13.0 and runtime 1.12.1. With the component resolved under `managed_components/`, run:
 
 ```sh
 python -B tools/verify_factory_ui.py --project . --scenario smoke --build

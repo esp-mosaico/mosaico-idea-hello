@@ -1,5 +1,15 @@
 # 更新日志
 
+## 0.1.7 — 2026-12-17
+
+以下为相对 0.1.6 的变化。发布正文和升级说明见 [0.1.7 发布说明](docs/releases/0.1.7.md)。
+
+- 升级上游工作区与子模块依赖：`esp-mosaico-vibe` 至 `9c647e2`、`esp-mosaico-utils` 至 `6dd9695`、`esp-mosaico-bsp` 至 `9221601`；新增 `MOSAICO_VIBE_MODE_ROOT`（固定到 `4e09cedb`）以适配从 `esp-mosaico-utils` 拆出的 `vibe-mode/components/app_ideas/`（保留旧合并布局回退），并在根 `CMakeLists.txt` 显式挂入 `MOSAICO_ESP_IRIS_ROOT`。
+- 升级工具链与 Registry 组件：`espressif/esp-gsp` `1.5.1` → `1.12.1`（`gspc` `0.6.1` → `0.13.0`、`sim` `1.5.1` → `1.12.1`）、`espressif/esp_display_present` `1.2.0` → `1.2.4`、`espressif/esp_codec_dev` `1.6.2` → `2.0.0-rc1`（新增未链接传递依赖 `espressif/usb_host_uac` `1.5.1`）。因 `ui_apps.bin` 编译器与格式变更且系统契约升级，安装需使用 `iris system-update`（要求设备 Vibe Mode `>= 0.3.0`）。
+- 修复升级 BSP `9221601`（`d9774e5` 默认启用 `psram_dma_direct = true`）后 ESP32-S31 在 DFS（40–320 MHz）下 CO5300 40 MHz QSPI 出现紫色/绿色细横纹与整行水平偏移的问题：通过 `components/app_display/tools/patch_display_dma.py`（SHA-256 锁定）在构建期私有副本中将 `io_config.flags.psram_dma_direct` 恢复为 `false`，继续经由内部 SRAM DMA 缓冲中转，同时保持共享 BSP 不被修改。
+- 适配 `esp-gsp 1.6+` 原生模拟器：`components/app_factory/host/CMakeLists.txt` 为新增的 `factory_backend_module` 共享库目标同步配置 `FACTORY_APP_VERSION`、链接库与 `CMAKE_POSITION_INDEPENDENT_CODE ON`，并更新 `tools/verify_factory_ui.py` 与离线 `app_ideas` 主机测试。
+- 适配 `esp-gsp 1.12.1` 默认链接能力带来的应用体积增长，将 `tools/firmware-size-budget.json` 软上限调整为 `1792 KiB`（应用）/ `832 KiB`（UI）/ `2560 KiB`（总计）；源码回退版本更新为 `0.1.7`。
+
 ## 0.1.6 — 2026-12-16
 
 以下为相对 0.1.4 的变化。发布正文和升级说明见 [0.1.6 发布说明](docs/releases/0.1.6.md)。

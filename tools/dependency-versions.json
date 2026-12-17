@@ -2,10 +2,10 @@
   "schema": 1,
   "framework": {
     "url": "https://github.com/esp-mosaico/esp-mosaico-vibe.git",
-    "commit": "d6aa4a8d3277b0c7ad3d38e54c403f2388814d1e"
+    "commit": "9c647e224a7afd3c61de50a2c947eb2331ea1395"
   },
   "utils": {
-    "commit": "d948d17d7f32e52688833989d91de9e794d69d65",
+    "commit": "6dd96954673960832a04c0d0b315a72cff4a69e6",
     "bundled_components": {
       "esp_iris": {
         "version": "0.2.0",
@@ -13,9 +13,12 @@
       }
     }
   },
+  "vibe_mode": {
+    "commit": "4e09cedbc2a650a4ab81b7cb2eaad1c3fb2af5fd"
+  },
   "bsp": {
     "url": "https://github.com/esp-mosaico/esp-mosaico-bsp.git",
-    "commit": "5674ab1f4cc250350d02e0f03c409b1877c954ca",
+    "commit": "92216013548b15d39ee760a7fe7cd3d86a55f2f3",
     "bundled_components": {
       "espressif/spi_nand_flash": {
         "version": "1.4.4",
@@ -49,8 +52,8 @@
     }
   },
   "gsp_tools": {
-    "gspc": "0.6.1",
-    "sim": "1.5.1"
+    "gspc": "0.13.0",
+    "sim": "1.12.1"
   },
   "registry": {
     "espressif/bmi270_sensor": {
@@ -74,20 +77,20 @@
       "component_hash": "351350613ceafba240b761b4ea991e0f231ac7a9f59a9ee901f751bddc0bb18f"
     },
     "espressif/esp-gsp": {
-      "version": "1.5.1",
-      "component_hash": "595b3b435cc42c830dae327de8944a4d78002133ca9c013729fa04b777c63945"
+      "version": "1.12.1",
+      "component_hash": "728834f1c2e2a79ab7aa1540aac9a5df3a7be2a0fa017afcada29daac377fdae"
     },
     "espressif/esp_cam_sensor": {
       "version": "2.6.0",
       "component_hash": "0dd6634a71cc8756f0e46c961476304a23a82db4f4c4deb8aecfa30161d2185c"
     },
     "espressif/esp_codec_dev": {
-      "version": "1.6.2",
-      "component_hash": "4779f31a3ba3f9b38aee1afe6ccb9ba8f6108dc3a6e77d39d7d714e9a215371b"
+      "version": "2.0.0-rc1",
+      "component_hash": "ead7d18e7a3f7388031b159ce44400cfbee6ae841d0ee454bf56d8413f0d9e77"
     },
     "espressif/esp_display_present": {
-      "version": "1.2.0",
-      "component_hash": "62a9adc2e438164bd65ed432ac48604238cd41978fff3890b8d1b6743966fcde"
+      "version": "1.2.4",
+      "component_hash": "3d0e6dcb10e537aabe053f52a149717b3728c96729e7c20cc7a67f406e40200f"
     },
     "espressif/esp_lcd_co5300": {
       "version": "2.2.0",
@@ -180,6 +183,10 @@
     "espressif/usb": {
       "version": "1.6.0",
       "component_hash": "99eee72ea224d9117d4c342442717a1f20bf8112e2ab5d7d7038b827874f4c92"
+    },
+    "espressif/usb_host_uac": {
+      "version": "1.5.1",
+      "component_hash": "ee6aded5deb8f74427331b7d78560c0f995715ced33d6e411b9b1af7662f05b3"
     },
     "espressif/usb_host_uvc": {
       "version": "2.5.2",

@@ -7,7 +7,7 @@ import os
 from pathlib import Path
 import subprocess
 
-from factory_paths import ROOT, vibe_root, bsp_root
+from factory_paths import ROOT, vibe_root, bsp_root, vibe_mode_root
 
 
 def revision(path):
@@ -33,6 +33,8 @@ def verify(args):
         'utils': Path(os.environ.get('MOSAICO_UTILS_ROOT', str(vibe / 'submodule/esp-mosaico-utils'))),
         'bsp': bsp_root(vibe),
     }
+    if 'vibe_mode' in pins:
+        locations['vibe_mode'] = vibe_mode_root()
     for name, path in locations.items():
         if revision(path) != pins[name]['commit']:
             raise ValueError(f'{name}: checkout differs from tools/dependency-versions.json')

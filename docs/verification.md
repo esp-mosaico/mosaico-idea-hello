@@ -2,11 +2,29 @@
 
 ## Release status
 
-Hello Mosaico 0.1.6 is the current release candidate for boards running compatible Vibe Mode. Results apply to the exact tested application, partition table and UI resource image.
+Hello Mosaico 0.1.7 is the current release candidate for boards running compatible Vibe Mode (`>= 0.3.0`). Results apply to the exact tested application, partition table and UI resource image.
 
 Hello Mosaico builds with the pinned ESP32-S31 toolchain and Vibe Mode source. The IDEA bundle, size budgets, and standalone source archive passed offline checks. Public CI runs 36 host check groups with negative controls on Ubuntu 24.04, including an exact match against the partition table pinned by ESP-Mosaico Vibe.
 
 ## Device smoke test
+
+### 2026-12-17 (0.1.7, esp-mosaico-vibe upgrade and CO5300 DMA staging fix)
+
+On 2026-12-17, one ESP-Mosaico (no optional side modules attached, USB-powered) updated to Hello Mosaico 0.1.7 (`esp-mosaico-vibe` `9c647e2`, `esp-mosaico-utils` `6dd9695`, `esp-mosaico-bsp` `9221601`, `MOSAICO_VIBE_MODE_ROOT` `4e09cedb`, `esp-gsp` `1.12.1`, `gspc` `0.13.0`, `esp_display_present` `1.2.4`, `esp_codec_dev` `2.0.0-rc1`) via `iris system-update` (28.9 s device operation, 2,477,120 bytes written across `0x8000`, `0x210000`, and `0xf00000`) with the standard Vibe Hello World partition table and passed target health validation (`first_ui=949 ms`, `services=1160 ms`, `crash_count=0`, `invalid_frames=0`). `tools/check_dependencies.py --lock dependencies.lock`, `tools/check_firmware_size.py --build-dir build` (`application=1665.2/1792 KiB`, `ui=749.9/832 KiB`), all 56/56 host checks (`tools/check.py ci --controls` plus directed controls, including `display_power` after adding `patch_display_dma.py`), and native `esp-gsp` `1.12.1` simulator scenarios (`smoke`, `camera-vision`, `interact-input`, `settings`, `audio`) passed.
+
+- **CO5300 panel fix (`patch_display_dma.py`):** The initial 0.1.7 candidate with upstream BSP `psram_dma_direct = true` produced irregular `<= 8`-line magenta/green horizontal bands and row shifts on the physical CO5300 panel while pre-presenter Iris framebuffer captures (`home`, `help`, `settings`, `audio`, `interact`) remained spotless (matching RGB565 byte-parity shift from direct PSRAM QSPI DMA underflow under ESP32-S31 DFS 40–320 MHz, where `spi_master` holds `ESP_PM_APB_FREQ_MAX` rather than `ESP_PM_CPU_FREQ_MAX`). Restoring `io_config.flags.psram_dma_direct = false` in a hash-pinned build-private copy of `onboard/display.c` completely eliminated the banding (visually confirmed on the physical panel; `free_internal=113,527–119,799 B`, `min_free_internal=79,492–81,716 B`, `free_spiram=12,936,780–12,941,012 B`, `task_stack_free_min_bytes=1,060–1,064 B`).
+- **AOD, logs, and NAND restart regression:** Across 333 s of runtime on the final 0.1.7 build, boot and runtime logs showed zero `E (` lines, `NAND VFS mount: write=1 result=0x0`, and clean CO5300 Idle/AOD transition (`80% → 20%`, `present_te` rescheduled to `lead/start` `Tf=33538 µs`, `Ttx=26549 µs`). Immediately after listing `/nand` over USB (HTTP 200), `iris restart` completed cleanly in 9.47 s with a new Boot ID, `app_version=0.1.7`, exact ELF SHA-256 match, `crash_count=0`, and `invalid_frames=0`.
+- **Audio (`esp_codec_dev 2.0.0-rc1`):** On the immediately preceding 0.1.7 build (differing only in `psram_dma_direct`), speaker tone playback, microphone recording (`recorded=1`), and recording playback all completed via RPC `0x4641/1` with `audio_error=0` and `audio_progress=100` (with `ADEV_CODEC: Opened Output/Input codec device` and zero `E (` lines).
+- **Host-side note:** One transient macOS `HELLO` handshake timeout occurred while pre-claiming the second USB CDC interface prior to the final `iris system-update`; `iris system-update` then completed cleanly.
+- **Not re-run on this build:** Camera module (and physical front↔rear flip), interaction module, re-running audio on the post-patch `psram_dma_direct = false` build, blank-NAND formatting, offline IDEA save, USB NAND file upload/delete, and battery light-sleep checks.
+
+| Verified artifact | SHA-256 |
+| --- | --- |
+| Application ELF (`hello_mosaico.elf`) | `5f3002d8521698a48c4a8f25fbc5760eb293feb5b477f1fe6eda79412faf0b55` |
+| Application binary (`hello_mosaico.bin`, 1,705,136 B) | `44ef4897305751022784f66546296781f9128c74388ed2fe0f191efb20d94898` |
+| Installed partition-table sector (4,096 B) | `3c26b245870110b955f490e07fe047309b44b098c5adce18a449b1010bb2fd12` |
+| UI resource image (`ui_apps.bin`, 767,888 B) | `8d5c0d2c1884d3415787c5e334b911f51458c5d14707b53e2251beb084351858` |
+| System Update bundle (`hello_mosaico-system-update.irisfw`, 1,388,434 B) | `e21489f98cb7fdf3ef93f449a544e302a773de19cd04158f20da874c62cd884e` |
 
 ### 2026-12-16 (0.1.6, camera-facing compensation update)
 

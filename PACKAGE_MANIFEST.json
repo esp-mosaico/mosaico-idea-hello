@@ -31,12 +31,12 @@
       "sha256": "34ded8afde50beac21d4c910155f864c658d16d868e2719241f0c4e598c6fe49"
     },
     "CHANGELOG.md": {
-      "bytes": 5686,
-      "sha256": "9bcaf38c725f8a23eaaa73a686f07b6e7a4c76f3a9517f0b1e39f89a9762377f"
+      "bytes": 7667,
+      "sha256": "d82c45c42450d89a2af366c925d3e36cde9c723aa41dc89a191f3429d9dab19a"
     },
     "CMakeLists.txt": {
-      "bytes": 4490,
-      "sha256": "165ead5996e9c4e75b8aaf8a52f1b0b4f6fab5f0df5ac014475b3c9f0fa49704"
+      "bytes": 4601,
+      "sha256": "6a0ba0b4bd043f3416960069e4cada33f9ad4236d1467627832b386bd9b0e36b"
     },
     "CONTRIBUTING.md": {
       "bytes": 4050,
@@ -52,11 +52,11 @@
     },
     "README.md": {
       "bytes": 2658,
-      "sha256": "9aacea60296f226b42d6d574677c5d181ac82f8932559963327cf7d40bf2d96b"
+      "sha256": "baaceb5b1001a41bad1ef0d3a75df2af8e5d3230cdad455b56b82b6a5cc30093"
     },
     "README_CN.md": {
       "bytes": 2596,
-      "sha256": "b19a01454e70062f2b9734259b9ee14abc69188611dcbf3cd3320f20c77b6f2a"
+      "sha256": "a04ce18f7972a333ee4b8f2f1c8a25edb61225cb010cffaa65247e487ced2909"
     },
     "app/README.md": {
       "bytes": 571,
@@ -135,24 +135,28 @@
       "sha256": "27f90b4db517e0c167441625a3ccb52ebebfed7ce64042e70cfb7b9530009150"
     },
     "components/app_display/cmake/display_power.cmake": {
-      "bytes": 1688,
-      "sha256": "31a077ed49376a1df721a442519e91e6f9abf3ce497b8fecd152b794e927fcc0"
+      "bytes": 4291,
+      "sha256": "2bfedaa972a99025e19bd3be8581bc69fb3054b9cfff0d3446d695188d24fecb"
     },
     "components/app_display/idf_component.yml": {
-      "bytes": 164,
-      "sha256": "c4e5a1181cbffac253ec0f1bdd65c9240895bdadfc07c5a404a109f73afbf5b6"
+      "bytes": 165,
+      "sha256": "b5f4ee4f738bca7c4ee5ffbd49d0898600e6822b8efa90e6a4ed59a5c3ae9495"
     },
     "components/app_display/include/app_display.h": {
       "bytes": 1284,
       "sha256": "3272b85511c67416002667780e66a657d4e6029f04afc01c71cb1ec4039f97fc"
+    },
+    "components/app_display/tools/patch_display_dma.py": {
+      "bytes": 1294,
+      "sha256": "c7461116387320f2e12ec10d825be726db967e89fc759b2ee0ffd65b7ff88af2"
     },
     "components/app_display/tools/patch_display_power.py": {
       "bytes": 3453,
       "sha256": "528af4c85fa54f438df36f92c5851d70fb61a14661394e98e164aa0e89b2d4c3"
     },
     "components/app_factory/CMakeLists.txt": {
-      "bytes": 2142,
-      "sha256": "5bff05c2e7745bc7df8278ddc129c9120a1d7feac2fe37dbb7d31e7937a1750c"
+      "bytes": 2146,
+      "sha256": "c92746b77a277e7a5f9458583c6ae124f3816fe828ee05b7ba973a3028c9f593"
     },
     "components/app_factory/README.md": {
       "bytes": 23033,
@@ -291,8 +295,8 @@
       "sha256": "362f13f05effe0fbc188d812496b40cc3ebeea80bb7744858f4bbc18ae2aca4f"
     },
     "components/app_factory/host/CMakeLists.txt": {
-      "bytes": 1911,
-      "sha256": "cd7dbb3a1aafdba0c9800c0795f4e888861c6a9e1727160975df33d0affb586f"
+      "bytes": 2087,
+      "sha256": "d0e4fa14776872f78e65bfa9dea81e95d34d1460978b1c2461cd6646cb663c92"
     },
     "components/app_factory/host/factory_backend_host.c": {
       "bytes": 41440,
@@ -383,8 +387,8 @@
       "sha256": "001c48c430ae4d7524daed11087c94adcb55386212af8129aaeb0b7d9522f242"
     },
     "components/app_factory/host/tests/test_display_power.py": {
-      "bytes": 4353,
-      "sha256": "cadda22e7128948b872c2b406973bae50c38c9191f4e69106cc2e09185c905d4"
+      "bytes": 5436,
+      "sha256": "fb44612100c11101e547e75f03b65a69905f25e304d8efbb9cd80ab8aec5e5c1"
     },
     "components/app_factory/host/tests/test_eeprom_wire.py": {
       "bytes": 4894,
@@ -411,16 +415,16 @@
       "sha256": "e3d066bb8ff2eda00c5982c5cad950805f0d84e7115556806961322f23405c28"
     },
     "components/app_factory/host/tests/test_idea_integrity.py": {
-      "bytes": 4935,
-      "sha256": "83cdef8b29c8a4d135bae976c6912757af8fc5723be92db1a0a2a22d8ab76264"
+      "bytes": 5137,
+      "sha256": "792ef0575a490a282143132702ecff92a9b36235b772657e76402751fba52f57"
     },
     "components/app_factory/host/tests/test_idea_rpc.py": {
       "bytes": 4084,
       "sha256": "6c3288469cbcdc835702daec1a521a920334eb4a7ad3482618dff6912231f743"
     },
     "components/app_factory/host/tests/test_idea_save.py": {
-      "bytes": 30803,
-      "sha256": "c895145ea96487763d2e0d0b070fbfc8e986cdb7c73f4351730eff54deeaefec"
+      "bytes": 30793,
+      "sha256": "f6a40939cdc8076900b9f63facf2a1e2bda2533526e96717212c957ac8d97d41"
     },
     "components/app_factory/host/tests/test_idea_worker.py": {
       "bytes": 12196,
@@ -887,8 +891,8 @@
       "sha256": "b7091fcbbbf2790d32910110e02399909570b65abaee44e1444dff0073a3e25c"
     },
     "components/mosaico_audio/idf_component.yml": {
-      "bytes": 170,
-      "sha256": "656d27277dafc19461356fa4b9925dc1dbefb31600c1efb67ccc46ad5205df65"
+      "bytes": 175,
+      "sha256": "585fb42d24663eaf61722f98711689a2eb7d273cd7e86dec4a00dced18f81406"
     },
     "components/mosaico_audio/include/factory_audio.h": {
       "bytes": 2889,
@@ -1035,8 +1039,8 @@
       "sha256": "f6d0a6a90a20bb98163564e9d66d86d9ec1b8487c0c520d9b414c732bb8174a5"
     },
     "components/mosaico_power/idf_component.yml": {
-      "bytes": 199,
-      "sha256": "1412897c1458918fd8029f7b2241e78d449bf47ee260fa76237c8cac72621ca1"
+      "bytes": 200,
+      "sha256": "a2dd6b4d9c571b24c5d2b6ecfcde8a68e545b87e255e77d59bede0200805555a"
     },
     "components/mosaico_power/include/factory_feedback.h": {
       "bytes": 690,
@@ -1107,8 +1111,8 @@
       "sha256": "7a80af876775df1c1181b56b3691d2fad71df5daf6122a359b2c63515914f13b"
     },
     "docs/build.md": {
-      "bytes": 8643,
-      "sha256": "c871b770048a573c1a48c787ee593eefc2e26e0fb0c0b8ddf0c815fac8e7fbf2"
+      "bytes": 8840,
+      "sha256": "8162c81b44402ee1be2b063cfe1218a1dfcab12459c94815b08ef48a44d60156"
     },
     "docs/components.md": {
       "bytes": 16637,
@@ -1122,9 +1126,13 @@
       "bytes": 2068,
       "sha256": "b45dc2bef3a6812657ecc1c76f773dfd434b81f9d7f673c58322671da70a79d2"
     },
+    "docs/releases/0.1.7.md": {
+      "bytes": 1917,
+      "sha256": "4707fd8e5891d02a44c0fff231d54d7b63f16fef439dcda7142cb263778da936"
+    },
     "docs/verification.md": {
-      "bytes": 17903,
-      "sha256": "f4d18be1292382ebf21f5317a10b0e1f06254e07987fa9a6f8e3f18b4e35815b"
+      "bytes": 21944,
+      "sha256": "bd2e5624960d47d01d7831f20b130a682d8d6ed08abee157ad5f08c41a27f698"
     },
     "main/CMakeLists.txt": {
       "bytes": 1488,
@@ -1143,8 +1151,8 @@
       "sha256": "7ff9f0073286609ec6201c725bb5a9e5d609624f316c5fa2fec43d3c33df4da2"
     },
     "main/idf_component.yml": {
-      "bytes": 3246,
-      "sha256": "e2767e3cd694557fcf8334dbf385bbc071b8b0f05c92d21ef552b0ded02236da"
+      "bytes": 3252,
+      "sha256": "edfba895e43fbb77cd085d2870e34a4a9267f66e8fbf4d1a538f8eddb3a18a3f"
     },
     "main/main.c": {
       "bytes": 5309,
@@ -1171,8 +1179,8 @@
       "sha256": "6f59bf45557486b4bf60dd808c8db8f4f1fa0aa3bbac652b165455818ca37304"
     },
     "tools/check_dependencies.py": {
-      "bytes": 4186,
-      "sha256": "9179d194e6e299000fa5d9bad9ce5709c7562f7fb0724e5b4664ec93295af39f"
+      "bytes": 4280,
+      "sha256": "07acc8c4f4ca2f0c591585f366605e67903610f7d5ac158f11f28e5ee499b279"
     },
     "tools/check_firmware_size.py": {
       "bytes": 2513,
@@ -1187,8 +1195,8 @@
       "sha256": "fbb947fce5c2e7aa19ab69a452e82d16c68c9ce2da76ecbc315235a03007eb80"
     },
     "tools/cmake/dependencies.cmake": {
-      "bytes": 2441,
-      "sha256": "89189b07a9df6eafae7f5dcce511f79d5e92ebd9ff6dfae95fe41ca5f7276586"
+      "bytes": 3654,
+      "sha256": "3b62ebbbaf026b15b12260945a178567b86391a7c1a9f7411aa4f5750e888da0"
     },
     "tools/cmake/display_power.cmake": {
       "bytes": 202,
@@ -1220,23 +1228,23 @@
     },
     "tools/cmake/version.cmake": {
       "bytes": 1999,
-      "sha256": "a87b74777ac5d42806c9638adf931109eddbdbfc58c7637958816bb18bfbac49"
+      "sha256": "08190a7bf8996f3b266c6cd2ab6c2805b7882f03dd0d943d6d46414e2be7dad8"
     },
     "tools/dependency-versions.json": {
-      "bytes": 8415,
-      "sha256": "e85d2a7df07ec075374f42646148d94cf484fb57ff7ec68951125000de04242c"
+      "bytes": 8657,
+      "sha256": "a6f5b0bd33fee9f5c667ccbcf83aaf12aad299e76022344ffdc064b08276b167"
     },
     "tools/extend_littlefs.py": {
       "bytes": 345,
       "sha256": "a40a5622e0bf9bbb2579e5fa0dcaa882d1d0dcf23d50dd611817a6e6cefdfd48"
     },
     "tools/factory_paths.py": {
-      "bytes": 1936,
-      "sha256": "08e495d7457317c526c49fb7e5678f49fa24af97840d394f73545b16e370db07"
+      "bytes": 2780,
+      "sha256": "d99523f19fd29bcf4cfcbf9f667d6d8ef1c3be37dfd6bc001000884129c56e76"
     },
     "tools/firmware-size-budget.json": {
       "bytes": 118,
-      "sha256": "db85d263abf4c464fe695b795c69a8eab5d05afe7f20c32500ab3d21d8604ff1"
+      "sha256": "d67b797df396c3debecea6db66a23efcca4275ec635f6f61e5f612ac8ec52837"
     },
     "tools/generate_factory_assets.py": {
       "bytes": 23427,
@@ -1327,8 +1335,8 @@
       "sha256": "c5dce2b767e56ed8090ea7df98a250bb9570d9981029bd1aede4187c8c751823"
     },
     "tools/verify_factory_ui.py": {
-      "bytes": 88330,
-      "sha256": "4d7abd78053ed705f1fbf3e42b9d91c334d5c3a938d1e2085ea8e7263ea92aba"
+      "bytes": 88334,
+      "sha256": "32f09bfd3a03655e7001fbaa7aaeaba0090376ebe78af845cf32d06c73293e27"
     },
     "website/images/01-home-en.png": {
       "bytes": 33986,
@@ -1355,8 +1363,8 @@
       "sha256": "980cdf0b7b63ebe6f6044e92b82a7f0bd2625b941b991c5df0220ca7201a046d"
     },
     "website/readme.md": {
-      "bytes": 3484,
-      "sha256": "3b6443f3586c8206fb4564dcc826b1b91396fa3438fbb77d6b07888d27d582d1"
+      "bytes": 3928,
+      "sha256": "9f6a3d9778bae6333f5de018f5f2833a3a2676734445f7ebbfb6c61696d28ccc"
     }
   }
 }

@@ -6,7 +6,7 @@ dependencies:
   esp_iris:
     version: "*"
     override_path: "${MOSAICO_UTILS_ROOT}/ESP-Iris/components/esp_iris"
-  espressif/esp-gsp: "==1.5.1"
+  espressif/esp-gsp: "==1.12.1"
   espressif/cjson: "==1.7.19"
   joltwallet/littlefs: "==1.23.0"
   espressif/spi_nand_flash:
@@ -48,10 +48,10 @@ dependencies:
     version: "==2.6.0"
     require: "no"
   espressif/esp_codec_dev:
-    version: "==1.6.2"
+    version: "~2.0.0-beta5"
     require: "no"
   espressif/esp_display_present:
-    version: "==1.2.0"
+    version: "==1.2.4"
     require: "no"
   espressif/esp_lcd_co5300:
     version: "==2.2.0"

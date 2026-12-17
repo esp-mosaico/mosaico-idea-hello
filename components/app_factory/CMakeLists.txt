@@ -1,4 +1,4 @@
-set(_ideas "${MOSAICO_UTILS_ROOT}/vibe-mode/components/app_ideas")
+set(_ideas "${MOSAICO_VIBE_MODE_ROOT}/vibe-mode/components/app_ideas")
 # Reuse only the pinned offline format/transaction core. No Vibe UI, cloud or
 # system-update writer is linked into this normal application.
 set(_idea_core)

@@ -1,6 +1,6 @@
 {
   "schema_version": 1,
-  "application_max_bytes": 1572864,
+  "application_max_bytes": 1835008,
   "ui_max_bytes": 851968,
-  "total_max_bytes": 2359296
+  "total_max_bytes": 2621440
 }

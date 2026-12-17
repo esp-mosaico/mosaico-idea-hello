@@ -3,4 +3,4 @@ dependencies:
   esp-mosaico-bsp:
     version: "*"
     override_path: "${MOSAICO_BSP_ROOT}/components/esp-mosaico-bsp"
-  espressif/esp-gsp: "==1.5.1"
+  espressif/esp-gsp: "==1.12.1"

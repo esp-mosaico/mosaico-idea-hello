@@ -1,4 +1,4 @@
-set(FACTORY_FALLBACK_VERSION "0.1.6")
+set(FACTORY_FALLBACK_VERSION "0.1.7")
 
 # Do not inherit the version of a containing workspace for exported sources.
 function(factory_resolve_version output source_dir fallback)

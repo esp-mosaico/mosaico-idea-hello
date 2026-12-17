@@ -39,7 +39,7 @@ python3 -m http.server 8080 --bind 127.0.0.1
 - [组件与复用](docs/components.md) · 公共头文件、依赖与资源所有权。
 - [贡献指南](CONTRIBUTING.md) · 代码风格、拉取请求和检查。
 - [验证状态](docs/verification.md) · 实机检查与发布状态。
-- [更新日志](CHANGELOG.md) · [0.1.6 发布说明](docs/releases/0.1.6.md)
+- [更新日志](CHANGELOG.md) · [0.1.7 发布说明](docs/releases/0.1.7.md)
 - [设备使用说明](website/readme.md)
 
 ## 常见问题

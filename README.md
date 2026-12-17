@@ -39,7 +39,7 @@ python3 -m http.server 8080 --bind 127.0.0.1
 - [Components and reuse](docs/components.md) · Public headers, dependencies, and resource ownership.
 - [Contributing](CONTRIBUTING.md) · Code style, pull requests, and checks.
 - [Verification](docs/verification.md) · Hardware checks and release status.
-- [Changelog](CHANGELOG.md) · [0.1.6 release notes](docs/releases/0.1.6.md)
+- [Changelog](CHANGELOG.md) · [0.1.7 release notes](docs/releases/0.1.7.md)
 - [Device guide (Chinese)](website/readme.md)
 
 ## Troubleshooting

@@ -24,6 +24,28 @@ def utils_root():
     return Path(explicit).expanduser().resolve() if explicit else vibe_root() / 'submodule/esp-mosaico-utils'
 
 
+def vibe_mode_root():
+    explicit = os.environ.get('MOSAICO_VIBE_MODE_ROOT')
+    if explicit:
+        path = Path(explicit).expanduser().resolve()
+    else:
+        utils = utils_root()
+        candidates = [
+            utils,
+            vibe_root().parent / 'esp-mosaico-vibe-mode',
+            ROOT.parents[1] / 'src/esp-mosaico-vibe-mode',
+            ROOT.parent / 'esp-mosaico-vibe-mode',
+        ]
+        path = next(
+            (p.expanduser().resolve() for p in candidates
+             if (p.expanduser().resolve() / 'vibe-mode/components/app_ideas/src/ideas_store.c').is_file()),
+            utils,
+        )
+    if not (path / 'vibe-mode/components/app_ideas/src/ideas_store.c').is_file():
+        raise RuntimeError('Set MOSAICO_VIBE_MODE_ROOT to the pinned esp-mosaico-vibe-mode checkout; see docs/build.md')
+    return path
+
+
 def bsp_root(vibe=None):
     explicit = os.environ.get('MOSAICO_BSP_ROOT')
     path = Path(explicit) if explicit else (vibe or vibe_root()) / 'submodule/esp-mosaico-bsp'

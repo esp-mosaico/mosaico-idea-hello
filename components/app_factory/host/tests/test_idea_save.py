@@ -10,7 +10,7 @@ import tempfile
 
 ROOT = Path(__file__).resolve().parents[4]
 sys.path.insert(0, str(ROOT / 'tools'))
-from factory_paths import utils_root, managed_components
+from factory_paths import vibe_mode_root, managed_components
 
 ERRORS = '''#pragma once
 typedef int esp_err_t;
@@ -468,8 +468,7 @@ int main(int argc, char **argv) {
 
 
 def main():
-    utils = utils_root()
-    vibe = utils / 'vibe-mode/components'
+    vibe = vibe_mode_root() / 'vibe-mode/components'
     component = ROOT / 'components/app_factory'
     candidates = [managed_components() / 'espressif__cjson/cJSON',
                   vibe.parent / 'managed_components/espressif__cjson/cJSON']

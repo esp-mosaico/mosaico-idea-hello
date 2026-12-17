@@ -1436,7 +1436,7 @@ def launch(args, manifest, component, output, report, environment):
     api_port, backend_port = reserve_port(), reserve_port()
     api_sidecar = Path(manifest["bundle"]).parent / "bundle_gsp.api.json"
     command = [
-        str(args.python), "-m", "gsp.execute", "--version", "1.5.1", "sim",
+        str(args.python), "-m", "gsp.execute", "--version", "1.12.1", "sim",
         "--bundle", manifest["bundle"], "--frames", "0", "--headless",
         "--backend-required",
         "--backend-listen", f"tcp://127.0.0.1:{backend_port}",
@@ -1585,8 +1585,8 @@ def main():
     report_path = output / "report.json"
     try:
         version = re.search(r"^version:\s*['\"]?([^\s'\"]+)", (component / "idf_component.yml").read_text(), re.MULTILINE)
-        if not version or version.group(1) != "1.5.1":
-            raise AssertionError("This walkthrough requires the application's pinned GSP 1.5.1")
+        if not version or version.group(1) != "1.12.1":
+            raise AssertionError("This walkthrough requires the application's pinned GSP 1.12.1")
         if args.build:
             command = [str(args.python), str(component / "tools/sim_bridge/build.py"), "--project", str(project / "components/app_factory/host"), "--component-dir", str(component), "--build-dir", str(project / "build-sim")]
             with (output / "native-build.log").open("w") as log:
@@ -1608,7 +1608,7 @@ def main():
             walk = Walkthrough(api, scene, trace, output, report)
             capabilities = walk.call("capabilities")
             report["capabilities"] = capabilities
-            if capabilities.get("runtime_version") != "1.5.1" or (capabilities.get("width"), capabilities.get("height")) != (480, 480):
+            if capabilities.get("runtime_version") != "1.12.1" or (capabilities.get("width"), capabilities.get("height")) != (480, 480):
                 raise AssertionError(f"Incorrect native runtime: {capabilities}")
             walk.call("subscribe", {"events": ["callback", "log", "wasi_log"]})
             walk.settle(60)

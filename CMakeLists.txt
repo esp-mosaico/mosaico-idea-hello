@@ -18,8 +18,10 @@ set(TF_PSA_CRYPTO_CONFIG_FILE "${CMAKE_CURRENT_LIST_DIR}/main/factory_psa_config
 if(NOT MOSAICO_APP_PROJECT_ID)
     set(MOSAICO_APP_PROJECT_ID "8a7e3201e54b45bfbf4c661193aef563")
 endif()
+set(MOSAICO_ESP_IRIS_ROOT "${MOSAICO_UTILS_ROOT}/ESP-Iris")
 include("${MOSAICO_UTILS_ROOT}/mosaico-tools/cmake/gsp_compiler.cmake")
 list(APPEND EXTRA_COMPONENT_DIRS
+    "${MOSAICO_ESP_IRIS_ROOT}/components/esp_iris"
     "${MOSAICO_UTILS_ROOT}/mosaico-tools/components/esp_mosaico_app_recovery"
     "${MOSAICO_UTILS_ROOT}/mosaico-tools/components/esp_mosaico_gsp_bundle"
     "${MOSAICO_UTILS_ROOT}/mosaico-tools/components/esp_mosaico_gsp_iris")

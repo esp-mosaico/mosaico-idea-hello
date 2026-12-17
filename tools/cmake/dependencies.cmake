@@ -28,11 +28,34 @@ if(NOT MOSAICO_BSP_ROOT)
         set(MOSAICO_BSP_ROOT "${ESP_MOSAICO_VIBE}/submodule/esp-mosaico-bsp")
     endif()
 endif()
-if(NOT EXISTS "${MOSAICO_UTILS_ROOT}/mosaico-tools/cmake/mosaico_idf_project.cmake"
-        OR NOT EXISTS "${MOSAICO_UTILS_ROOT}/vibe-mode/components/app_ideas/src/ideas_store.c")
+if(NOT MOSAICO_VIBE_MODE_ROOT)
+    if(DEFINED ENV{MOSAICO_VIBE_MODE_ROOT} AND NOT "$ENV{MOSAICO_VIBE_MODE_ROOT}" STREQUAL "")
+        set(MOSAICO_VIBE_MODE_ROOT "$ENV{MOSAICO_VIBE_MODE_ROOT}")
+    else()
+        set(_vibe_mode_candidates "${MOSAICO_UTILS_ROOT}")
+        if(ESP_MOSAICO_VIBE)
+            list(APPEND _vibe_mode_candidates "${ESP_MOSAICO_VIBE}/../esp-mosaico-vibe-mode")
+        endif()
+        list(APPEND _vibe_mode_candidates
+            "${_factory_root}/../../src/esp-mosaico-vibe-mode"
+            "${_factory_root}/../esp-mosaico-vibe-mode")
+        foreach(_candidate IN LISTS _vibe_mode_candidates)
+            if(EXISTS "${_candidate}/vibe-mode/components/app_ideas/src/ideas_store.c")
+                get_filename_component(MOSAICO_VIBE_MODE_ROOT "${_candidate}" ABSOLUTE)
+                break()
+            endif()
+        endforeach()
+    endif()
+endif()
+if(NOT EXISTS "${MOSAICO_UTILS_ROOT}/mosaico-tools/cmake/mosaico_idf_project.cmake")
     message(FATAL_ERROR
-        "Set MOSAICO_UTILS_ROOT to the pinned Vibe Mode source checkout "
-        "with the Tools and IDEA core. See docs/build.md.")
+        "Set MOSAICO_UTILS_ROOT to the pinned esp-mosaico-utils checkout "
+        "containing mosaico-tools/. See docs/build.md.")
+endif()
+if(NOT EXISTS "${MOSAICO_VIBE_MODE_ROOT}/vibe-mode/components/app_ideas/src/ideas_store.c")
+    message(FATAL_ERROR
+        "Set MOSAICO_VIBE_MODE_ROOT to the pinned esp-mosaico-vibe-mode checkout "
+        "containing vibe-mode/components/app_ideas/. See docs/build.md.")
 endif()
 if(NOT EXISTS "${MOSAICO_BSP_ROOT}/components/esp-mosaico-bsp/idf_component.yml"
         OR NOT EXISTS "${MOSAICO_BSP_ROOT}/components/espressif__spi_nand_flash/include/mosaico_nand_extension.h")
@@ -41,9 +64,11 @@ if(NOT EXISTS "${MOSAICO_BSP_ROOT}/components/esp-mosaico-bsp/idf_component.yml"
         "The older Vibe submodule is not sufficient. See docs/build.md.")
 endif()
 get_filename_component(MOSAICO_UTILS_ROOT "${MOSAICO_UTILS_ROOT}" ABSOLUTE)
+get_filename_component(MOSAICO_VIBE_MODE_ROOT "${MOSAICO_VIBE_MODE_ROOT}" ABSOLUTE)
 get_filename_component(MOSAICO_BSP_ROOT "${MOSAICO_BSP_ROOT}" ABSOLUTE)
 # The IDF component manager expands these in main/idf_component.yml.
 set(ENV{MOSAICO_UTILS_ROOT} "${MOSAICO_UTILS_ROOT}")
+set(ENV{MOSAICO_VIBE_MODE_ROOT} "${MOSAICO_VIBE_MODE_ROOT}")
 set(ENV{MOSAICO_BSP_ROOT} "${MOSAICO_BSP_ROOT}")
 if(ESP_MOSAICO_VIBE)
     set(ENV{ESP_MOSAICO_VIBE} "${ESP_MOSAICO_VIBE}")
