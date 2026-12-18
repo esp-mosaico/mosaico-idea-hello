@@ -25,10 +25,7 @@ list(APPEND factory_display_sources "${factory_display_generated}")
 set_property(TARGET ${factory_display_lib} PROPERTY SOURCES "${factory_display_sources}")
 target_link_libraries(${factory_display_lib} PRIVATE ${factory_display_pm_lib})
 
-# ESP32-S31 spi_master only holds ESP_PM_APB_FREQ_MAX during DFS, so direct
-# PSRAM DMA over 40 MHz QSPI can underflow mid-chunk (shifting scanlines and
-# swapping RGB565 byte parity). Stage CO5300 transfers in internal SRAM like
-# the prior BSP pin while keeping the shared BSP checkout unmodified.
+# Keep the shared BSP and SCT-patched SDK unchanged during the LCD experiment.
 if(CONFIG_IDF_TARGET_ESP32S31 AND CONFIG_BSP_DISPLAY_ENABLE)
     idf_component_get_property(factory_bsp_dir esp-mosaico-bsp COMPONENT_DIR)
     idf_component_get_property(factory_bsp_lib esp-mosaico-bsp COMPONENT_LIB)
@@ -42,7 +39,7 @@ if(CONFIG_IDF_TARGET_ESP32S31 AND CONFIG_BSP_DISPLAY_ENABLE)
         --source "${factory_bsp_display_original}" --output "${factory_bsp_display_generated}"
         RESULT_VARIABLE factory_bsp_display_result)
     if(NOT factory_bsp_display_result EQUAL 0)
-        message(FATAL_ERROR "Cannot generate pinned BSP display DMA bounce-buffer fix")
+        message(FATAL_ERROR "Cannot generate pinned BSP display configuration")
     endif()
     get_target_property(factory_bsp_src_dir ${factory_bsp_lib} SOURCE_DIR)
     get_target_property(factory_bsp_sources ${factory_bsp_lib} SOURCES)
@@ -66,4 +63,26 @@ if(CONFIG_IDF_TARGET_ESP32S31 AND CONFIG_BSP_DISPLAY_ENABLE)
     list(REMOVE_ITEM factory_bsp_sources ${factory_bsp_matches})
     list(APPEND factory_bsp_sources "${factory_bsp_display_generated}")
     set_property(TARGET ${factory_bsp_lib} PROPERTY SOURCES "${factory_bsp_sources}")
+
+    # The driver already keeps a bus and transaction lock, including queued SCT.
+    # Change only the LCD bus lock type and reuse the driver's release paths.
+    idf_component_get_property(factory_spi_dir esp_driver_spi COMPONENT_DIR)
+    idf_component_get_property(factory_spi_lib esp_driver_spi COMPONENT_LIB)
+    set(factory_spi_original "${factory_spi_dir}/src/gpspi/spi_common.c")
+    set(factory_spi_generated "${CMAKE_BINARY_DIR}/factory_camera/spi_common.c")
+    set_property(DIRECTORY APPEND PROPERTY CMAKE_CONFIGURE_DEPENDS "${factory_spi_original}")
+    execute_process(COMMAND "${factory_display_python}" "${factory_bsp_display_tool}" --spi-common
+        --source "${factory_spi_original}" --output "${factory_spi_generated}"
+        RESULT_VARIABLE factory_spi_result)
+    if(NOT factory_spi_result EQUAL 0)
+        message(FATAL_ERROR "Cannot generate LCD SPI2 CPU_MAX lock")
+    endif()
+    get_target_property(factory_spi_sources ${factory_spi_lib} SOURCES)
+    list(FIND factory_spi_sources "${factory_spi_original}" factory_spi_index)
+    if(factory_spi_index LESS 0)
+        message(FATAL_ERROR "Pinned SPI target no longer contains spi_common.c")
+    endif()
+    list(REMOVE_AT factory_spi_sources ${factory_spi_index})
+    list(APPEND factory_spi_sources "${factory_spi_generated}")
+    set_property(TARGET ${factory_spi_lib} PROPERTY SOURCES "${factory_spi_sources}")
 endif()

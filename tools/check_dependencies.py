@@ -49,7 +49,7 @@ def verify(args):
     expected = pins['idf']['files']
     dirty = set(subprocess.check_output(['git', '-C', str(sdk), 'diff', 'HEAD', '--name-only'], text=True).splitlines())
     if dirty != set(expected):
-        raise ValueError('ESP-IDF must contain exactly the documented camera prerequisite patch')
+        raise ValueError('ESP-IDF must contain exactly the documented camera and SPI SCT prerequisite patch')
     for name, item in expected.items():
         if hashlib.sha256((sdk / name).read_bytes()).hexdigest() != item['required_sha256']:
             raise ValueError(f'ESP-IDF prerequisite mismatch: {name}')

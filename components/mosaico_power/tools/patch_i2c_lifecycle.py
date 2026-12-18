@@ -57,6 +57,8 @@ def patch_probe(text):
 
 def patch(source):
     digest = hashlib.sha256(source).hexdigest()
+    if digest == 'eca4d8ab16edbacc454d04a08cd69da6430831b88ba51fa9cbe4523f3e02662d':
+        return patch_probe(source.decode())
     experimental = os.environ.get('FACTORY_EXPERIMENTAL_IDF') == '1'
     # 0dbf385b4a1c already moves RX notification and allocates atomics in
     # internal RAM. Keep those changes and still clear stale transfer state.

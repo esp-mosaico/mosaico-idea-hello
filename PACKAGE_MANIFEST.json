@@ -131,12 +131,12 @@
       "sha256": "915bf41aabe0c06fc26df55a5f0118d0082c39d6e4f299d7af38e90effc5c877"
     },
     "components/app_display/app_display.c": {
-      "bytes": 5312,
-      "sha256": "27f90b4db517e0c167441625a3ccb52ebebfed7ce64042e70cfb7b9530009150"
+      "bytes": 5381,
+      "sha256": "5899002a981cf9274fdf20a70d9275e330ef7dd145b9588ca705ee8d46e53592"
     },
     "components/app_display/cmake/display_power.cmake": {
-      "bytes": 4291,
-      "sha256": "2bfedaa972a99025e19bd3be8581bc69fb3054b9cfff0d3446d695188d24fecb"
+      "bytes": 5455,
+      "sha256": "d6e7d0e07b12f41bce2080098fe6f1944fbe56dd2de3c1cb9a5f76d21b83a96b"
     },
     "components/app_display/idf_component.yml": {
       "bytes": 165,
@@ -147,8 +147,8 @@
       "sha256": "3272b85511c67416002667780e66a657d4e6029f04afc01c71cb1ec4039f97fc"
     },
     "components/app_display/tools/patch_display_dma.py": {
-      "bytes": 1294,
-      "sha256": "c7461116387320f2e12ec10d825be726db967e89fc759b2ee0ffd65b7ff88af2"
+      "bytes": 2743,
+      "sha256": "2bd9c402b9a267c4d4d7d895d59472dc29c157f8de1d13b88daba9130813bf94"
     },
     "components/app_display/tools/patch_display_power.py": {
       "bytes": 3453,
@@ -335,8 +335,8 @@
       "sha256": "5db5f230cd5f2053c45dc4d3aefa011aaee8770d50002900f3496032841b3600"
     },
     "components/app_factory/host/tests/test_camera_clock.py": {
-      "bytes": 3006,
-      "sha256": "5049b0f09464ab7e1149f4733ba03d362941839c229a3afeee5229bf65ee8f0b"
+      "bytes": 3003,
+      "sha256": "36bbf672b5d3125b44de318c1ccbb7601738d6bd1dd700aa87a11f8f473f8bc8"
     },
     "components/app_factory/host/tests/test_camera_dma.py": {
       "bytes": 50406,
@@ -387,8 +387,8 @@
       "sha256": "001c48c430ae4d7524daed11087c94adcb55386212af8129aaeb0b7d9522f242"
     },
     "components/app_factory/host/tests/test_display_power.py": {
-      "bytes": 5436,
-      "sha256": "fb44612100c11101e547e75f03b65a69905f25e304d8efbb9cd80ab8aec5e5c1"
+      "bytes": 5564,
+      "sha256": "179f01c90ccc34d367528ed29f56dc519975935fcf10e933af677b46cbaeb273"
     },
     "components/app_factory/host/tests/test_eeprom_wire.py": {
       "bytes": 4894,
@@ -939,8 +939,8 @@
       "sha256": "2d2f01157915ff9fe5b68b8eba6c1fd76f40f5f65a4146f8e41d34addbdd0aed"
     },
     "components/mosaico_interact_input/tools/patch_interact_input.py": {
-      "bytes": 5463,
-      "sha256": "ee3f56290d08899455ea0f4a6e0ce3d9605be61a21da4e561415830fb3f4bdaf"
+      "bytes": 5550,
+      "sha256": "03ac6062e65a3495cfaee77cff2dd8c6be8364461877d0732a02209da8825eb7"
     },
     "components/mosaico_nand/CMakeLists.txt": {
       "bytes": 666,
@@ -959,8 +959,8 @@
       "sha256": "f6c44d3abdee26a432726dd2fb1f80e8700714c976e7239a86c41c5dfda852f2"
     },
     "components/mosaico_nand/factory_storage.c": {
-      "bytes": 14652,
-      "sha256": "8a875a0071ad48918ae7a0b54578f8f8f1117edf3593283d03c67902462c1f4a"
+      "bytes": 14713,
+      "sha256": "37db0e657bd2628091da830f2660c7bfbdf62e595edd565f53f2d0fca366291d"
     },
     "components/mosaico_nand/factory_storage_cache.c": {
       "bytes": 5770,
@@ -1007,8 +1007,8 @@
       "sha256": "7cf48ea388948f6f3e4ade0a26a3a8c42638526ebaa54985ae3232bc27e5f70a"
     },
     "components/mosaico_power/cmake/dfs_cache.cmake": {
-      "bytes": 2661,
-      "sha256": "a2f5e4af1a64d842a7c857aaa55f8607d121958186e08b08941bac2630195f0c"
+      "bytes": 2650,
+      "sha256": "dfac4a76794b5fc99d21970a6b87a8bb45285a81a93c93fe683df1493179e843"
     },
     "components/mosaico_power/cmake/i2c_lifecycle.cmake": {
       "bytes": 1544,
@@ -1023,16 +1023,16 @@
       "sha256": "957dbbc3e8133c24b408e4692ab4c819ee6a3097e37b10c31703f0e83c0c3ff1"
     },
     "components/mosaico_power/cmake/sleep_stall.cmake": {
-      "bytes": 1516,
-      "sha256": "ee745998b0eda4a708f43540e146d476498078c9a7d615eb94cd8eb2be969682"
+      "bytes": 1506,
+      "sha256": "29ca883f95037ea03ff717a24b2a2a1a7ab54d29fb9ae2632a0b16fdb7ca9563"
     },
     "components/mosaico_power/factory_feedback.c": {
       "bytes": 3184,
       "sha256": "664e3d8844c368e9896e9fbab6c547406bf581d059af49d6cb64f91d3e02a954"
     },
     "components/mosaico_power/factory_power.c": {
-      "bytes": 47612,
-      "sha256": "a0496cdc4388d67a0fc00440e48e3edb6c88944b4f2d55edc6f44fda1250c304"
+      "bytes": 47691,
+      "sha256": "3a30a9038879153a7490bdf98b8c810ea12d569b464b76c4107e87c04503a059"
     },
     "components/mosaico_power/factory_system.c": {
       "bytes": 6215,
@@ -1055,20 +1055,20 @@
       "sha256": "27f7a333f3fbdae1af096c4525af45cab7bf33f42eb98d6eb9629efd6947d1cb"
     },
     "components/mosaico_power/tools/patch_dfs_cache.py": {
-      "bytes": 3032,
-      "sha256": "9af7d7b466a8b784fa1116953feb1ea9eb378978a8e13356f99abdba01fe4b08"
+      "bytes": 3228,
+      "sha256": "0755d52276495fbf976fe4807e462017e10b8b408f0a6d30b97cc99816b86158"
     },
     "components/mosaico_power/tools/patch_i2c_lifecycle.py": {
-      "bytes": 5138,
-      "sha256": "959bf2237b79d6dc5e38ebd4f10a83f25f86d9b103d305173aaeafa36b101865"
+      "bytes": 5267,
+      "sha256": "39f040f6f382cafea5102302036bd65c85a0ebd69c6f147a60b232affa97e1e3"
     },
     "components/mosaico_power/tools/patch_restart_dma.py": {
-      "bytes": 3145,
-      "sha256": "b94725afcfadec62214efa46d9482208dfcbdf4ca5c1d64d742685758e10dfa9"
+      "bytes": 3289,
+      "sha256": "03143008d4ff71e1bfa4b043b35aed6719345083dcc557807d9cb9293a392ed3"
     },
     "components/mosaico_power/tools/patch_sleep_stall.py": {
-      "bytes": 1807,
-      "sha256": "c487176febf5f35486bfbb4a527be41b0a0f0b772997545fc4aefcf16174150d"
+      "bytes": 1951,
+      "sha256": "a10db2baa900038b7591e37e23ffe9f9de96644b53e90e395b43821f8b12e6c4"
     },
     "components/mosaico_vision/CMakeLists.txt": {
       "bytes": 735,
@@ -1111,8 +1111,8 @@
       "sha256": "7a80af876775df1c1181b56b3691d2fad71df5daf6122a359b2c63515914f13b"
     },
     "docs/build.md": {
-      "bytes": 8840,
-      "sha256": "8162c81b44402ee1be2b063cfe1218a1dfcab12459c94815b08ef48a44d60156"
+      "bytes": 8898,
+      "sha256": "95ad64dad0435576f474b7ad92972fb811547c4632331ad3fc39c14467597d84"
     },
     "docs/components.md": {
       "bytes": 16637,
@@ -1171,16 +1171,16 @@
       "sha256": "98b19809e33d228d6c79db67b59e251bfd1985376084dc1e7a88e13f0f1a7782"
     },
     "sdkconfig.defaults": {
-      "bytes": 4871,
-      "sha256": "266c89c460ec4a13733d37b9b581fe2c9e7f2f81a37b117e1e092fe6490ca371"
+      "bytes": 4905,
+      "sha256": "2d7874ab83194c00bcb67d3d82aed72e45e10fd81d1c30b405c29cf53ce6a325"
     },
     "tools/check.py": {
       "bytes": 13754,
       "sha256": "6f59bf45557486b4bf60dd808c8db8f4f1fa0aa3bbac652b165455818ca37304"
     },
     "tools/check_dependencies.py": {
-      "bytes": 4280,
-      "sha256": "07acc8c4f4ca2f0c591585f366605e67903610f7d5ac158f11f28e5ee499b279"
+      "bytes": 4292,
+      "sha256": "938d575f79ff6850b50d5a20f110e9536181f0e19f6d736ee552cce2eda95582"
     },
     "tools/check_firmware_size.py": {
       "bytes": 2513,
@@ -1231,8 +1231,8 @@
       "sha256": "08190a7bf8996f3b266c6cd2ab6c2805b7882f03dd0d943d6d46414e2be7dad8"
     },
     "tools/dependency-versions.json": {
-      "bytes": 8657,
-      "sha256": "a6f5b0bd33fee9f5c667ccbcf83aaf12aad299e76022344ffdc064b08276b167"
+      "bytes": 9173,
+      "sha256": "11323f98186e49bf5e3f58b5de739bde1eb25f706c0d3300ace233453a0aaa46"
     },
     "tools/extend_littlefs.py": {
       "bytes": 345,
@@ -1271,8 +1271,8 @@
       "sha256": "4d642bfd99c900f82f56c9728f0c6ab26cb126fbd89699f26a4e086f4b228e50"
     },
     "tools/patch_camera_dma.py": {
-      "bytes": 36339,
-      "sha256": "a84c485cafe97605b18131747183b8bb0eba13cd8f4debebf4b43abf99389988"
+      "bytes": 36584,
+      "sha256": "597052f52f86c2773df50ceb18f4d8640149db24c72b214861ea507b24a9ebb9"
     },
     "tools/patch_camera_power.py": {
       "bytes": 5288,
@@ -1302,9 +1302,9 @@
       "bytes": 348,
       "sha256": "acaa0adc0e3dfe517b46fc7bd9a77dfca74a914e3e48a7582618c52ae70ffe52"
     },
-    "tools/patches/esp-idf-7b9-camera-tail.patch": {
-      "bytes": 7925,
-      "sha256": "1f8fcd1021c3a29905e0d9bddec29332abf15b44ec4498cbfc2759af9fb49270"
+    "tools/patches/esp-idf-2b10-camera-sct.patch": {
+      "bytes": 13378,
+      "sha256": "7b9c395ab7047f75076f5d9a3a9c56560be82f03a210202e3c0b1dd6e1c7450f"
     },
     "tools/quality/README.md": {
       "bytes": 1593,

@@ -451,7 +451,7 @@ void factory_power_start(esp_gsp_handle_t ui)
     esp_err_t err = esp_gsp_esp_lcd_pause(power.ui, 500, &power.pause);
     const bool paused = err == ESP_OK;
     if (paused) { err = esp_pm_configure(&config); }
-    power.state.dfs_enabled = err == ESP_OK;
+    power.state.dfs_enabled = err == ESP_OK && config.min_freq_mhz < config.max_freq_mhz;
     if (err != ESP_OK) { power.state.error = err; }
     if (paused) { apply_brightness(); }
     if (power.pause) {
@@ -459,7 +459,8 @@ void factory_power_start(esp_gsp_handle_t ui)
         if (resume_error != ESP_OK) { power.state.error = resume_error; }
     }
     if (!paused && !power.pause) { apply_brightness(); }
-    ESP_LOGI("factory_power", "DFS 40-%d MHz: %s; automatic sleep disabled", config.max_freq_mhz, esp_err_to_name(err));
+    ESP_LOGI("factory_power", "DFS %d-%d MHz: %s; automatic sleep disabled",
+             config.min_freq_mhz, config.max_freq_mhz, esp_err_to_name(err));
 }
 
 void factory_power_setting(factory_setting_t setting, uint32_t value)

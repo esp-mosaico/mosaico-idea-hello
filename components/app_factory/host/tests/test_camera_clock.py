@@ -42,11 +42,11 @@ static void switch_to(unsigned freq){
 int main(void){
  unsigned frequencies[]={320,320,40,40,53,53,320,320};
  for(unsigned i=0;i<sizeof(frequencies)/sizeof(frequencies[0]);++i)switch_to(frequencies[i]);
- assert(changes==(CONFIG_SPIRAM_SPEED==40?0U:2U)&&!low_mode);
+ assert(changes==(CONFIG_SPIRAM_SPEED>160?2U:0U)&&!low_mode);
  unsigned before=changes;
- esp_clk_utils_mspi_speed_mode_sync_before_cpu_freq_switching(320,20);
+ esp_clk_utils_mspi_speed_mode_sync_before_cpu_freq_switching(320,8);
  assert(changes==before+1&&low_mode);
- switch_to(20);switch_to(20);
+ switch_to(8);switch_to(8);
  assert(changes==before+1&&low_mode);
  esp_clk_utils_mspi_speed_mode_sync_before_cpu_freq_switching(320,320);
  assert(changes==before+1&&low_mode);

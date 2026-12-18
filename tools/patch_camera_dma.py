@@ -412,19 +412,23 @@ STOP_REPLACEMENT = '''    esp_err_t ret = gdma_stop(dma->dma_chan);
 
 
 def patch_clock(source):
-    if hashlib.sha256(source).hexdigest() != CLOCK_SHA256:
+    digest = hashlib.sha256(source).hexdigest()
+    threshold = 'BELOW_FREQ_THRESHOLD(target_cpu_freq)'
+    if digest == 'e932ac043853085335de4109a949c16f028ee472fd890d55b53a7a76b7a41533':
+        threshold = 'BELOW_FREQ_THRESHOLD(target_cpu_freq, CONFIG_SPIRAM_SPEED)'
+    elif digest != CLOCK_SHA256:
         raise ValueError('Clock hooks changed; review the pinned MSPI transition guard')
     return (source.decode()
             .replace('#if !CONFIG_APP_BUILD_TYPE_PURE_RAM_APP',
                      '/* Rewriting an unchanged MSPI divider can interrupt active DMA. */\n'
                      'static bool s_factory_mspi_low_speed;\n\n#if !CONFIG_APP_BUILD_TYPE_PURE_RAM_APP')
-            .replace('if (BELOW_FREQ_THRESHOLD(target_cpu_freq)) {',
-                     'if (BELOW_FREQ_THRESHOLD(target_cpu_freq) && !s_factory_mspi_low_speed) {')
+            .replace(f'if ({threshold}) {{',
+                     f'if ({threshold} && !s_factory_mspi_low_speed) {{')
             .replace('        mspi_timing_change_speed_mode_cache_safe(true);\n    }\n#else',
                      '        mspi_timing_change_speed_mode_cache_safe(true);\n'
                      '        s_factory_mspi_low_speed = true;\n    }\n#else')
-            .replace('if (!BELOW_FREQ_THRESHOLD(target_cpu_freq)) {',
-                     'if (!BELOW_FREQ_THRESHOLD(target_cpu_freq) && s_factory_mspi_low_speed) {')
+            .replace(f'if (!{threshold}) {{',
+                     f'if (!{threshold} && s_factory_mspi_low_speed) {{')
             .replace('        mspi_timing_change_speed_mode_cache_safe(false);\n    }\n#else',
                      '        mspi_timing_change_speed_mode_cache_safe(false);\n'
                      '        s_factory_mspi_low_speed = false;\n    }\n#else'))
@@ -435,8 +439,9 @@ def patch_controller(source):
     experimental = os.environ.get('FACTORY_EXPERIMENTAL_IDF') == '1'
     # 0dbf385b4a1c with the existing frame-tail patch changes only clock
     # acquire/release APIs relative to the pinned controller input.
-    if digest != CONTROLLER_SHA256 and not (experimental and digest ==
-            '21acc0ba7e7e1a12835a1d78f6c7daaa352c69101b8bdae211149f1e4b77c411'):
+    if digest not in (CONTROLLER_SHA256,
+                      'd121be05c387b4d6fe23003f27a34390122c61f9595205bfa47d5b5c7fa74289') and not (
+            experimental and digest == '21acc0ba7e7e1a12835a1d78f6c7daaa352c69101b8bdae211149f1e4b77c411'):
         raise ValueError('DVP controller changed; review the pinned frame-boundary fix')
     trace = '''
 /* Retain only bounded capture counters if a peripheral interrupt panics. */
