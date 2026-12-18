@@ -66,4 +66,37 @@ if(CONFIG_IDF_TARGET_ESP32S31 AND CONFIG_BSP_DISPLAY_ENABLE)
     list(REMOVE_ITEM factory_bsp_sources ${factory_bsp_matches})
     list(APPEND factory_bsp_sources "${factory_bsp_display_generated}")
     set_property(TARGET ${factory_bsp_lib} PROPERTY SOURCES "${factory_bsp_sources}")
+
+    if(CONFIG_PM_ENABLE)
+        # Reuse the SPI driver's bus and transaction lock lifetime. The ISR
+        # releases the final transaction reference after DMA completion.
+        set(factory_bsp_header "${factory_bsp_dir}/include/bsp/esp_mosaico.h")
+        file(STRINGS "${factory_bsp_header}" factory_spi_host_definition
+            REGEX "^#define BSP_LCD_SPI_HOST +SPI[23]_HOST")
+        if(NOT factory_spi_host_definition MATCHES "^#define BSP_LCD_SPI_HOST +(SPI[23]_HOST)")
+            message(FATAL_ERROR "Cannot determine the BSP LCD SPI host")
+        endif()
+        set(factory_spi_host "${CMAKE_MATCH_1}")
+        idf_component_get_property(factory_spi_dir esp_driver_spi COMPONENT_DIR)
+        idf_component_get_property(factory_spi_lib esp_driver_spi COMPONENT_LIB)
+        set(factory_spi_original "${factory_spi_dir}/src/gpspi/spi_common.c")
+        set(factory_spi_generated "${CMAKE_BINARY_DIR}/factory_camera/spi_common.c")
+        set_property(DIRECTORY APPEND PROPERTY CMAKE_CONFIGURE_DEPENDS
+            "${factory_bsp_header}" "${factory_spi_original}")
+        execute_process(COMMAND "${factory_display_python}" "${factory_bsp_display_tool}" --spi-lock
+            --source "${factory_spi_original}" --output "${factory_spi_generated}"
+            RESULT_VARIABLE factory_spi_result)
+        if(NOT factory_spi_result EQUAL 0)
+            message(FATAL_ERROR "Cannot generate LCD SPI power lock")
+        endif()
+        get_target_property(factory_spi_sources ${factory_spi_lib} SOURCES)
+        list(FIND factory_spi_sources "${factory_spi_original}" factory_spi_index)
+        if(factory_spi_index LESS 0)
+            message(FATAL_ERROR "Pinned SPI target no longer contains spi_common.c")
+        endif()
+        list(REMOVE_AT factory_spi_sources ${factory_spi_index})
+        list(APPEND factory_spi_sources "${factory_spi_generated}")
+        set_property(TARGET ${factory_spi_lib} PROPERTY SOURCES "${factory_spi_sources}")
+        target_compile_definitions(${factory_spi_lib} PRIVATE FACTORY_LCD_SPI_HOST=${factory_spi_host})
+    endif()
 endif()

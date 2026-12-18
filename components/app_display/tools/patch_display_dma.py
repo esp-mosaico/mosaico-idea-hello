@@ -18,13 +18,30 @@ def patch(source):
     return text.replace(ORIGINAL, REPLACEMENT)
 
 
+def patch_spi_lock(source):
+    if hashlib.sha256(source).hexdigest() != '6c5afa1d55581616404461ec8a23f5e551dada1cb8ed2aa3f7eabe838a795313':
+        raise ValueError('SPI common source changed; review the display power lock')
+    original = 'err = esp_pm_lock_create(ESP_PM_APB_FREQ_MAX, 0, "spi_master",'
+    replacement = (
+        'const bool display_bus = host_id == FACTORY_LCD_SPI_HOST;\n'
+        '    err = esp_pm_lock_create(display_bus ? ESP_PM_CPU_FREQ_MAX : ESP_PM_APB_FREQ_MAX,\n'
+        '                             0, display_bus ? "lcd_spi" : "spi_master",'
+    )
+    text = source.decode()
+    if text.count(original) != 1:
+        raise ValueError('SPI bus power lock anchor is no longer unique')
+    return text.replace(original, replacement)
+
+
 def main():
     parser = argparse.ArgumentParser(description=__doc__)
+    parser.add_argument('--spi-lock', action='store_true')
     parser.add_argument('--source', type=Path, required=True)
     parser.add_argument('--output', type=Path, required=True)
     args = parser.parse_args()
     try:
-        result = patch(args.source.read_bytes())
+        patch_source = patch_spi_lock if args.spi_lock else patch
+        result = patch_source(args.source.read_bytes())
     except ValueError as error:
         parser.error(str(error))
     args.output.parent.mkdir(parents=True, exist_ok=True)
