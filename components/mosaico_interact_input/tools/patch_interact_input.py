@@ -9,7 +9,8 @@ DRIVER_SHA256 = '4d54f45fbb5b5fa59dca2d246bef938260b63927d56dc85289aeba461d469f8
 
 
 def patch_driver(source, include):
-    if hashlib.sha256(source).hexdigest() != DRIVER_SHA256:
+    if hashlib.sha256(source).hexdigest() not in (
+            DRIVER_SHA256, '1fbd040514dc43a50f5df5edbd9045a4d5e2d6a00bcb8498cdeee2298f14dda8'):
         raise ValueError('IDF Touch source changed; review IRQ and control-memory ownership')
     text = source.decode()
     anchor = '#include "touch_sens_private.h"'

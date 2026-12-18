@@ -48,7 +48,7 @@ function(factory_dfs_replace_source component relative kind)
 endfunction()
 
 factory_dfs_replace_source(esp_pm "pm_impl.c" pm)
-factory_dfs_replace_source(esp_hw_support "mspi/mspi_timing_tuning/mspi_timing_tuning.c" mspi)
+factory_dfs_replace_source(esp_mspi "mspi_timing_tuning/mspi_timing_tuning.c" mspi)
 idf_component_get_property(factory_dfs_mm esp_mm COMPONENT_DIR)
 idf_component_get_property(factory_dfs_mspi esp_hal_mspi COMPONENT_DIR)
 idf_component_get_property(factory_dfs_pm_lib esp_pm COMPONENT_LIB)

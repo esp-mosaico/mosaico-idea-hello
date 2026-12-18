@@ -32,22 +32,30 @@
   },
   "idf": {
     "url": "https://github.com/espressif/esp-idf.git",
-    "commit": "7b9cc1ac79f865983f59bb8ff3ff43eb74ff1dbe",
+    "commit": "2b10d1278a547f5dc92efbe516144b4ae85f80cb",
     "reported_version": "6.2.0",
-    "prerequisite_patch": "tools/patches/esp-idf-7b9-camera-tail.patch",
-    "patch_sha256": "1f8fcd1021c3a29905e0d9bddec29332abf15b44ec4498cbfc2759af9fb49270",
+    "prerequisite_patch": "tools/patches/esp-idf-2b10-camera-sct.patch",
+    "patch_sha256": "7b9c395ab7047f75076f5d9a3a9c56560be82f03a210202e3c0b1dd6e1c7450f",
     "files": {
       "components/esp_driver_cam/dvp/private_include/esp_cam_ctlr_dvp_dma.h": {
         "upstream_sha256": "d27610d8444325773db6d01577e8fba2a1137a1f61b673e983f692c99f5df364",
         "required_sha256": "5199355e64a0d187c00c943bd44a4f419bc6509c70ee181fa3968b04406e3d2a"
       },
       "components/esp_driver_cam/dvp/src/esp_cam_ctlr_dvp_cam.c": {
-        "upstream_sha256": "3437c3780b42ae1e4ef9d398242bb0ec0ab60870bc712839763efbc4cf55c675",
-        "required_sha256": "55f2752f88cc6feff1db201ce8a14b42b514731015f1bf88e3aeb9856176600a"
+        "upstream_sha256": "c2b94085b4fb46327b81186bd5440043d02fa622d91d90b3645874e53120483f",
+        "required_sha256": "d121be05c387b4d6fe23003f27a34390122c61f9595205bfa47d5b5c7fa74289"
       },
       "components/esp_driver_cam/dvp/src/esp_cam_ctlr_dvp_gdma.c": {
         "upstream_sha256": "39a113201cdc11fd2e6ce05dd5c40068b65465fb03b91d82c43801eb1831a8c5",
         "required_sha256": "7ccd9ab0b96e1a935849066d89e4c345ebf0be6f33808924e7c720b0b045f15d"
+      },
+      "components/esp_driver_spi/src/gpspi/spi_common.c": {
+        "upstream_sha256": "ce2e385502818a93d9e23ff166329b482ea83c49416597a48c5c03c500e0e8ba",
+        "required_sha256": "039e27bd29077eded1f477fa137020c07f672c586334d4052a08fd889c9c9d7a"
+      },
+      "components/esp_driver_spi/src/gpspi/spi_master.c": {
+        "upstream_sha256": "062a23a46ac6ec728caab2866493626b230269b31a6bfb8bb7b79a6f1c43c4f8",
+        "required_sha256": "c980c1e7c189a6e2c3f27831ac9e7df976794f948cfb99f6a94bc9a7e8c94c24"
       }
     }
   },

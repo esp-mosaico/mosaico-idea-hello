@@ -9,6 +9,11 @@ PINNED = {
     'mspi': 'ddcadae967e9729c14d0b45579dbca36430f2515cdd8b4a3ab20830d2cfa7ea1',
 }
 
+CLAW_IDF = {
+    'pm': '7d4c82c0e50fabdff67dc58c70eae379eee0e247b5fc334429f848029c1fc5f9',
+    'mspi': '304844ffa0a0f5b8064b0092efa469f99390f6a4f6232f0d0b5363b777606f67',
+}
+
 CPU_GUARD = '''/* Keep pending cache writebacks out of the CPU/AXI clock transition.
  * The surrounding IDF mode switch serializes frequency changes. */
 static void IRAM_ATTR factory_cpu_freq_set_isolated(const rtc_cpu_freq_config_t *config)
@@ -34,7 +39,7 @@ def replace_once(text, before, after):
 
 
 def patch(source, kind):
-    if kind not in PINNED or hashlib.sha256(source).hexdigest() != PINNED[kind]:
+    if kind not in PINNED or hashlib.sha256(source).hexdigest() not in (PINNED[kind], CLAW_IDF[kind]):
         raise ValueError('S31 DFS source changed; review the pinned cache isolation patch')
     text = source.decode()
     if kind == 'pm':

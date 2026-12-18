@@ -91,13 +91,16 @@ factory_paths = importlib.util.module_from_spec(paths_spec)
 paths_spec.loader.exec_module(factory_paths)
 bsp_display = (factory_paths.bsp_root() / 'components/esp-mosaico-bsp/onboard/display.c').read_bytes()
 bsp_patched = dma_patcher.patch(bsp_display)
-assert 'io_config.flags.psram_dma_direct = false;' in bsp_patched
-assert 'io_config.flags.psram_dma_direct = true;' not in bsp_patched
-assert bsp_patched.replace('io_config.flags.psram_dma_direct = false;', 'io_config.flags.psram_dma_direct = true;', 1) == bsp_display.decode()
+assert 'io_config.flags.psram_dma_direct = true;' in bsp_patched
+assert 'io_config.trans_queue_depth = 2;' in bsp_patched
+assert 'spi_bus_initialize(SPI2_HOST' in bsp_patched
+assert '460800' in bsp_patched
+spi_common = (sdk / 'components/esp_driver_spi/src/gpspi/spi_common.c').read_bytes()
+assert 'lcd_bus ? ESP_PM_CPU_FREQ_MAX : ESP_PM_APB_FREQ_MAX' in dma_patcher.patch_spi_common(spi_common)
 try:
     dma_patcher.patch(bsp_display + b'\n')
 except ValueError:
     pass
 else:
     raise AssertionError('Unreviewed BSP display.c was accepted')
-print('Display DMA: PASS (psram_dma_direct disabled, pinned BSP source)')
+print('Display DMA: PASS (SPI2, full-frame direct PSRAM DMA, pinned CPU_MAX lock)')

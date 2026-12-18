@@ -38,6 +38,8 @@ DMA_STOP = '''    /* Backport cf9d5f1cf934cd08a237fe20b43576252662340f. AXI mast
 
 
 def patch(source):
+    if hashlib.sha256(source).hexdigest() == '135794f425a332c877bc76e257fdafee81eb6c813d793e1496fceeadc043a7f4':
+        return source.decode()
     # This reviewed SDK already includes cf9d5f1 with the upstream clock helper.
     if (os.environ.get('FACTORY_EXPERIMENTAL_IDF') == '1' and
             hashlib.sha256(source).hexdigest() ==

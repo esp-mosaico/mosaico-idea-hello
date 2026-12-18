@@ -34,7 +34,7 @@ index 70a05bde728..1d4ede2b34b 100644
  /**
   * @brief De-initialize DVP DMA object
 diff --git a/components/esp_driver_cam/dvp/src/esp_cam_ctlr_dvp_cam.c b/components/esp_driver_cam/dvp/src/esp_cam_ctlr_dvp_cam.c
-index 23adf3d3f4b..1915010f302 100644
+index 6a6816b91e7..88e28809b98 100644
 --- a/components/esp_driver_cam/dvp/src/esp_cam_ctlr_dvp_cam.c
 +++ b/components/esp_driver_cam/dvp/src/esp_cam_ctlr_dvp_cam.c
 @@ -181,6 +181,8 @@ static IRAM_ATTR esp_err_t esp_cam_ctlr_dvp_start_trans(esp_cam_ctlr_dvp_cam_t *
@@ -155,3 +155,89 @@ index 2b262029c03..6755d0c4f88 100644
  
      if (esp_ptr_external_ram(dma->desc)) {
          esp_err_t ret = esp_cache_msync(dma->desc, dma->desc_size, ESP_CACHE_MSYNC_FLAG_DIR_C2M | ESP_CACHE_MSYNC_FLAG_INVALIDATE);
+diff --git a/components/esp_driver_spi/src/gpspi/spi_common.c b/components/esp_driver_spi/src/gpspi/spi_common.c
+index 31aadc43dab..5685f64c420 100644
+--- a/components/esp_driver_spi/src/gpspi/spi_common.c
++++ b/components/esp_driver_spi/src/gpspi/spi_common.c
+@@ -323,7 +323,7 @@ static esp_err_t alloc_dma_chan(spi_host_device_t host_id, spi_dma_chan_t dma_ch
+ }
+ #endif  //#if !SOC_GDMA_SUPPORTED
+ 
+-static size_t s_spi_periph_max_aligned_chunk_len(const spi_bus_attr_t *bus_attr, const spi_dma_ctx_t *dma_ctx)
++static size_t s_spi_dma_buffer_alignment(const spi_bus_attr_t *bus_attr, const spi_dma_ctx_t *dma_ctx)
+ {
+     size_t buffer_alignment = MAX(dma_ctx->dma_align_tx_int, dma_ctx->dma_align_rx_int);
+     if (dma_ctx->dma_align_tx_ext < BIT(31)) {
+@@ -336,8 +336,12 @@ static size_t s_spi_periph_max_aligned_chunk_len(const spi_bus_attr_t *bus_attr,
+     if (bus_attr->cache_align_ext < BIT(31)) {
+         buffer_alignment = MAX(buffer_alignment, bus_attr->cache_align_ext);
+     }
+-    buffer_alignment = MAX(buffer_alignment, 4);
++    return MAX(buffer_alignment, 4);
++}
+ 
++static size_t s_spi_periph_max_aligned_chunk_len(const spi_bus_attr_t *bus_attr, const spi_dma_ctx_t *dma_ctx)
++{
++    size_t buffer_alignment = s_spi_dma_buffer_alignment(bus_attr, dma_ctx);
+     size_t dma_desc_cap = ESP_ALIGN_DOWN(DMA_DESCRIPTOR_BUFFER_MAX_SIZE, buffer_alignment);
+     return (SPI_LL_DMA_MAX_BIT_LEN / 8 / dma_desc_cap) * dma_desc_cap;
+ }
+@@ -391,20 +395,14 @@ esp_err_t spicommon_dma_desc_alloc(spi_host_device_t host_id, int cfg_max_sz, in
+     esp_err_t ret = ESP_OK;
+     spi_dma_ctx_t *dma_ctx = spi_bus_get_dma_ctx(host_id);
+     ESP_RETURN_ON_FALSE(dma_ctx, ESP_ERR_INVALID_STATE, SPI_TAG, "dma context not initialized");
+-    size_t tx_buffer_alignment = dma_ctx->dma_align_tx_int ? dma_ctx->dma_align_tx_int : 1;
+-    size_t rx_buffer_alignment = dma_ctx->dma_align_rx_int ? dma_ctx->dma_align_rx_int : 1;
+-    if (dma_ctx->dma_align_tx_ext < BIT(31)) {
+-        tx_buffer_alignment = MAX(tx_buffer_alignment, dma_ctx->dma_align_tx_ext);
+-    }
+-    if (dma_ctx->dma_align_rx_ext < BIT(31)) {
+-        rx_buffer_alignment = MAX(rx_buffer_alignment, dma_ctx->dma_align_rx_ext);
+-    }
+-
++    // Use the same descriptor capacity as the aligned SCT chunk calculation.
++    // Otherwise, rounding each SCT segment separately can require more data
++    // descriptors than rounding the whole buffer once, wrapping over the head.
++    size_t buffer_alignment = s_spi_dma_buffer_alignment(spi_bus_get_attr(host_id), dma_ctx);
+     size_t sct_item_num = howmany(cfg_max_sz, MAX(1, max_chunk_sz));
+-    size_t tx_item_num = esp_dma_calculate_node_count(cfg_max_sz, tx_buffer_alignment, DMA_DESCRIPTOR_BUFFER_MAX_SIZE);
+-    size_t rx_item_num = esp_dma_calculate_node_count(cfg_max_sz, rx_buffer_alignment, DMA_DESCRIPTOR_BUFFER_MAX_SIZE);
++    size_t data_item_num = esp_dma_calculate_node_count(cfg_max_sz, buffer_alignment, DMA_DESCRIPTOR_BUFFER_MAX_SIZE);
+     gdma_link_list_config_t link_cfg = {
+-        .num_items = MAX(MAX(tx_item_num, rx_item_num), 1) + sct_item_num, //default to 1 when 'cfg_max_sz' is not given
++        .num_items = MAX(data_item_num, 1) + sct_item_num, //default to 1 when 'cfg_max_sz' is not given
+         .item_alignment = DMA_DESC_MEM_ALIGN_SIZE,
+     };
+     ESP_RETURN_ON_ERROR(gdma_new_link_list(&link_cfg, &dma_ctx->tx_link_handle), SPI_TAG, "failed to allocate tx dma link");
+@@ -414,7 +412,7 @@ esp_err_t spicommon_dma_desc_alloc(spi_host_device_t host_id, int cfg_max_sz, in
+     dma_ctx->dma_desc_num = link_cfg.num_items - sct_item_num;
+     dma_ctx->dmadesc_tx = (spi_dma_desc_t *)gdma_link_get_head_addr(dma_ctx->tx_link_handle);
+     dma_ctx->dmadesc_rx = (spi_dma_desc_t *)gdma_link_get_head_addr(dma_ctx->rx_link_handle);
+-    *actual_max_sz = dma_ctx->dma_desc_num * ESP_ALIGN_DOWN(DMA_DESCRIPTOR_BUFFER_MAX_SIZE, rx_buffer_alignment);
++    *actual_max_sz = dma_ctx->dma_desc_num * ESP_ALIGN_DOWN(DMA_DESCRIPTOR_BUFFER_MAX_SIZE, buffer_alignment);
+     ESP_LOGV(SPI_TAG, "desc_num: %d, sct_item_num: %d", dma_ctx->dma_desc_num, sct_item_num);
+     return ESP_OK;
+ 
+diff --git a/components/esp_driver_spi/src/gpspi/spi_master.c b/components/esp_driver_spi/src/gpspi/spi_master.c
+index 7a1ac2117b6..b8bef326f17 100644
+--- a/components/esp_driver_spi/src/gpspi/spi_master.c
++++ b/components/esp_driver_spi/src/gpspi/spi_master.c
+@@ -846,6 +846,9 @@ static void SPI_MASTER_ISR_ATTR s_spi_dma_setup_link(spi_device_t *dev, const sp
+ #ifdef SPI_LL_PERIPH_HAS_SCT
+     if (priv_trans->sct_conf_buffer) {
+         s_spi_split_sct_trans(dev, priv_trans, hal_trans);
++        // Keep CS continuous from a preceding transaction while SCT loads its
++        // first configuration. The whole transaction's final CS state may differ.
++        spi_ll_master_keep_cs(dev->host->hal.hw, priv_trans->sct_conf_buffer[0].misc.cs_keep_active);
+         hal_trans->is_seg_trans = true;
+         return;
+     }
+@@ -943,7 +946,7 @@ static void SPI_MASTER_ISR_ATTR spi_format_hal_trans_struct(spi_device_t *dev, s
+ 
+     hal_trans->cs_keep_active = (trans->flags & SPI_TRANS_CS_KEEP_ACTIVE) ? 1 : 0;
+     hal_trans->cs_setup = dev->cfg.cs_ena_pretrans;
+-    hal_trans->cs_hold = dev->cfg.cs_ena_posttrans;
++    hal_trans->cs_hold = dev->hal_dev.cs_hold;
+ 
+     //Set up OIO/QIO/DIO if needed
+     hal_trans->line_mode.data_lines = (trans->flags & SPI_TRANS_MODE_DIO) ? 2 : (trans->flags & SPI_TRANS_MODE_QIO) ? 4 : 1;

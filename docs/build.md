@@ -8,7 +8,7 @@ Use Python 3.10 or later and the ESP-IDF toolchain for **ESP32-S31**. The exact 
 
 | Environment variable | Checkout |
 | --- | --- |
-| `IDF_PATH` | [ESP-IDF](https://github.com/espressif/esp-idf) at `7b9cc1ac79f865983f59bb8ff3ff43eb74ff1dbe` with the camera patch below |
+| `IDF_PATH` | [ESP-IDF](https://github.com/espressif/esp-idf) at `2b10d1278a547f5dc92efbe516144b4ae85f80cb` with the camera and SPI SCT patch below |
 | `ESP_MOSAICO_VIBE` | [ESP-Mosaico Vibe workspace](https://github.com/esp-mosaico/esp-mosaico-vibe) at `9c647e224a7afd3c61de50a2c947eb2331ea1395` |
 | `MOSAICO_BSP_ROOT` | [ESP-Mosaico BSP](https://github.com/esp-mosaico/esp-mosaico-bsp) at `92216013548b15d39ee760a7fe7cd3d86a55f2f3` |
 | `MOSAICO_UTILS_ROOT` | ESP-Mosaico Utils at `6dd96954673960832a04c0d0b315a72cff4a69e6`, including `mosaico-tools/` and `ESP-Iris/` |
@@ -19,8 +19,8 @@ The pinned Vibe Mode source provides the Recovery adapter, Iris and IDEA save im
 From the Hello Mosaico root, apply the prerequisite patch once in a dedicated, clean checkout of the pinned SDK. An already prepared checkout can go straight to dependency verification.
 
 ```sh
-git -C "$IDF_PATH" apply --check "$PWD/tools/patches/esp-idf-7b9-camera-tail.patch"
-git -C "$IDF_PATH" apply "$PWD/tools/patches/esp-idf-7b9-camera-tail.patch"
+git -C "$IDF_PATH" apply --check "$PWD/tools/patches/esp-idf-2b10-camera-sct.patch"
+git -C "$IDF_PATH" apply "$PWD/tools/patches/esp-idf-2b10-camera-sct.patch"
 ```
 
 ## Build firmware
@@ -36,7 +36,7 @@ python -B tools/check_dependencies.py --lock dependencies.lock
 
 Reuse the build directory and resolved components for incremental builds. Configuration defaults are in `sdkconfig.defaults` and `sdkconfig.application.defaults`. A reused `build/sdkconfig` can override them. Check that it targets ESP32-S31, uses `CONFIG_BOOTLOADER_LOG_LEVEL_NONE=y`, sets `CONFIG_ESP_IRIS_MAX_RPC_HANDLERS=14` (required for the USB NAND RPC), and leaves `CONFIG_APP_PROJECT_VER_FROM_CONFIG` disabled. When changing checkout paths, rerun `idf.py --preview -B build update-dependencies`.
 
-The build places verified driver backports in the build directory. See [component integration](components.md) for the hardware and lifecycle requirements. The application uses SPI3 for LCD and SPI2 for NAND. The checked-in UI and IDEA assets are validated during the build. Set `-DFACTORY_ENFORCE_SIZE_BUDGET=ON` to check image size budgets.
+The build places verified driver backports in the build directory. See [component integration](components.md) for the hardware and lifecycle requirements. The application uses SPI2 for the 40 MHz QSPI LCD with direct PSRAM DMA, and SPI3 for 40 MHz NAND. The checked-in UI and IDEA assets are validated during the build. Set `-DFACTORY_ENFORCE_SIZE_BUDGET=ON` to check image size budgets.
 
 Use a freshly built ELF and update bundle after the project rename. Existing build directories can still contain files under the old name. The default on-device project identity stays stable across clones so Recovery can recognize IDEA copies previously saved by this application.
 

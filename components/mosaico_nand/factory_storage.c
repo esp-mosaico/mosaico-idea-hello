@@ -17,6 +17,8 @@
 #include "spi_nand_flash.h"
 #include "mosaico_nand_extension.h"
 
+#define FACTORY_NAND_SPI_HOST SPI3_HOST
+
 static const char *TAG = "factory_storage";
 static struct {
     esp_blockdev_handle_t blockdev;
@@ -68,7 +70,7 @@ esp_err_t factory_storage_close(void)
         storage.spi = NULL;
     }
     if (storage.bus_initialized) {
-        ESP_RETURN_ON_ERROR(spi_bus_free(BSP_NAND_SPI_HOST), TAG, "Release NAND SPI bus");
+        ESP_RETURN_ON_ERROR(spi_bus_free(FACTORY_NAND_SPI_HOST), TAG, "Release NAND SPI bus");
         storage.bus_initialized = false;
     }
     return ESP_OK;
@@ -83,9 +85,9 @@ static esp_err_t bootstrap_quad_mode(const spi_device_interface_config_t *device
         .mosi_io_num = BSP_NAND_D, .miso_io_num = BSP_NAND_Q, .sclk_io_num = BSP_NAND_CLK,
         .quadhd_io_num = GPIO_NUM_NC, .quadwp_io_num = GPIO_NUM_NC, .max_transfer_sz = 4096,
     };
-    ESP_RETURN_ON_ERROR(spi_bus_initialize(BSP_NAND_SPI_HOST, &bus, SPI_DMA_CH_AUTO), TAG, "Initialize NAND bootstrap bus");
+    ESP_RETURN_ON_ERROR(spi_bus_initialize(FACTORY_NAND_SPI_HOST, &bus, SPI_DMA_CH_AUTO), TAG, "Initialize NAND bootstrap bus");
     storage.bus_initialized = true;
-    esp_err_t err = spi_bus_add_device(BSP_NAND_SPI_HOST, &bootstrap, &storage.spi);
+    esp_err_t err = spi_bus_add_device(FACTORY_NAND_SPI_HOST, &bootstrap, &storage.spi);
     if (err == ESP_OK) {
         err = mosaico_nand_prepare_quad(storage.spi);
     }
@@ -138,9 +140,9 @@ static esp_err_t open_nand_bus(spi_nand_flash_config_t *nand)
         .quadwp_io_num = quad ? BSP_NAND_WP : GPIO_NUM_NC, .max_transfer_sz = 4096,
         .data_io_default_level = true,
     };
-    ESP_RETURN_ON_ERROR(spi_bus_initialize(BSP_NAND_SPI_HOST, &bus, SPI_DMA_CH_AUTO), TAG, "Initialize NAND SPI bus");
+    ESP_RETURN_ON_ERROR(spi_bus_initialize(FACTORY_NAND_SPI_HOST, &bus, SPI_DMA_CH_AUTO), TAG, "Initialize NAND SPI bus");
     storage.bus_initialized = true;
-    ESP_RETURN_ON_ERROR(spi_bus_add_device(BSP_NAND_SPI_HOST, &device, &storage.spi),
+    ESP_RETURN_ON_ERROR(spi_bus_add_device(FACTORY_NAND_SPI_HOST, &device, &storage.spi),
                         TAG, "Add NAND SPI device");
     *nand = (spi_nand_flash_config_t) {
         .device_handle = storage.spi, .gc_factor = 0,

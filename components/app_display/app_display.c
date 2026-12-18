@@ -46,6 +46,9 @@ static esp_err_t board_display_init(esp_display_present_target_config_t *out_tar
         .fb = {
             .mode = ESP_DISPLAY_PRESENT_MODE_AUTO,
         },
+        .drawbuf = {
+            .te_compose_buffers = 2,
+        },
     };
     const char *te_mode = "off";
     int te_gpio = -1;

@@ -9,6 +9,8 @@ PINNED_SHA256 = '7eede581b2eb98f0d95a2e25d07aae88c1c0d289000548ff31b666a3532e67e
 
 
 def patch(source):
+    if hashlib.sha256(source).hexdigest() == 'adb723aebd066447c91837f9fba78f701ed3734cacf272478dbfdeca3c4486d6':
+        return source.decode()
     # This reviewed SDK already includes b78696f1; do not nest the backport.
     if (os.environ.get('FACTORY_EXPERIMENTAL_IDF') == '1' and
             hashlib.sha256(source).hexdigest() ==

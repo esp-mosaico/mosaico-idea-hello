@@ -1,7 +1,7 @@
 include_guard(GLOBAL)
 # Backport b78696f1 into the project build; never modify the shared SDK.
-idf_component_get_property(factory_sleep_dir esp_hw_support COMPONENT_DIR)
-idf_component_get_property(factory_sleep_lib esp_hw_support COMPONENT_LIB)
+idf_component_get_property(factory_sleep_dir esp_sleep COMPONENT_DIR)
+idf_component_get_property(factory_sleep_lib esp_sleep COMPONENT_LIB)
 idf_build_get_property(factory_sleep_python PYTHON)
 set(factory_sleep_original "${factory_sleep_dir}/sleep_modes.c")
 set(factory_sleep_tool "${CMAKE_CURRENT_LIST_DIR}/../tools/patch_sleep_stall.py")
